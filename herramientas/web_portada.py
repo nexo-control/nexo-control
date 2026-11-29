@@ -305,8 +305,8 @@ ul.lista li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; }
 ul.lista li::before { content: ""; width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; border: 2px solid var(--hielo); }
 
 /* el anuncio */
-#video .telefono { width: min(100%, 340px); }
-#video .telefono video { aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
+#video .telefono { width: min(100%, 280px); padding: 9px; border-radius: 36px; }
+#video .telefono video { aspect-ratio: 9 / 16; height: auto; object-fit: cover; object-position: center; border-radius: 28px; background: #000; }
 #video .nota-ia { color: var(--baja); font-size: 16px; max-width: 34em; }
 
 /* instalar, sobre el fondo de cristal */
