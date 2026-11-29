@@ -35,6 +35,8 @@ T = {
             ("A_calle", "Your PC keeps working when you leave.", "Send it tasks from your phone and check on it from anywhere, at home or away."),
             ("E_cerebro", "It comes ready to work.", "Coding, apps, images and video, any program, your email and WhatsApp. By voice or by typing."),
             ("F_tienda", "It uses websites for you.", "It signs you up, fills in forms and compares prices. Before it pays for anything, it asks you."),
+            ("M_reservas", "Tickets, flights and shopping.", "It finds tickets, lines up your flights and fills the cart. The last click, paying, is always yours."),
+            ("L_seguridad", "Your security comes first.", "Your passwords stay in your browser, and it always asks before paying or sending anything."),
             ("I_tele", "Your PC on any TV.", "Share the screen and drive it from your phone, as a trackpad with a keyboard."),
         ],
         "pausa": "Pause videos", "seguir": "Play videos",
@@ -83,6 +85,8 @@ T = {
             ("A_calle", "Tu PC sigue trabajando cuando sales.", "Mándale tareas desde el móvil y vigílalo desde donde estés, en casa o fuera."),
             ("E_cerebro", "Viene preparado para trabajar.", "Programar, apps, imágenes y vídeo, cualquier programa, tu correo y WhatsApp. Con la voz o escribiendo."),
             ("F_tienda", "Usa las webs por ti.", "Te da de alta, rellena formularios y compara precios. Antes de pagar nada, te pregunta."),
+            ("M_reservas", "Entradas, vuelos y compras.", "Busca entradas, prepara tus vuelos y llena el carrito. El último clic, el de pagar, siempre es tuyo."),
+            ("L_seguridad", "Tu seguridad, lo primero.", "Tus contraseñas se quedan en tu navegador, y siempre te pregunta antes de pagar o enviar nada."),
             ("I_tele", "Tu PC en cualquier tele.", "Comparte la pantalla y manéjala desde el móvil, como un trackpad con teclado."),
         ],
         "pausa": "Pausar vídeos", "seguir": "Seguir vídeos",
@@ -131,6 +135,8 @@ T = {
             ("A_calle", "Seu PC continua trabalhando quando você sai.", "Mande tarefas pelo celular e acompanhe de onde estiver, em casa ou fora."),
             ("E_cerebro", "Ele já vem pronto para trabalhar.", "Programar, apps, imagens e vídeo, qualquer programa, seu e-mail e WhatsApp. Pela voz ou digitando."),
             ("F_tienda", "Ele usa os sites por você.", "Faz cadastros, preenche formulários e compara preços. Antes de pagar qualquer coisa, pergunta a você."),
+            ("M_reservas", "Ingressos, voos e compras.", "Procura ingressos, prepara seus voos e enche o carrinho. O último clique, o de pagar, é sempre seu."),
+            ("L_seguridad", "Sua segurança em primeiro lugar.", "Suas senhas ficam no seu navegador, e ele sempre pergunta antes de pagar ou enviar algo."),
             ("I_tele", "Seu PC em qualquer TV.", "Compartilhe a tela e controle pelo celular, como um trackpad com teclado."),
         ],
         "pausa": "Pausar vídeos", "seguir": "Continuar vídeos",
@@ -220,10 +226,10 @@ nav.enlaces a:hover, .idiomas a[href]:hover { background-size: 100% 1px; color: 
   border: 1px solid rgba(127, 231, 242, .12); overflow: hidden; }
 .arte::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.movil { position: absolute; left: 12%; top: 7%; width: 47%; aspect-ratio: 390 / 844; border-radius: 34px; padding: 9px; background: #02090D;
+.movil { --px: 0px; --py: 0px; --z: 1; transform: translate(var(--px), var(--py)) scale(var(--z)); transition: transform .5s var(--sale); position: absolute; left: 12%; top: 7%; width: 47%; aspect-ratio: 390 / 844; border-radius: 34px; padding: 9px; background: #02090D;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(127, 231, 242, .14); }
 .movil video { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 26px; display: block; background: var(--abisal); }
-.nota { position: absolute; right: 7%; bottom: 9%; width: 58%; z-index: 2; background: #F4FAFB; color: #0D2530; border-radius: 16px;
+.nota { --px: 0px; --py: 0px; transform: translate(var(--px), var(--py)); transition: transform .6s var(--sale); position: absolute; right: 7%; bottom: 9%; width: 58%; z-index: 2; background: #F4FAFB; color: #0D2530; border-radius: 16px;
   padding: 16px 18px; box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .7); font-size: 14px; }
 .nota h3 { color: #06141B; font-size: 15px; letter-spacing: -.01em; margin: 0 0 8px; display: flex; justify-content: space-between; gap: 10px; }
 .nota h3 span { white-space: nowrap; flex: none; align-self: flex-start; font: 500 12px "Geist Mono", monospace; color: #0E6B76; background: #DDF6F8; border-radius: 99px; padding: 2px 8px; }
@@ -245,16 +251,16 @@ nav.enlaces a:hover, .idiomas a[href]:hover { background-size: 100% 1px; color: 
 @keyframes paso { 0%, 8% { opacity: 0; transform: translateY(6px); } 18%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 /* escenas: el fondo cambia al bajar (el momento de la página) */
-.escenas { position: relative; height: 400svh; }
+.escenas { position: relative; height: 600svh; }
 .escenas .fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .escenas video, .escenas .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
   transform: scale(1.06); transition: opacity 1s var(--sale), transform 2.4s var(--sale); }
 .escenas video.activo { opacity: 1; transform: scale(1); }
-.escenas .fondo { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(38px) brightness(.55) saturate(1.2);
-  opacity: 0; transition: opacity 1.2s var(--sale); }
-.escenas .fondo.activo { opacity: 1; }
+.escenas video.fondo { inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); max-width: none; border-radius: 0; box-shadow: none;
+  object-fit: cover; filter: brightness(.62) saturate(1.15); transform: scale(1.12); transition: opacity 1.2s var(--sale), transform 9s linear; }
+.escenas video.fondo.activo { transform: scale(1.02); }
 @media (min-width: 901px) {
-  .escenas video { inset: auto; right: max(var(--lado), calc((100vw - var(--ancho)) / 2 + var(--lado))); top: 11svh; height: 80svh; width: auto;
+  .escenas video:not(.fondo) { inset: auto; right: max(var(--lado), calc((100vw - var(--ancho)) / 2 + var(--lado))); top: 11svh; height: 80svh; width: auto;
     aspect-ratio: 9 / 16; border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(127, 231, 242, .14); }
   .escenas .velo { background: linear-gradient(90deg, rgba(6, 20, 27, .85) 0%, rgba(6, 20, 27, .35) 55%, transparent 80%); }
 }
@@ -280,7 +286,7 @@ section.bloque h2 { font-size: clamp(34px, 4vw, 56px); margin-bottom: 18px; }
 .intro { font-size: 19px; max-width: 36em; margin: 0 0 40px; color: var(--niebla); }
 
 /* VS Code de verdad, grande */
-.ventana { border-radius: 16px; overflow: hidden; background: #1F1F1F; border: 1px solid #2B2B2B;
+.ventana { --z: 1; --ty: 0px; transform: translateY(var(--ty)) scale(var(--z)); will-change: transform; border-radius: 16px; overflow: hidden; background: #1F1F1F; border: 1px solid #2B2B2B;
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(127, 231, 242, .06); }
 .ventana .barra-v { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #181818; border-bottom: 1px solid #2B2B2B;
   font: 13px "Geist", sans-serif; color: #9D9D9D; }
@@ -290,7 +296,7 @@ section.bloque h2 { font-size: clamp(34px, 4vw, 56px); margin-bottom: 18px; }
 .dos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 
 /* pestaña Nexo */
-.telefono { justify-self: center; width: min(100%, 320px); padding: 11px; border-radius: 44px; background: #02090D;
+.telefono { --z: 1; --ty: 0px; transform: translateY(var(--ty)) scale(var(--z)); will-change: transform; justify-self: center; width: min(100%, 320px); padding: 11px; border-radius: 44px; background: #02090D;
   border: 1px solid var(--borde); box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .8); }
 .telefono video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 34px; background: var(--hondo); }
 ul.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 34em; }
@@ -357,7 +363,7 @@ footer nav a { display: inline-block; padding: 10px 0; }
 JS = r"""
 // Escenas: el vídeo de fondo cambia según la parte que estás viendo (solo esa sección se mueve con el scroll)
 const marcas = document.querySelectorAll(".marcas-escena > div");
-const vids = document.querySelectorAll(".escenas video");
+const vids = document.querySelectorAll(".escenas video:not(.fondo)");
 const textos = document.querySelectorAll(".escena-txt");
 const puntos = document.querySelectorAll(".puntos i");
 const fondos = document.querySelectorAll(".escenas .fondo");
@@ -367,7 +373,7 @@ function poner(n) {
   vids.forEach((v, i) => { const a = i === n; v.classList.toggle("activo", a); if (a && !pausado) v.play().catch(() => {}); else if (!a) v.pause(); });
   textos.forEach((t, i) => t.classList.toggle("activo", i === n));
   puntos.forEach((p, i) => p.classList.toggle("activo", i === n));
-  fondos.forEach((f, i) => f.classList.toggle("activo", i === n));
+  fondos.forEach((f, i) => { const a = i === n; f.classList.toggle("activo", a); if (a && !pausado) f.play().catch(() => {}); else if (!a) f.pause(); });
 }
 const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) poner(+e.target.dataset.n); }), { rootMargin: "-45% 0px -45% 0px" });
 marcas.forEach((m) => obs.observe(m));
@@ -382,9 +388,37 @@ const b = document.getElementById("pausa");
 function pintarPausa() { b.setAttribute("aria-label", pausado ? b.dataset.seguir : b.dataset.pausa); b.setAttribute("aria-pressed", pausado ? "true" : "false"); }
 b.onclick = () => {
   pausado = !pausado; pintarPausa();
-  document.querySelectorAll("video[data-bucle], .escenas video.activo").forEach((v) => pausado ? v.pause() : v.play().catch(() => {}));
+  document.querySelectorAll("video[data-bucle], .escenas video.activo, .escenas video.fondo.activo").forEach((v) => pausado ? v.pause() : v.play().catch(() => {}));
 };
 pintarPausa();
+if (!quieto) {
+  // Se acercan al llegar al centro de la pantalla y se alejan al salir, al subir y al bajar
+  const zoom = [...document.querySelectorAll(".telefono, .ventana, .movil")];
+  let pendiente = false;
+  function medir() {
+    pendiente = false;
+    const vh = innerHeight;
+    for (const el of zoom) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) continue;
+      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+      el.style.setProperty("--z", Math.max(.86, 1.06 - .55 * Math.abs(p)).toFixed(3));
+      if (!el.classList.contains("movil")) el.style.setProperty("--ty", (p * 70).toFixed(1) + "px");
+    }
+  }
+  addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } }, { passive: true });
+  addEventListener("resize", medir); medir();
+  // En la portada, el móvil y la tarjeta siguen un poco al ratón, cada uno a su ritmo
+  const portada = document.querySelector(".portada"), movil = document.querySelector(".movil"), nota = document.querySelector(".nota");
+  if (matchMedia("(pointer: fine)").matches) {
+    portada.addEventListener("pointermove", (ev) => {
+      const x = ev.clientX / innerWidth - .5, y = ev.clientY / innerHeight - .5;
+      movil.style.setProperty("--px", (x * 22).toFixed(1) + "px"); movil.style.setProperty("--py", (y * 18).toFixed(1) + "px");
+      nota.style.setProperty("--px", (x * -30).toFixed(1) + "px"); nota.style.setProperty("--py", (y * -24).toFixed(1) + "px");
+    });
+    portada.addEventListener("pointerleave", () => { for (const el of [movil, nota]) { el.style.setProperty("--px", "0px"); el.style.setProperty("--py", "0px"); } });
+  }
+}
 """
 
 
@@ -401,7 +435,7 @@ def pagina(idioma: str) -> str:
     alternos = "\n".join(f'<link rel="alternate" hreflang="{LANG[i]}" href="{DOMINIO}/{CARPETA[i]}">' for i in ("en", "es", "pt"))
     nav = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in t["nav"])
     nota = "".join(f"<p><i></i>{e(x)}</p>" for x in t["nota"])
-    esc_f = "\n".join(f'      <div class="fondo" style="background-image:url({v}{n}.jpg)"></div>' for n, _, _ in t["escenas"])
+    esc_f = "\n".join(f'      <video class="fondo" muted loop playsinline preload="metadata" poster="{v}{n}.jpg" src="{v}{n}_fondo.mp4" aria-hidden="true"></video>' for n, _, _ in t["escenas"])
     esc_v = "\n".join(f'      <video muted loop playsinline preload="metadata" poster="{v}{n}.jpg" src="{v}{n}.mp4" aria-hidden="true"></video>'
                       for n, _, _ in t["escenas"])
     esc_t = "\n".join(f'          <div class="escena-txt" data-n="{k}"><h2>{e(h)}</h2><p>{e(p)}</p></div>' for k, (_, h, p) in enumerate(t["escenas"]))
