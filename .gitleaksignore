@@ -1,0 +1,7 @@
+# Revisados el 29-nov-2026: variable «token» de una prueba (valor creado al momento), no es una clave
+d9dced77a27553ccceffd89803b794721c68c1d6:tests/test_directo.py:generic-api-key:46
+d9dced77a27553ccceffd89803b794721c68c1d6:tests/test_directo.py:generic-api-key:57
+bd732976ecf6e8e06918a6b770dc6f339df19609:tests/test_directo.py:generic-api-key:46
+bd732976ecf6e8e06918a6b770dc6f339df19609:tests/test_directo.py:generic-api-key:57
+tests/test_directo.py:generic-api-key:46
+tests/test_directo.py:generic-api-key:57
