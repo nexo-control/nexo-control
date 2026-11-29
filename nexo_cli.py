@@ -169,6 +169,17 @@ def main(args: list) -> dict:
         return _imagen(args[1:])
     if args[:1] == ["video"]:
         return _video(args[1:])
+    if args[:1] == ["equipo"]:  # otros ordenadores con Nexo en el móvil: equipo lista | añadir "Nombre" <enlace> | quitar <id>
+        from nexo import equipos
+        if len(args) >= 4 and args[1] in ("añadir", "anadir"):
+            try:
+                e = equipos.anadir(args[2], args[3])
+            except ValueError as err:
+                return {"error": str(err)}
+            return {"añadido": e["nombre"], "id": e["id"], "nota": "Reinicia la página del móvil para ver la pestaña."}
+        if len(args) == 3 and args[1] == "quitar":
+            return {"quitado": equipos.quitar(args[2])}
+        return {"equipos": equipos.publico(equipos.cargar())}
     if args[:1] == ["correo"]:
         return _correo(args[1:])
     if args[:1] == ["abrir"] and len(args) >= 2:  # abrir o traer delante cualquier programa, en un paso

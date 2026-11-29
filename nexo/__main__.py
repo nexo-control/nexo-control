@@ -90,6 +90,7 @@ async def principal() -> None:
             push_clave=lambda: push.clave_publica(clave_push), push_suscripciones=suscripciones,
             pantalla=pantalla, viendo_pantalla=app["viendo_pantalla"], tele=la_tele,
             presente=app["movil_presente"],
+            equipos=lambda: __import__("nexo.equipos", fromlist=["cargar"]).cargar(),
             directo=__import__("nexo.directo", fromlist=["Directo"]).Directo(
                 cfg["ffmpeg"], config.Path(__import__("tempfile").gettempdir()) / "nexo-directo"))
         rm = web.AppRunner(app_movil, access_log=None)

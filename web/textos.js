@@ -4,6 +4,7 @@
 (() => {
   const T = /*TEXTOS*/{
   "es": {
+    "equipo.apagado": "{nombre} está desconectado o apagado",
     "viendo.movil": "Viendo esta pantalla desde el móvil",
     "viendo.tele": "Esta pantalla se está viendo en la tele",
     "viendo.ordenador": "Se está manejando desde otro ordenador",
@@ -237,6 +238,7 @@
     "m.tele.en_airplay": "Pantalla en la tele (AirPlay)"
   },
   "en": {
+    "equipo.apagado": "{nombre} is offline or turned off",
     "viendo.movil": "This screen is being viewed from the phone",
     "viendo.tele": "This screen is being shown on the TV",
     "viendo.ordenador": "Being controlled from another computer",
@@ -470,6 +472,7 @@
     "m.tele.en_airplay": "Screen on the TV (AirPlay)"
   },
   "pt": {
+    "equipo.apagado": "{nombre} está desconectado ou desligado",
     "viendo.movil": "Esta tela está sendo vista pelo celular",
     "viendo.tele": "Esta tela está sendo mostrada na TV",
     "viendo.ordenador": "Sendo controlado de outro computador",

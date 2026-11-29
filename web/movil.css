@@ -349,3 +349,8 @@ body.es-ios .solo-android, body.es-android .solo-ios { display: none !important;
   color: var(--niebla); background: rgba(127, 231, 242, .06); border: 1px solid var(--cristal-borde); }
 .campos-ajustes select:focus-visible { outline: 2px solid var(--hielo); outline-offset: 2px; }
 .ajustes-claude .nota { color: var(--niebla-baja); }
+
+/* Otros ordenadores: la barra se desplaza si hay muchas pestañas; apagado = gris */
+.muelle { overflow-x: auto; scrollbar-width: none; }
+.muelle .icono.equipo.apagado { opacity: .45; filter: grayscale(1); }
+body:not([data-equipo=""]) .barra .marca { letter-spacing: .04em; font-size: 1.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }

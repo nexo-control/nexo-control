@@ -54,10 +54,22 @@
 
   // ----- pestañas: Nexo o VS Code (lo que se dice va a uno u otro) -----
   let vista = "nexo";
-  try { const g = localStorage.getItem("nexo-vista"); if (["vscode", "pantalla"].includes(g)) vista = g; } catch (e) { /* nada */ }
+  // Otros ordenadores: en su pestaña, lo que se dice y los datos van a ese PC (este hace de puente)
+  let equipo = null, equipoNombre = "";
+  const fetchOriginal = window.fetch.bind(window);
+  const RUTAS_EQUIPO = /^(estado|texto|voz)(\?|$)|^audio\//;
+  const conEquipo = (u) => (equipo && typeof u === "string" && RUTAS_EQUIPO.test(u)) ? `equipo/${encodeURIComponent(equipo)}/${u}` : u;
+  window.fetch = (u, o) => fetchOriginal(conEquipo(u), o);
+  try { const g = localStorage.getItem("nexo-vista"); if (["vscode", "pantalla"].includes(g) || /^equipo:/.test(g || "")) vista = g; } catch (e) { /* nada */ }
   function ponerVista(v) {
+    const boton = document.querySelector(`.muelle .icono[data-vista="${v}"]`);
+    if (!boton) v = "nexo";  // un ordenador que ya no está
     vista = v;
-    document.body.dataset.vista = v;
+    equipo = v.startsWith("equipo:") ? v.slice(7) : null;
+    equipoNombre = equipo && boton ? boton.querySelector(".nombre").textContent : "";
+    document.querySelector(".barra .marca").textContent = equipoNombre || "Nexo";
+    document.body.dataset.vista = equipo ? "nexo" : v;
+    document.body.dataset.equipo = equipo || "";
     document.querySelectorAll(".muelle .icono").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === v ? "true" : "false"));
     try { localStorage.setItem("nexo-vista", v); } catch (e) { /* nada */ }
     $("b-nucleo").setAttribute("aria-label", tr(v === "vscode" ? "m.hablar_vscode" : "m.hablar_nexo"));
@@ -572,7 +584,24 @@
     if (t) { mandarP({ tipo: "escribir", texto: t }); $("teclado").value = ""; }
   });
   document.querySelectorAll(".muelle .icono").forEach((b) => { b.onclick = () => ponerVista(b.dataset.vista); });
-  ponerVista(vista);
+  ponerVista(vista.startsWith("equipo:") ? "nexo" : vista);
+  // Una pestaña por cada otro ordenador con Nexo (se añaden con «nexo_cli.py equipo añadir»)
+  (async () => {
+    try {
+      const lista = await (await fetchOriginal("equipos", { credentials: "same-origin" })).json();
+      const muelle = document.querySelector(".muelle");
+      for (const e of lista) {
+        const b = document.createElement("button");
+        b.className = "icono equipo"; b.type = "button"; b.dataset.vista = `equipo:${e.id}`; b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="30" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 36h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="18.5" r="4" fill="currentColor"/></svg></span><span class="nombre"></span>';
+        b.querySelector(".nombre").textContent = e.nombre;
+        b.onclick = () => ponerVista(b.dataset.vista);
+        muelle.appendChild(b);
+      }
+      let g = null; try { g = localStorage.getItem("nexo-vista"); } catch (er) { /* nada */ }
+      if (g && g.startsWith("equipo:") && document.querySelector(`.muelle .icono[data-vista="${g}"]`)) ponerVista(g);
+    } catch (er) { /* sin otros ordenadores */ }
+  })();
   function destino(ruta) { return vista === "vscode" ? `${ruta}?destino=vscode` : ruta; }
 
   function medidor(id, d) {
@@ -738,6 +767,9 @@
   async function refrescar() {
     try {
       const r = await fetch(document.visibilityState === "visible" ? "estado?visible=1" : "estado", { credentials: "same-origin" });
+      const bEq = equipo && document.querySelector(`.muelle .icono[data-vista="equipo:${equipo}"]`);
+      if (bEq) bEq.classList.toggle("apagado", !r.ok);
+      if (equipo && !r.ok) { $("linea").textContent = tr("equipo.apagado", { nombre: equipoNombre }); return; }
       if (r.ok) {
         const e = await r.json();
         pintar(e);
@@ -824,7 +856,7 @@
     $("dicho").textContent = r.texto;
     if (r.audio) {
       reproductor.pause();
-      reproductor.src = r.audio;
+      reproductor.src = conEquipo(r.audio);
       reproductor.onended = () => estado("reposo", tr("m.linea"));
       estado("hablando", tr("m.responde"));
       reproductor.play().catch(pedirToque);

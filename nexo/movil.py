@@ -20,9 +20,10 @@ import time
 from pathlib import Path
 from typing import Awaitable, Callable
 
+import aiohttp
 from aiohttp import WSMsgType, web
 
-from . import audio
+from . import audio, equipos as equipos_
 from .oido import es_orden
 
 COOKIE = "nexo_movil"
@@ -115,7 +116,7 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
                     push_clave: Callable[[], str] | None = None, push_suscripciones=None,
                     pantalla=None, viendo_pantalla: Callable[[bool], None] | None = None,
                     tele=None, presente: Callable[[], None] | None = None, directo=None,
-                    idioma: str = "es") -> web.Application:
+                    idioma: str = "es", equipos: Callable[[], list] | None = None) -> web.Application:
     carpeta_web = Path(carpeta_web)
     firma = _firma(llave)
     fallos: dict = {}
@@ -532,7 +533,35 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         return web.FileResponse(carpeta_web / "sw.js", headers={"Service-Worker-Allowed": "/",
                                                                 "Content-Type": "text/javascript"})
 
+    # --- Otros ordenadores: este PC hace de puente (el móvil nunca ve sus llaves) ---
+    async def equipos_lista(_):
+        return web.json_response(equipos_.publico(equipos() if equipos else []))
+
+    async def equipo_puente(request: web.Request) -> web.Response:
+        ruta = request.match_info["ruta"]
+        if not equipos_.permitida(request.method, ruta):
+            raise web.HTTPNotFound()
+        e = next((x for x in (equipos() if equipos else []) if x["id"] == request.match_info["id"]), None)
+        if not e:
+            raise web.HTTPNotFound()
+        cabeceras = {"Origin": e["url"], "Cookie": f"{COOKIE}={_firma(e['llave'])}"}
+        for h in ("Content-Type", "X-Peticion"):
+            if h in request.headers:
+                cabeceras[h] = request.headers[h]
+        cuerpo = await request.read() if request.method == "POST" else None
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=180, connect=6)) as s:
+                async with s.request(request.method, f"{e['url']}/{ruta}", params=request.query, data=cuerpo,
+                                     headers=cabeceras, allow_redirects=False) as r:
+                    datos = await r.read()
+                    return web.Response(status=r.status, body=datos,
+                                        content_type=r.content_type or "application/json")
+        except (aiohttp.ClientError, asyncio.TimeoutError, OSError):
+            return web.json_response({"error": f"{e['nombre']} está desconectado o apagado."}, status=502)
+
     app = web.Application(middlewares=[sin_cache, guardian], client_max_size=MAX_AUDIO)
+    app.router.add_get("/equipos", equipos_lista)
+    app.router.add_route("*", "/equipo/{id}/{ruta:.+}", equipo_puente)
     app.router.add_get("/sw.js", sw)
     app.router.add_get("/pantalla/ws", pantalla_ws)
     app.router.add_get("/escritorio", escritorio)
