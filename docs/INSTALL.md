@@ -33,7 +33,7 @@ and your folders. Then say "Nexo" and what you want, press **Ctrl+F12**, or type
   when asked. It installs Caddy with free HTTPS at `https://nexo.<your-ip>.sslip.io` (no domain to buy) and a locked-down
   `nexo` user that can only open the tunnel to your PC. Then restart Nexo Control and link the phone again.
 - **Better speech recognition (free)**: get a free key at console.groq.com, save it as `GROQ_API_KEY` in
-  `%USERPROFILE%\.jarvispis.env` and set `"transcripcion": "groq"` in `config.json`. Your voice is then transcribed
+  `%USERPROFILE%\.jarvis\apis.env` and set `"transcripcion": "groq"` in `config.json`. Your voice is then transcribed
   by Groq's large Whisper model (faster and more accurate; the audio leaves your PC). Without internet it falls back to
   the local model.
 - **Gmail**: give it a Google app password in the setup (not your normal password).
