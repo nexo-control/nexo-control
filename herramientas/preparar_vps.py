@@ -5,6 +5,7 @@
 Una sola vez pide la contraseña del servidor (la que te dio el proveedor) y deja:
 - Caddy con HTTPS en https://nexo.<ip-con-guiones>.sslip.io (sslip.io: dirección gratis que apunta a tu IP).
 - Un usuario «nexo» sin contraseña ni consola cuya llave SOLO puede abrir el túnel hasta 127.0.0.1:47401.
+- Otro ordenador más: añade «--equipo 2» (o 3…): usa nexo2.<ip> y el puerto 47402, sin tocar el primero.
 - El PC configurado (config.json → movil) con su propia llave en %USERPROFILE%\\.ssh\\nexo_vps.
 No cambia cómo entras tú al servidor. Se puede repetir sin estropear nada (hace copia del Caddyfile).
 Servidores compatibles: Debian o Ubuntu.
@@ -20,9 +21,15 @@ PUERTO = 47401
 LLAVE = Path.home() / ".ssh" / "nexo_vps"
 
 
-def dominio(ip: str) -> str:
+def dominio(ip: str, equipo: int = 1) -> str:
+    """El primer PC es nexo.<ip>; los demás, nexo2.<ip>, nexo3.<ip>…"""
     ipaddress.IPv4Address(ip)  # ValueError si no es una IP
-    return f"nexo.{ip.replace('.', '-')}.sslip.io"
+    return f"nexo{'' if equipo == 1 else equipo}.{ip.replace('.', '-')}.sslip.io"
+
+
+def puerto_vps(equipo: int = 1) -> int:
+    """Cada PC llega al VPS por su propio puerto local (47401, 47402…)."""
+    return PUERTO + equipo - 1
 
 
 def clave_autorizada(publica: str, puerto: int = PUERTO) -> str:
@@ -58,9 +65,9 @@ caddy version
 echo "== Usuario nexo (solo túnel)"
 id nexo >/dev/null 2>&1 || useradd --create-home --shell /usr/sbin/nologin nexo
 install -d -m 700 -o nexo -g nexo /home/nexo/.ssh
-cat > /home/nexo/.ssh/authorized_keys <<'LLAVE'
-{clave_autorizada(publica, puerto)}
-LLAVE
+touch /home/nexo/.ssh/authorized_keys
+LINEA='{clave_autorizada(publica, puerto)}'
+grep -qxF "$LINEA" /home/nexo/.ssh/authorized_keys || echo "$LINEA" >> /home/nexo/.ssh/authorized_keys  # sin borrar las de otros PC
 chown nexo:nexo /home/nexo/.ssh/authorized_keys && chmod 600 /home/nexo/.ssh/authorized_keys
 echo "== Caddyfile"
 touch /etc/caddy/Caddyfile
@@ -79,11 +86,12 @@ echo "LISTO https://{dom}"
 """
 
 
-def guardar_config(ruta: Path, ip: str, llave: Path = LLAVE) -> None:
+def guardar_config(ruta: Path, ip: str, llave: Path = LLAVE, equipo: int = 1) -> None:
     ruta = Path(ruta)
     datos = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
     movil = datos.get("movil") or {}
-    movil.update({"activo": True, "vps": ip, "usuario_vps": "nexo", "llave_ssh": str(llave), "dominio": dominio(ip)})
+    movil.update({"activo": True, "vps": ip, "usuario_vps": "nexo", "llave_ssh": str(llave), "dominio": dominio(ip, equipo),
+                  "puerto_vps": puerto_vps(equipo)})
     datos["movil"] = movil
     ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -99,7 +107,8 @@ def main(args: list) -> int:
         return 1
     ip = args[0]
     usuario = args[args.index("--usuario") + 1] if "--usuario" in args else "root"
-    dom = dominio(ip)
+    equipo = int(args[args.index("--equipo") + 1]) if "--equipo" in args else 1  # 2, 3… para otros PC
+    dom = dominio(ip, equipo)
     if not LLAVE.exists():
         LLAVE.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([str(Path(_ssh()).with_name("ssh-keygen.exe")) if Path(_ssh()).is_absolute() else "ssh-keygen",
@@ -107,11 +116,11 @@ def main(args: list) -> int:
     publica = LLAVE.with_suffix(".pub").read_text(encoding="utf-8")
     print(f"Conectando con {usuario}@{ip}: escribe la contraseña del servidor si te la pide.")
     r = subprocess.run([_ssh(), "-o", "StrictHostKeyChecking=accept-new", f"{usuario}@{ip}", "sudo bash -s"],
-                       input=guion_remoto(publica, dom).encode("utf-8"))
+                       input=guion_remoto(publica, dom, puerto_vps(equipo)).encode("utf-8"))
     if r.returncode != 0:
         print("El servidor no se pudo preparar: mira el mensaje de arriba.")
         return 1
-    guardar_config(CARPETA / "config.json", ip)
+    guardar_config(CARPETA / "config.json", ip, equipo=equipo)
     print(f"Listo. Reinicia NexoControl: el móvil entrará por https://{dom}")
     return 0
 

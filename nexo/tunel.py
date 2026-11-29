@@ -20,7 +20,7 @@ def orden(cfg: dict) -> list:
     ssh = windows if os.path.exists(windows) else (shutil.which("ssh") or "ssh")
     p = m["puerto"]
     return [ssh, "-N", "-T",
-            "-R", f"127.0.0.1:{p}:127.0.0.1:{p}",
+            "-R", f"127.0.0.1:{m.get('puerto_vps') or p}:127.0.0.1:{p}",  # otro PC: otro puerto en el VPS
             "-i", m["llave_ssh"],
             "-o", "BatchMode=yes", "-o", "ExitOnForwardFailure=yes",
             "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=3",

@@ -47,3 +47,23 @@ def test_ip_no_valida():
     import pytest
     with pytest.raises(ValueError):
         pv.dominio("mi-servidor")
+
+
+def test_segundo_ordenador_tiene_su_direccion_y_su_puerto():
+    assert pv.dominio("203.0.113.7", 2) == "nexo2.203-0-113-7.sslip.io"
+    assert pv.puerto_vps(1) == 47401 and pv.puerto_vps(2) == 47402
+
+
+def test_preparar_otro_pc_no_borra_la_llave_del_primero():
+    s = pv.guion_remoto(PUB, "nexo2.203-0-113-7.sslip.io", 47402)
+    assert "cat > /home/nexo/.ssh/authorized_keys" not in s  # nada de sobrescribir
+    assert "grep -qxF" in s and ">> /home/nexo/.ssh/authorized_keys" in s
+    assert 'permitlisten="127.0.0.1:47402"' in s
+
+
+def test_configuracion_del_segundo_pc(tmp_path):
+    cfg = tmp_path / "config.json"
+    pv.guardar_config(cfg, "203.0.113.7", tmp_path / "llave", equipo=2)
+    import json
+    m = json.loads(cfg.read_text(encoding="utf-8"))["movil"]
+    assert m["dominio"] == "nexo2.203-0-113-7.sslip.io" and m["puerto_vps"] == 47402

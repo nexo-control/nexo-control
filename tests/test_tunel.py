@@ -24,3 +24,10 @@ def test_enlace_lleva_llave_y_dominio(tmp_path):
 def test_sin_activar_no_hay_enlace(tmp_path):
     c = config.cargar(tmp_path / "no.json")
     assert c["movil"]["activo"] is False and tunel.enlace(c, "abc") is None
+
+
+def test_segundo_pc_usa_otro_puerto_en_el_vps(tmp_path):
+    c = cfg_tunel(tmp_path)
+    c["movil"]["puerto_vps"] = 47402
+    o = tunel.orden(c)
+    assert o[o.index("-R") + 1] == "127.0.0.1:47402:127.0.0.1:47401"
