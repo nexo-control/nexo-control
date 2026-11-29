@@ -1,8 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://getnexocontrol.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/"/></url>
-  <url><loc>https://getnexocontrol.com/es/</loc></url>
-  <url><loc>https://getnexocontrol.com/pt/</loc></url>
+  <url><loc>https://getnexocontrol.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/"/></url>
+  <url><loc>https://getnexocontrol.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/"/></url>
+  <url><loc>https://getnexocontrol.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/about.html"/></url>
+  <url><loc>https://getnexocontrol.com/es/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/about.html"/></url>
+  <url><loc>https://getnexocontrol.com/pt/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/about.html"/></url>
+  <url><loc>https://getnexocontrol.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/privacy.html"/></url>
+  <url><loc>https://getnexocontrol.com/es/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/privacy.html"/></url>
+  <url><loc>https://getnexocontrol.com/pt/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/privacy.html"/></url>
+  <url><loc>https://getnexocontrol.com/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/terms.html"/></url>
+  <url><loc>https://getnexocontrol.com/es/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/terms.html"/></url>
+  <url><loc>https://getnexocontrol.com/pt/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnexocontrol.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/terms.html"/></url>
 </urlset>

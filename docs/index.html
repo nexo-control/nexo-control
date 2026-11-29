@@ -17,9 +17,7 @@
 <link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/">
 <link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%237FE7F2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237FE7F2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
   :root {
     --abisal: #06141B; --hondo: #0A1F29; --cristal: #0F2A36; --borde: #1B4252;
@@ -31,7 +29,10 @@
   body { margin: 0; background: var(--abisal); color: var(--niebla);
     font: 18px/1.6 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
   a { color: var(--hielo); }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+  a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+  a { text-underline-offset: .18em; }
+  ::selection { background: var(--hielo); color: var(--abisal); }
+  html { scrollbar-color: var(--borde) var(--abisal); caret-color: var(--hielo); }
   .envoltura { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
   h1, h2, h3 { font-family: "Montserrat", "Segoe UI", sans-serif; color: #fff; line-height: 1.15; }
 
@@ -83,6 +84,17 @@
   .charla .nexo { color: var(--hielo); }
   .charla .quien { display: inline-block; min-width: 54px; color: var(--baja); font-size: 14px; }
 
+  /* el anuncio: pantallas reales del programa en un móvil */
+  .ver { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 64px; align-items: center; padding: 0 0 96px; }
+  .telefono { justify-self: center; width: 100%; max-width: 340px; padding: 12px; border-radius: 46px; background: #02090D;
+    border: 1px solid var(--borde); box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .7), 0 0 0 1px rgba(127, 231, 242, .06); }
+  .telefono video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 34px; background: var(--hondo); }
+  .ver h2 { font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); margin: 0 0 14px; }
+  .ver .intro { color: var(--baja); max-width: 38em; margin: 0 0 28px; font-size: 16px; }
+  ul.lo-que-ves { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 34em; }
+  ul.lo-que-ves li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; }
+  ul.lo-que-ves li::before { content: ""; width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; border: 2px solid var(--hielo); }
+
   /* captura real */
   .captura { margin: 0 0 96px; }
   .captura img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borde); display: block; }
@@ -123,10 +135,13 @@
   .privacidad b { color: #fff; display: block; margin-bottom: 4px; }
 
   footer { border-top: 1px solid var(--borde); padding: 30px 0 48px; color: var(--baja); font-size: 15px; }
-  footer .envoltura { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer .envoltura { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; }
+  footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  footer nav a { color: var(--niebla); }
 
   @media (max-width: 860px) {
-    .portada, .instalar { grid-template-columns: 1fr; }
+    .portada, .instalar, .ver { grid-template-columns: 1fr; }
+    .ver { gap: 36px; }
     .escena { max-width: 380px; margin-bottom: 40px; }
     .funciones, .privacidad { grid-template-columns: 1fr; }
     ol.pasos { grid-template-columns: 1fr; gap: 26px; }
@@ -143,7 +158,7 @@
     <a class="marca" href="#">NEXOCONTROL</a>
     <div class="derecha">
     <nav class="enlaces" aria-label="Sections">
-      <a href="#what">What it does</a><a href="#how">How it works</a><a href="#install">Install</a>
+      <a href="#video">Video</a><a href="#what">What it does</a><a href="#how">How it works</a><a href="#install">Install</a>
       <a href="https://github.com/nexo-control/nexo-control">GitHub</a>
     </nav>
     <span class="idiomas"><a aria-current="page" lang="en">EN</a> <a href="es/" lang="es" hreflang="es">ES</a> <a href="pt/" lang="pt" hreflang="pt">PT</a></span>
@@ -181,6 +196,26 @@
         </div>
       </div>
     </div>
+
+    <section id="video" class="ver">
+      <div class="telefono">
+        <video controls playsinline preload="none" width="720" height="1280" poster="video/portada-en.jpg"
+          aria-label="NexoControl ad, 92 seconds, with voice-over">
+          <source src="video/nexocontrol-en.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h2>See it in 90 seconds</h2>
+        <p class="intro">The phone and computer screens are the real app. Some scenes around them were created with AI to show
+          where you might be.</p>
+        <ul class="lo-que-ves">
+          <li>Give VS Code a task from your phone and watch it code at home.</li>
+          <li>The Nexo tab: your PC's temperatures, status and Claude usage, live.</li>
+          <li>Ask Nexo for something else while VS Code keeps working.</li>
+          <li>Your PC on any TV, with the phone as a trackpad and keyboard.</li>
+        </ul>
+      </div>
+    </section>
 
     <figure class="captura">
       <img src="img/hud.png" width="1600" height="900" alt="The NexoControl screen on a PC: live processor, memory and disk data around the core, and a conversation with three real answers.">
@@ -258,6 +293,7 @@ py -3.12 -m venv .venv
     <span>NexoControl · MIT license · An independent project, not affiliated with Anthropic. It runs Claude Code;
       Claude is a trademark of Anthropic.</span>
     <span><a href="mailto:hola@getnexocontrol.com">hola@getnexocontrol.com</a> · <a href="https://github.com/nexo-control/nexo-control">github.com/nexo-control/nexo-control</a></span>
+    <nav aria-label="About and legal"><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a></nav>
   </div>
 </footer>
 <script>

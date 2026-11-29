@@ -12,6 +12,7 @@ DOMINIO = "https://getnexocontrol.com"
 
 COMUN = [
     ('href="img/', 'href="../img/'), ('src="img/', 'src="../img/'), ('content="img/', 'content="../img/'),
+    ('href="fuentes/', 'href="../fuentes/'), ('src="video/', 'src="../video/'), ('poster="video/', 'poster="../video/'),
 ]
 
 ES = [
@@ -90,6 +91,19 @@ ES = [
     ('estado.textContent = "Listening";', 'estado.textContent = "Escuchando";'),
     ('estado.textContent = "Thinking";', 'estado.textContent = "Pensando";'),
     ('estado.textContent = "Speaking";', 'estado.textContent = "Hablando";'),
+    # sección del vídeo y pie (29-nov-2026)
+    (">Video</a>", ">Vídeo</a>"),
+    ("nexocontrol-en.mp4", "nexocontrol-es.mp4"), ("portada-en.jpg", "portada-es.jpg"),
+    ('aria-label="NexoControl ad, 92 seconds, with voice-over"', 'aria-label="Anuncio de NexoControl, 92 segundos, con voz"'),
+    ("<h2>See it in 90 seconds</h2>", "<h2>Míralo en 90 segundos</h2>"),
+    ("The phone and computer screens are the real app. Some scenes around them were created with AI to show\n          where you might be.",
+     "Las pantallas del móvil y del ordenador son las del programa de verdad. Algunas escenas de alrededor\n          están hechas con IA para mostrar dónde podrías estar."),
+    ("Give VS Code a task from your phone and watch it code at home.", "Le das una tarea a VS Code desde el móvil y ves cómo programa en casa."),
+    ("The Nexo tab: your PC's temperatures, status and Claude usage, live.", "La pestaña Nexo: temperaturas, estado del PC y uso de Claude, en directo."),
+    ("Ask Nexo for something else while VS Code keeps working.", "Le pides otra cosa a Nexo mientras VS Code sigue trabajando."),
+    ("Your PC on any TV, with the phone as a trackpad and keyboard.", "Tu PC en cualquier tele, con el móvil como trackpad y teclado."),
+    ('aria-label="About and legal"><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a>',
+     'aria-label="Sobre el proyecto y legal"><a href="about.html">Quiénes somos y contacto</a><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones de uso</a>'),
 ]
 
 PT = [
@@ -168,6 +182,19 @@ PT = [
     ('estado.textContent = "Listening";', 'estado.textContent = "Ouvindo";'),
     ('estado.textContent = "Thinking";', 'estado.textContent = "Pensando";'),
     ('estado.textContent = "Speaking";', 'estado.textContent = "Falando";'),
+    # seção do vídeo e rodapé (29-nov-2026)
+    (">Video</a>", ">Vídeo</a>"),
+    ("nexocontrol-en.mp4", "nexocontrol-es.mp4"), ("portada-en.jpg", "portada-es.jpg"),
+    ('aria-label="NexoControl ad, 92 seconds, with voice-over"', 'aria-label="Anúncio do NexoControl, 92 segundos, narrado em espanhol"'),
+    ("<h2>See it in 90 seconds</h2>", "<h2>Veja em 90 segundos</h2>"),
+    ("The phone and computer screens are the real app. Some scenes around them were created with AI to show\n          where you might be.",
+     "As telas do celular e do computador são do programa de verdade. Algumas cenas ao redor foram feitas\n          com IA para mostrar onde você pode estar. Narração em espanhol."),
+    ("Give VS Code a task from your phone and watch it code at home.", "Você dá uma tarefa ao VS Code pelo celular e vê ele programar em casa."),
+    ("The Nexo tab: your PC's temperatures, status and Claude usage, live.", "A aba Nexo: temperaturas, estado do PC e uso do Claude, ao vivo."),
+    ("Ask Nexo for something else while VS Code keeps working.", "Você pede outra coisa ao Nexo enquanto o VS Code continua trabalhando."),
+    ("Your PC on any TV, with the phone as a trackpad and keyboard.", "Seu PC em qualquer TV, com o celular como trackpad e teclado."),
+    ('aria-label="About and legal"><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a>',
+     'aria-label="Sobre o projeto e legal"><a href="about.html">Quem somos e contato</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos de uso</a>'),
 ]
 
 IDIOMAS = {"es": ES, "pt": PT}

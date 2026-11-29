@@ -52,3 +52,18 @@ demo/audio/*.wav
 demo/revision*/
 SOLICITUDES.md
 instalar.log
+demo/vertical/*.mp4
+
+# anuncio: material generado y pesado
+demo/anuncio/real/
+demo/anuncio/gen/
+demo/anuncio/*.mp4
+demo/anuncio/*.mp3
+demo/anuncio/*.wav
+demo/anuncio/registro.jsonl
+demo/anuncio/refs.json
+demo/anuncio/comp/
+demo/anuncio/comp_*/
+demo/anuncio/comp2_*/
+demo/anuncio/comp3_*/
+docs/video/
