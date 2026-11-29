@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo</title>
+<link rel="stylesheet" href="nexo.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%237FE7F2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237FE7F2'/%3E%3C/svg%3E">
+</head>
+<body data-vista="nexo">
+<header class="barra">
+  <h1 class="marca">Nexo</h1>
+  <p class="reloj"><span id="hora">--:--</span> <span id="fecha"></span></p>
+  <p class="viendo" id="viendo" hidden data-t="viendo.movil"></p>
+  <p class="conexion" id="conexion" data-ok="no" data-t="con.conectando"></p>
+</header>
+
+<main class="hud">
+  <div class="columna izquierda">
+    <section class="panel solo-vscode cuenta" aria-labelledby="t-cuenta">
+      <h2 id="t-cuenta" data-t="cuenta.titulo"></h2>
+      <dl class="ficha">
+        <div><dt data-t="cuenta.acceso"></dt><dd id="c-metodo">--</dd></div>
+        <div><dt data-t="cuenta.correo"></dt><dd id="c-correo">--</dd></div>
+        <div><dt data-t="cuenta.org"></dt><dd id="c-org">--</dd></div>
+        <div><dt data-t="cuenta.plan"></dt><dd id="c-plan">--</dd></div>
+        <div><dt data-t="cuenta.modelo"></dt><dd id="c-modelo">--</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel solo-vscode limites" aria-labelledby="t-limites">
+      <h2 id="t-limites" data-t="uso.titulo"></h2>
+      <div class="medidores">
+        <figure class="medidor" id="g-sesion">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="pista" cx="60" cy="60" r="50"/>
+            <circle class="dato" cx="60" cy="60" r="50" pathLength="100"/>
+          </svg>
+          <span class="pct">--</span>
+          <figcaption><b data-t="uso.sesion"></b><span class="renueva">--</span></figcaption>
+        </figure>
+        <figure class="medidor" id="g-semana">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="pista" cx="60" cy="60" r="50"/>
+            <circle class="dato" cx="60" cy="60" r="50" pathLength="100"/>
+          </svg>
+          <span class="pct">--</span>
+          <figcaption><b data-t="uso.semana"></b><span class="renueva">--</span></figcaption>
+        </figure>
+      </div>
+      <p class="nota-uso" id="nota-uso" data-t="uso.leyendo"></p>
+    </section>
+
+    <section class="panel solo-nexo temps" aria-labelledby="t-temps">
+      <h2 id="t-temps" data-t="temps.titulo"></h2>
+      <div class="grande">
+        <div class="medida" id="m-cpu"><span class="valor">--</span><span class="unidad">°C</span><span class="nombre" data-t="temps.cpu"></span></div>
+        <div class="medida" id="m-gpu"><span class="valor">--</span><span class="unidad">°C</span><span class="nombre" data-t="temps.gpu"></span></div>
+      </div>
+      <ul class="discos-temp" id="discos-temp"></ul>
+      <p class="nota" id="nota-temps" hidden data-t="temps.sin"></p>
+    </section>
+
+    <section class="panel solo-nexo uso" aria-labelledby="t-uso">
+      <h2 id="t-uso" data-t="pc.titulo"></h2>
+      <dl class="barras">
+        <div><dt data-t="pc.cpu"></dt><dd><meter id="u-cpu" min="0" max="100" value="0"></meter><span id="u-cpu-t">--</span></dd></div>
+        <div><dt data-t="pc.ram"></dt><dd><meter id="u-ram" min="0" max="100" value="0"></meter><span id="u-ram-t">--</span></dd></div>
+        <div><dt data-t="pc.red"></dt><dd class="red"><span id="u-bajada">--</span> <span data-t="pc.bajando"></span> <span id="u-subida">--</span> <span data-t="pc.subiendo"></span></dd></div>
+      </dl>
+      <h3 data-t="pc.libre"></h3>
+      <ul class="discos-libre" id="discos-libre"></ul>
+    </section>
+  </div>
+
+  <div class="columna medio">
+    <section class="centro" data-t-aria="nucleo.aria">
+      <svg class="nucleo" id="nucleo" viewBox="0 0 400 400" role="img" aria-labelledby="estado-texto">
+        <defs>
+          <radialGradient id="brillo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7FE7F2" stop-opacity=".55"/>
+            <stop offset="60%" stop-color="#7FE7F2" stop-opacity=".08"/>
+            <stop offset="100%" stop-color="#7FE7F2" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle class="halo" cx="200" cy="200" r="120" fill="url(#brillo)"/>
+        <g class="marcas" id="marcas"></g>
+        <!-- anillos de datos: fuera temperatura del procesador, medio memoria, dentro uso del procesador -->
+        <circle class="pista" cx="200" cy="200" r="170"/>
+        <circle class="dato" id="a-temp" cx="200" cy="200" r="170" pathLength="100"/>
+        <circle class="pista" cx="200" cy="200" r="140"/>
+        <circle class="dato" id="a-ram" cx="200" cy="200" r="140" pathLength="100"/>
+        <circle class="pista" cx="200" cy="200" r="110"/>
+        <circle class="dato" id="a-cpu" cx="200" cy="200" r="110" pathLength="100"/>
+        <g class="giro"><circle class="barrido" cx="200" cy="200" r="88" pathLength="100"/></g>
+        <circle class="corazon" cx="200" cy="200" r="58"/>
+        <text class="estado-texto" id="estado-texto" x="200" y="208" text-anchor="middle" data-t="estado.reposo"></text>
+      </svg>
+      <ul class="leyenda">
+        <li><i class="l-temp"></i><span data-t="leyenda.temp"></span></li>
+        <li><i class="l-ram"></i><span data-t="leyenda.ram"></span></li>
+        <li><i class="l-cpu"></i><span data-t="leyenda.cpu"></span></li>
+      </ul>
+      <div class="mandos">
+        <button class="boton principal" id="b-hablar" type="button" data-t="b.hablar"></button>
+        <button class="boton" id="b-escucha" type="button" aria-pressed="false"></button>
+        <button class="boton" id="b-vincular-grande" type="button" data-t="b.vincular_grande"></button>
+      </div>
+      <p class="ayuda" id="ayuda"></p>
+    </section>
+
+    <section class="panel solo-vscode codigo" aria-labelledby="t-codigo">
+      <div class="cabeza"><h2 id="t-codigo" data-t="cod.titulo"></h2><span class="fichero" id="cod-fichero"></span></div>
+      <pre class="pantallita" id="cod"><code id="cod-texto"></code><i class="cursor"></i></pre>
+    </section>
+
+    <section class="panel solo-nexo analisis" aria-labelledby="t-analisis">
+      <h2 id="t-analisis" data-t="an.titulo"></h2>
+      <ul class="avisos" id="avisos"><li class="aviso" data-nivel="ok" data-t="an.revisando"></li></ul>
+    </section>
+  </div>
+
+  <section class="panel conversacion solo-vscode chat-vs" aria-labelledby="t-vs">
+    <div class="cabeza">
+      <h2 id="t-vs" data-t="vs.titulo"></h2>
+      <span class="titulo-vs" id="vs-titulo"></span>
+    </div>
+    <ol class="mensajes" id="vs-mensajes" aria-live="polite"></ol>
+    <form class="escribir" id="f-vs">
+      <label class="oculto" for="vs-entrada" data-t="vs.etiqueta"></label>
+      <input id="vs-entrada" autocomplete="off" data-t-ph="vs.ph">
+      <button class="boton" type="submit" data-t="b.enviar"></button>
+    </form>
+  </section>
+
+  <section class="panel conversacion solo-nexo" aria-labelledby="t-conv">
+    <div class="cabeza">
+      <h2 id="t-conv" data-t="conv.titulo"></h2>
+      <span class="enlaces">
+        <button class="enlace" id="b-vincular" type="button" data-t="conv.vincular"></button>
+        <button class="enlace" id="b-olvidar" type="button" data-t="conv.olvidar"></button>
+      </span>
+    </div>
+    <ol class="mensajes" id="mensajes" aria-live="polite"></ol>
+    <form class="escribir" id="f-escribir">
+      <label class="oculto" for="entrada" data-t="conv.etiqueta"></label>
+      <input id="entrada" autocomplete="off" data-t-ph="conv.ph">
+      <button class="boton" type="submit" data-t="b.enviar"></button>
+    </form>
+  </section>
+</main>
+<nav class="muelle" data-t-aria="muelle.aria">
+  <button class="icono" type="button" data-vista="nexo" aria-pressed="true">
+    <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg></span>
+    <span class="nombre">Nexo</span>
+  </button>
+  <button class="icono" type="button" data-vista="vscode" aria-pressed="false">
+    <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="nombre">VS Code</span>
+  </button>
+</nav>
+<dialog class="qr" id="d-qr" aria-labelledby="t-qr">
+  <h2 id="t-qr" data-t="qr.titulo"></h2>
+  <p data-t="qr.abre"></p>
+  <p class="qr-direccion" id="qr-direccion"></p>
+  <p data-t="qr.numero"></p>
+  <p class="qr-codigo" id="qr-codigo"></p>
+  <p class="qr-o" data-t="qr.escanea"></p>
+  <div class="qr-imagen" id="qr-imagen"></div>
+  <p class="qr-aviso" data-t="qr.aviso"></p>
+  <form method="dialog"><button class="boton principal" data-t="b.cerrar"></button></form>
+</dialog>
+<script src="textos.js"></script>
+<script src="nexo.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo · Setup</title>
+<link rel="stylesheet" href="nexo.css">
+<style>
+  .asistente { max-width: 40em; margin: 4vh auto; padding: 0 1.5em 3em; display: grid; gap: 1.2em; }
+  .asistente h1 { font-size: 2em; font-weight: 300; letter-spacing: .3em; color: var(--hielo); }
+  .paso { display: grid; gap: .6em; }
+  .paso label { color: var(--niebla-baja); font-size: .9em; }
+  .paso input, .paso select { width: 100%; padding: .6em .8em; background: rgba(6, 20, 27, .7); border: 1px solid var(--cristal-borde);
+    border-radius: 3px; color: var(--niebla); font: inherit; }
+  .fila { display: flex; gap: .6em; }
+  .opciones { list-style: none; padding: 0; margin: 0; display: grid; gap: .3em; }
+  .opciones button { width: 100%; text-align: left; }
+  .nota { color: var(--niebla-baja); font-size: .85em; }
+  .nota a { color: var(--hielo); }
+  .error { color: var(--coral); min-height: 1.2em; }
+</style>
+</head>
+<body>
+<main class="asistente">
+  <h1>Nexo</h1>
+  <p id="t-intro"></p>
+  <section class="paso panel">
+    <h2 id="t-idioma"></h2>
+    <select id="idioma"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option></select>
+  </section>
+  <section class="paso panel">
+    <h2 id="t-tu"></h2>
+    <label for="nombre" id="t-nombre"></label><input id="nombre" autocomplete="given-name">
+    <label for="palabra" id="t-palabra"></label><input id="palabra" value="nexo">
+  </section>
+  <section class="paso panel">
+    <h2 id="t-ciudad"></h2>
+    <div class="fila"><input id="ciudad-q"><button class="boton" type="button" id="b-ciudad"></button></div>
+    <ul class="opciones" id="ciudades"></ul>
+    <p class="nota" id="ciudad-elegida"></p>
+  </section>
+  <section class="paso panel">
+    <h2 id="t-carpetas"></h2>
+    <div id="carpetas"></div>
+  </section>
+  <section class="paso panel">
+    <h2 id="t-correo"></h2>
+    <p class="nota" id="t-correo-nota"></p>
+    <input id="correo" type="email" autocomplete="off" placeholder="you@gmail.com">
+    <input id="clave" type="password" autocomplete="off" placeholder="xxxx xxxx xxxx xxxx">
+  </section>
+  <p class="error" id="error"></p>
+  <button class="boton principal" type="button" id="b-guardar"></button>
+</main>
+<script>
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const T = {
+    en: { intro: "Let's set up Nexo on this computer. You can change all of this later.", idioma: "Language",
+      tu: "You", nombre: "Your name (optional)", palabra: "Word to wake Nexo up", ciudad: "Your city (for the weather)",
+      buscar: "Search", carpetas: "Your folders (detected automatically)", correo: "Gmail (optional)",
+      correoNota: 'Create an app password at <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a> (it is not your Gmail password). It is stored only on this computer.',
+      guardar: "Save and start", elegida: "Chosen:", nada: "No city found.", error: "Could not save. Try again.",
+      carp: { escritorio: "Desktop", documentos: "Documents", descargas: "Downloads", imagenes: "Pictures", musica: "Music", videos: "Videos" } },
+    es: { intro: "Vamos a preparar Nexo en este ordenador. Todo se puede cambiar después.", idioma: "Idioma",
+      tu: "Tú", nombre: "Tu nombre (opcional)", palabra: "Palabra para despertar a Nexo", ciudad: "Tu ciudad (para el tiempo)",
+      buscar: "Buscar", carpetas: "Tus carpetas (detectadas solas)", correo: "Gmail (opcional)",
+      correoNota: 'Crea una contraseña de aplicación en <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a> (no es tu contraseña de Gmail). Se guarda solo en este ordenador.',
+      guardar: "Guardar y empezar", elegida: "Elegida:", nada: "No encuentro esa ciudad.", error: "No se ha podido guardar. Prueba otra vez.",
+      carp: { escritorio: "Escritorio", documentos: "Documentos", descargas: "Descargas", imagenes: "Imágenes", musica: "Música", videos: "Vídeos" } },
+    pt: { intro: "Vamos preparar o Nexo neste computador. Tudo pode ser mudado depois.", idioma: "Idioma",
+      tu: "Você", nombre: "Seu nome (opcional)", palabra: "Palavra para acordar o Nexo", ciudad: "Sua cidade (para o tempo)",
+      buscar: "Buscar", carpetas: "Suas pastas (detectadas sozinhas)", correo: "Gmail (opcional)",
+      correoNota: 'Crie uma senha de app em <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a> (não é a sua senha do Gmail). Fica guardada só neste computador.',
+      guardar: "Salvar e começar", elegida: "Escolhida:", nada: "Não encontrei essa cidade.", error: "Não foi possível salvar. Tente de novo.",
+      carp: { escritorio: "Área de trabalho", documentos: "Documentos", descargas: "Downloads", imagenes: "Imagens", musica: "Música", videos: "Vídeos" } },
+  };
+  let datos = { carpetas: {} }, ciudad = null;
+  const t = () => T[$("idioma").value] || T.en;
+
+  function textos() {
+    const x = t();
+    document.documentElement.lang = $("idioma").value;
+    $("t-intro").textContent = x.intro; $("t-idioma").textContent = x.idioma; $("t-tu").textContent = x.tu;
+    $("t-nombre").textContent = x.nombre; $("t-palabra").textContent = x.palabra; $("t-ciudad").textContent = x.ciudad;
+    $("b-ciudad").textContent = x.buscar; $("t-carpetas").textContent = x.carpetas; $("t-correo").textContent = x.correo;
+    $("t-correo-nota").innerHTML = x.correoNota; $("b-guardar").textContent = x.guardar;
+    if (ciudad) $("ciudad-elegida").textContent = `${x.elegida} ${ciudad.nombre}${ciudad.lugar ? " (" + ciudad.lugar + ")" : ""}`;
+    pintarCarpetas();
+  }
+  function pintarCarpetas() {
+    const caja = $("carpetas"); caja.replaceChildren();
+    for (const [k, nombre] of Object.entries(t().carp)) {
+      const l = document.createElement("label"); l.textContent = nombre; l.htmlFor = `c-${k}`;
+      const i = document.createElement("input"); i.id = `c-${k}`; i.value = datos.carpetas[k] || "";
+      i.oninput = () => { datos.carpetas[k] = i.value; };
+      caja.append(l, i);
+    }
+  }
+  async function buscarCiudad() {
+    const q = $("ciudad-q").value.trim();
+    if (!q) return;
+    const lista = await (await fetch(`api/ciudades?q=${encodeURIComponent(q)}`)).json();
+    const ul = $("ciudades"); ul.replaceChildren();
+    if (!lista.length) { ul.textContent = t().nada; return; }
+    for (const c of lista) {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.className = "boton"; b.type = "button"; b.textContent = `${c.nombre} — ${c.lugar}`;
+      b.onclick = () => { ciudad = c; ul.replaceChildren(); textos(); };
+      li.appendChild(b); ul.appendChild(li);
+    }
+  }
+  async function guardar() {
+    $("error").textContent = "";
+    const cuerpo = { idioma: $("idioma").value, nombre: $("nombre").value.trim(), palabra: ($("palabra").value.trim() || "nexo").toLowerCase(),
+      carpetas: datos.carpetas };
+    if (ciudad) cuerpo.ciudad = { nombre: ciudad.nombre, lat: ciudad.lat, lon: ciudad.lon };
+    if ($("correo").value.trim() && $("clave").value.trim()) cuerpo.correo = { direccion: $("correo").value.trim(), clave: $("clave").value.trim() };
+    try {
+      const r = await fetch("api/configuracion", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+      if (!r.ok) throw new Error();
+      $("clave").value = "";
+      location.href = "/";
+    } catch (e) { $("error").textContent = t().error; }
+  }
+  $("idioma").onchange = textos;
+  $("b-ciudad").onclick = buscarCiudad;
+  $("ciudad-q").addEventListener("keydown", (e) => { if (e.key === "Enter") buscarCiudad(); });
+  $("b-guardar").onclick = guardar;
+  fetch("api/configuracion").then((r) => r.json()).then((d) => {
+    datos = d; datos.carpetas = d.carpetas || {};
+    if (d.idioma) $("idioma").value = d.idioma;
+    else if (navigator.language) { const l = navigator.language.slice(0, 2); if (T[l]) $("idioma").value = l; }
+    if (d.nombre) $("nombre").value = d.nombre;
+    if (d.palabra) $("palabra").value = d.palabra;
+    if (d.ciudad && d.ciudad.nombre) ciudad = d.ciudad;
+    textos();
+  });
+  textos();
+})();
+</script>
+</body>
+</html>

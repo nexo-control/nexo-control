@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nexo Control demo</title>
+<style>
+  @font-face { font-family: "Montserrat"; src: url("fuentes/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
+  :root { --abisal: #06141B; --hielo: #7FE7F2; --niebla: #CFE3E8; --baja: #86A5AD; }
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--abisal);
+    font-family: "Montserrat", "Segoe UI", sans-serif; color: var(--niebla); }
+  .capa { position: absolute; inset: 0; }
+  .fondo { background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(127, 231, 242, .13), transparent 70%), var(--abisal); }
+  video.clip { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+  /* entrada */
+  .anillos { position: absolute; left: 50%; top: 50%; width: 1040px; height: 1040px; margin: -520px 0 0 -520px; }
+  .anillos circle { fill: none; stroke: var(--hielo); }
+  .titulo { position: absolute; left: 0; right: 0; top: 452px; text-align: center; }
+  .titulo h1 { margin: 0; font-weight: 300; font-size: 112px; letter-spacing: .14em; color: #fff; }
+  .titulo p { margin: 26px 0 0; font-weight: 500; font-size: 40px; color: var(--niebla); }
+
+  /* rótulos sobre la grabación: en el hueco vacío del panel de la izquierda */
+  .rotulo { position: absolute; left: 66px; top: 736px; width: 470px; }
+  .rotulo i { display: block; width: 72px; height: 4px; background: var(--hielo); border-radius: 2px; margin-bottom: 20px; }
+  .rotulo b { display: block; font-weight: 700; font-size: 44px; line-height: 1.12; color: #fff; }
+  .rotulo span { display: block; margin-top: 12px; font-weight: 500; font-size: 26px; color: var(--baja); }
+
+  /* resumen */
+  .resumen { position: absolute; left: 260px; top: 230px; width: 1400px; }
+  .resumen h2 { margin: 0 0 54px; font-weight: 300; font-size: 64px; letter-spacing: .04em; color: #fff; }
+  .resumen ul { list-style: none; margin: 0; padding: 0; }
+  .resumen li { display: flex; align-items: center; gap: 30px; font-weight: 600; font-size: 46px; line-height: 1; margin-bottom: 40px; }
+  .resumen li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--hielo); flex: none; }
+
+  /* final */
+  .final { position: absolute; left: 0; right: 0; top: 400px; text-align: center; }
+  .final h1 { margin: 0; font-weight: 300; font-size: 128px; letter-spacing: .14em; color: #fff; }
+  .final p { margin: 34px 0 0; font-weight: 500; font-size: 38px; color: var(--niebla); }
+  .final small { display: block; margin-top: 18px; font-weight: 500; font-size: 30px; color: var(--baja); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-width="1920" data-height="1080">
+
+  <!-- 0 – 3,6 s: entrada -->
+  <div id="entrada" class="capa fondo clip" data-start="0" data-duration="6.0" data-track-index="2">
+    <svg class="anillos" viewBox="0 0 400 400" aria-hidden="true">
+      <circle id="r1" cx="200" cy="200" r="190" stroke-width="1.5" stroke-dasharray="2 8" opacity=".55"/>
+      <circle id="r2" cx="200" cy="200" r="165" stroke-width="5" stroke-dasharray="300 737" opacity=".85"/>
+      <circle id="r3" cx="200" cy="200" r="140" stroke-width="5" stroke-dasharray="190 690" opacity=".6"/>
+    </svg>
+    <div class="titulo"><h1 id="t1">NEXO CONTROL</h1><p id="t2">Talk to your Windows PC. Claude does the rest.</p></div>
+  </div>
+
+  <!-- 3,6 – 26 s: la grabación real, en tres trozos -->
+  <video id="vA" class="clip" src="hud.mp4" muted playsinline data-start="5.8" data-duration="5.0" data-media-start="7.6" data-track-index="0"></video>
+  <video id="vB" class="clip" src="hud.mp4" muted playsinline data-start="10.8" data-duration="5.2" data-media-start="13.2" data-track-index="0"></video>
+  <video id="vC" class="clip" src="hud.mp4" muted playsinline data-start="16.0" data-duration="12.2" data-media-start="18.8" data-track-index="0"></video>
+
+  <div id="rA" class="rotulo clip" data-start="5.8" data-duration="5.0" data-track-index="1"><i></i><b>Instant answers about your PC</b></div>
+  <div id="rB" class="rotulo clip" data-start="10.8" data-duration="5.2" data-track-index="1"><i></i><b>Local weather, no account or key</b></div>
+  <div id="rC" class="rotulo clip" data-start="16.0" data-duration="12.2" data-track-index="1"><i></i><b>Everything else goes to Claude</b><span>Shown in real time</span></div>
+
+  <!-- 28 – 38,4 s: lo demás -->
+  <div id="resumen" class="capa fondo clip" data-start="28.0" data-duration="10.6" data-track-index="2">
+    <div class="resumen">
+      <h2 id="h2">Also in Nexo Control</h2>
+      <ul>
+        <li>Talk to it from your phone</li>
+        <li>Control your PC from any browser</li>
+        <li>Share your screen to an Android TV</li>
+        <li>Gmail, timers, reminders and lists</li>
+        <li>AI images and videos, cheapest model first</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 38,4 – 43,4 s: final -->
+  <div id="final" class="capa fondo clip" data-start="38.4" data-duration="5.0" data-track-index="3">
+    <div class="final">
+      <h1 id="f1">NEXO CONTROL</h1>
+      <p id="f2">Runs on Windows with your own Claude subscription</p>
+      <small id="f3">In English, Spanish and Portuguese</small>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const suave = "power3.out";
+  tl.set(["#resumen", "#final"], { opacity: 0 }, 0);
+
+  // Entrada: los anillos giran y se abren; el título sube; al final todo se funde hacia la grabación
+  tl.fromTo("#r1", { rotation: -40, scale: .7, opacity: 0, transformOrigin: "50% 50%" }, { rotation: 20, scale: 1, opacity: .35, duration: 5.8, ease: "power2.out" }, 0);
+  tl.fromTo("#r2", { rotation: 90, scale: .6, opacity: 0, transformOrigin: "50% 50%" }, { rotation: -30, scale: 1, opacity: .4, duration: 5.8, ease: "power2.out" }, 0.1);
+  tl.fromTo("#r3", { rotation: -120, scale: .5, opacity: 0, transformOrigin: "50% 50%" }, { rotation: 40, scale: 1, opacity: .28, duration: 5.8, ease: "power2.out" }, 0.2);
+  tl.fromTo("#t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: suave }, 0.35);
+  tl.fromTo("#t2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: suave }, 0.85);
+  tl.to("#entrada", { opacity: 0, scale: 1.04, duration: .45, ease: "power2.in" }, 5.55);
+  tl.fromTo("#vA", { scale: 1.035 }, { scale: 1, duration: 1.2, ease: suave }, 5.8);
+
+  // Rótulos: entra la raya, luego el texto; salen antes del corte
+  for (const [id, inicio, dur] of [["#rA", 5.8, 5.0], ["#rB", 10.8, 5.2], ["#rC", 16.0, 12.2]]) {
+    tl.fromTo(`${id} i`, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: .5, ease: suave }, inicio + .35);
+    tl.fromTo(`${id} b`, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: suave }, inicio + .5);
+    if (id === "#rC") tl.fromTo("#rC span", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: suave }, inicio + .8);
+    tl.to(id, { opacity: 0, y: -10, duration: .35, ease: "power2.in" }, inicio + dur - .45);
+  }
+
+  // Resumen: entra por encima de la grabación y cada línea aparece en orden
+  tl.fromTo("#resumen", { opacity: 0 }, { opacity: 1, duration: .5, ease: "power1.out" }, 28.0);
+  tl.fromTo("#h2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: suave }, 28.2);
+  tl.fromTo("#resumen li", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: .6, ease: suave, stagger: 1.55 }, 29.0);
+  tl.to("#resumen", { opacity: 0, duration: .45, ease: "power2.in" }, 38.15);
+
+  // Final
+  tl.fromTo("#final", { opacity: 0 }, { opacity: 1, duration: .45 }, 38.4);
+  tl.fromTo("#f1", { y: 30, opacity: 0, scale: 1.06 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, ease: suave }, 38.5);
+  tl.fromTo("#f2", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: suave }, 39.1);
+  tl.fromTo("#f3", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: suave }, 39.5);
+  tl.to("#final", { opacity: 0, duration: .6, ease: "power1.in" }, 42.8);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+</script>
+</body>
+</html>

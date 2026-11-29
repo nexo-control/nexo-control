@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nexo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+  img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  p { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; color: #7FE7F2;
+      font: 300 2.4vw "Segoe UI", system-ui, sans-serif; letter-spacing: .05em; text-align: center; padding: 0 10vw; }
+  p[hidden] { display: none; }
+  p b { display: block; font-weight: 600; font-size: 9vw; letter-spacing: .25em; color: #fff; margin: 2vw 0; }
+  p small { display: block; font-size: 1.6vw; color: #8FAEB6; }
+</style>
+</head>
+<body>
+<img id="pantalla" alt="">
+<p id="aviso"></p>
+<script>
+"use strict";
+// La pantalla del ordenador en directo. Cada imagen se pide al pintar la anterior («listo»), así nunca se acumulan.
+// Textos en el idioma de la propia tele (esta página la sirve la parte de Nexo que habla con la tele)
+const T = { es: ["Conectando con el ordenador…", "Pantalla de Nexo cerrada. Vuelve a compartirla desde el móvil.",
+                "En el móvil, en Nexo → Pantalla → Tele, escribe este número:", "Caduca en 10 minutos.",
+                "No hay conexión con Nexo. ¿Está encendido el ordenador?"],
+  en: ["Connecting to the computer…", "Nexo screen closed. Share it again from your phone.",
+       "On your phone, in Nexo → Screen → TV, type this number:", "It expires in 10 minutes.",
+       "No connection to Nexo. Is the computer on?"],
+  pt: ["Conectando ao computador…", "Tela do Nexo fechada. Compartilhe de novo pelo celular.",
+       "No celular, em Nexo → Tela → TV, digite este número:", "Expira em 10 minutos.",
+       "Sem conexão com o Nexo. O computador está ligado?"] };
+const TX = T[(navigator.language || "en").slice(0, 2)] || T.en;
+const img = document.getElementById("pantalla"), aviso = document.getElementById("aviso");
+aviso.textContent = TX[0];
+let clave = new URLSearchParams(location.search).get("t") || "";
+let url = null, fallos = 0;
+// Sin clave (abierta a mano en el navegador de la tele, en casa o por internet): se pide un número para el móvil
+async function pedirCodigo() {
+  try {
+    const d = await (await fetch("/tv/nuevo", { method: "POST" })).json();
+    aviso.textContent = "";
+    aviso.append(TX[2], Object.assign(document.createElement("b"), { textContent: d.codigo }),
+                 Object.assign(document.createElement("small"), { textContent: TX[3] }));
+    aviso.hidden = false;
+    const fin = Date.now() + 9.5 * 60 * 1000;
+    while (Date.now() < fin) {
+      await new Promise((r) => setTimeout(r, 1500));
+      const e = await (await fetch(`/tv/espera?id=${encodeURIComponent(d.id)}`)).json();
+      if (e.t) { clave = e.t; aviso.textContent = TX[0]; conectar(); return; }
+    }
+    pedirCodigo();
+  } catch (err) {
+    aviso.textContent = TX[4];
+    setTimeout(pedirCodigo, 5000);
+  }
+}
+function conectar() {
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/tv/ws?t=${encodeURIComponent(clave)}`);
+  ws.binaryType = "blob";
+  ws.onmessage = (ev) => {
+    const anterior = url;
+    url = URL.createObjectURL(ev.data);
+    img.onload = () => {
+      aviso.hidden = true; fallos = 0;
+      if (anterior) URL.revokeObjectURL(anterior);
+      if (ws.readyState === 1) ws.send("listo");
+    };
+    img.src = url;
+  };
+  ws.onclose = () => {
+    fallos++;
+    if (fallos > 3) {  // dejaron de compartir o el ordenador está apagado
+      img.removeAttribute("src");
+      aviso.textContent = TX[1];
+      aviso.hidden = false;
+      clave = ""; fallos = 0;
+      setTimeout(pedirCodigo, 4000);
+      return;
+    }
+    setTimeout(conectar, 1500);
+  };
+}
+if (clave) conectar(); else pedirCodigo();
+</script>
+</body>
+</html>

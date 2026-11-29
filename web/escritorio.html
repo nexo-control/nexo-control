@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nexo · tu ordenador</title>
+<link rel="icon" href="nexo-192.png">
+<style>
+  :root { --abisal: #06141B; --cristal: #0C2430; --borde: #17404F; --hielo: #7FE7F2; --niebla: #CFE3E8; --baja: #86A5AD; --ambar: #F5B44A;
+    color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--niebla); font: 14px/1.3 "Bahnschrift", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  .barra { position: fixed; top: 0; left: 0; right: 0; height: 38px; z-index: 2; display: flex; align-items: center; gap: .6em; padding: 0 .8em;
+    background: rgba(6, 20, 27, .92); border-bottom: 1px solid var(--borde); transition: transform .25s; }
+  :fullscreen .barra { transform: translateY(-34px); }
+  :fullscreen .barra:hover { transform: none; }
+  .marca { color: var(--hielo); letter-spacing: .25em; font-weight: 300; margin-right: .6em; }
+  .estado { color: var(--baja); font-size: .9em; margin-right: auto; }
+  button { background: transparent; border: 1px solid #3E8C98; color: var(--niebla); border-radius: 3px 10px 3px 10px; padding: .3em .8em;
+    font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--hielo); }
+  button[aria-pressed="true"] { background: rgba(127, 231, 242, .16); border-color: var(--hielo); }
+  :focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+  .visor { position: fixed; top: 38px; left: 0; right: 0; bottom: 0; display: grid; place-items: center; }
+  :fullscreen .visor { top: 0; }
+  img { display: block; user-select: none; -webkit-user-drag: none; cursor: default; }
+  .aviso { position: fixed; inset: 38px 0 0 0; display: grid; place-items: center; color: var(--hielo); font-size: 1.3em; text-align: center; padding: 2em; }
+  .aviso[hidden] { display: none; }
+  .nota { position: fixed; left: 50%; bottom: 1em; transform: translateX(-50%); background: rgba(6, 20, 27, .92); border: 1px solid var(--borde);
+    border-radius: 8px; padding: .5em 1em; color: var(--ambar); z-index: 3; }
+  .nota[hidden] { display: none; }
+</style>
+</head>
+<body data-t-doc="e.titulo">
+<header class="barra">
+  <span class="marca">NEXO</span>
+  <span class="estado" id="estado" data-t="e.conectando"></span>
+  <button type="button" id="b-alttab" data-t-title="e.alttab">Alt+Tab</button>
+  <button type="button" id="b-win" data-t-title="e.inicio">Windows</button>
+  <button type="button" id="b-supr" data-t-title="e.supr_title">Ctrl+Alt+Supr</button>
+  <button type="button" id="b-nitido" aria-pressed="false" data-t="e.nitido"></button>
+  <button type="button" id="b-completa" data-t="e.completa"></button>
+</header>
+<main class="visor" id="visor"><img id="pantalla" data-t-alt="e.alt" alt="" draggable="false"></main>
+<p class="aviso" id="aviso" data-t="e.conectando"></p>
+<p class="nota" id="nota" hidden></p>
+<script src="textos.js"></script>
+<script>
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const { tr } = window.textos;
+  window.textos.aplicar();
+  const img = $("pantalla");
+  let ws = null, url = null, nitido = false;
+
+  function nota(t) { $("nota").textContent = t; $("nota").hidden = false; clearTimeout(nota.t); nota.t = setTimeout(() => { $("nota").hidden = true; }, 3500); }
+  function mandar(m) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
+
+  function conectar() {
+    ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/pantalla/ws?desde=escritorio`);
+    ws.binaryType = "blob";
+    ws.onopen = () => { $("estado").textContent = tr("e.conectado"); if (nitido) mandar({ tipo: "calidad", alta: true }); };
+    ws.onmessage = (ev) => {
+      if (!(ev.data instanceof Blob)) return;
+      const anterior = url;
+      url = URL.createObjectURL(ev.data);
+      img.onload = () => { encajar(); $("aviso").hidden = true; if (anterior) URL.revokeObjectURL(anterior); mandar({ tipo: "listo" }); };
+      img.src = url;
+    };
+    ws.onclose = (ev) => {
+      $("estado").textContent = tr("con.reintento");
+      if (ev.code === 1006 && !img.src) { $("aviso").textContent = tr("e.no_conexion"); $("aviso").hidden = false; }
+      setTimeout(conectar, 2000);
+    };
+  }
+
+  // La imagen ocupa todo el espacio que haya, sin deformarse (también más grande que la original)
+  let tam = "";
+  function encajar(forzar) {
+    if (!img.naturalWidth) return;
+    const v = $("visor"), clave = `${img.naturalWidth}x${img.naturalHeight}x${v.clientWidth}x${v.clientHeight}`;
+    if (clave === tam && !forzar) return;
+    tam = clave;
+    const k = Math.min(v.clientWidth / img.naturalWidth, v.clientHeight / img.naturalHeight);
+    img.style.width = `${Math.floor(img.naturalWidth * k)}px`; img.style.height = `${Math.floor(img.naturalHeight * k)}px`;
+  }
+  window.addEventListener("resize", () => encajar(true));
+  document.addEventListener("fullscreenchange", () => setTimeout(() => encajar(true), 100));
+
+  // ----- ratón -----
+  function posicion(e) {  // la imagen se ajusta a la ventana sin deformarse
+    const r = img.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+  }
+  let pendiente = null;
+  img.addEventListener("mousemove", (e) => {
+    const p = posicion(e);
+    if (!pendiente) requestAnimationFrame(() => { mandar({ tipo: "raton", x: pendiente.x, y: pendiente.y }); pendiente = null; });
+    pendiente = p;
+  });
+  const BOTONES = ["izquierdo", "medio", "derecho"];
+  img.addEventListener("mousedown", (e) => {
+    e.preventDefault(); img.focus();
+    const p = posicion(e);
+    mandar({ tipo: "raton", x: p.x, y: p.y });
+    mandar({ tipo: "boton", boton: BOTONES[e.button] || "izquierdo", apretado: true });
+  });
+  window.addEventListener("mouseup", (e) => mandar({ tipo: "boton", boton: BOTONES[e.button] || "izquierdo", apretado: false }));
+  img.addEventListener("contextmenu", (e) => e.preventDefault());
+  img.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const pasos = Math.max(1, Math.round(Math.abs(e.deltaY) / 100)) * (e.deltaY > 0 ? -1 : 1);
+    mandar({ tipo: "rueda", pasos });
+  }, { passive: false });
+
+  // ----- teclado -----
+  const NOMBRES = { Enter: "enter", Escape: "esc", Tab: "tab", Backspace: "backspace", Delete: "delete", Insert: "insert",
+    Home: "home", End: "end", PageUp: "page up", PageDown: "page down", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left",
+    ArrowRight: "right", " ": "space", CapsLock: "caps lock", PrintScreen: "print screen", ContextMenu: "menu",
+    AudioVolumeUp: "volume up", AudioVolumeDown: "volume down", AudioVolumeMute: "volume mute", MediaPlayPause: "play/pause media" };
+  function nombreTecla(e) {
+    if (NOMBRES[e.key]) return NOMBRES[e.key];
+    if (/^F([1-9]|1[0-2])$/.test(e.key)) return e.key.toLowerCase();
+    if (/^Key[A-Z]$/.test(e.code)) return e.code.slice(3).toLowerCase();  // la letra física, sin depender de Mayús
+    if (/^Digit[0-9]$/.test(e.code)) return e.code.slice(5);
+    return null;
+  }
+  window.addEventListener("keydown", (e) => {
+    if (["Control", "Alt", "Shift", "Meta", "AltGraph"].includes(e.key)) return;
+    if (e.key === "F11") return;  // pantalla completa del navegador
+    const especial = e.ctrlKey || e.altKey || e.metaKey;
+    if (e.key.length === 1 && !especial) {  // texto normal (con acentos, ñ, mayúsculas…)
+      e.preventDefault(); mandar({ tipo: "escribir", texto: e.key }); return;
+    }
+    if (e.key === "Dead") return;  // tilde a la espera de la letra
+    const t = nombreTecla(e);
+    if (!t) return;
+    e.preventDefault();
+    const mods = [e.ctrlKey && "ctrl", e.altKey && "alt", e.shiftKey && "shift", e.metaKey && "windows"].filter(Boolean);
+    mandar({ tipo: "tecla_libre", tecla: [...mods, t].join("+") });
+  });
+
+  // ----- barra -----
+  $("b-alttab").onclick = () => mandar({ tipo: "tecla_libre", tecla: "alt+tab" });
+  $("b-win").onclick = () => mandar({ tipo: "tecla_libre", tecla: "windows" });
+  $("b-supr").onclick = () => nota(tr("e.supr_nota"));
+  $("b-nitido").onclick = () => {
+    nitido = !nitido; $("b-nitido").setAttribute("aria-pressed", nitido ? "true" : "false");
+    mandar({ tipo: "calidad", alta: nitido });
+    nota(tr(nitido ? "e.nitido_nota" : "e.normal"));
+  };
+  $("b-completa").onclick = async () => {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    await document.documentElement.requestFullscreen();
+    // En pantalla completa el navegador deja pasar también Ctrl+W, Ctrl+T, Alt+Tab… al ordenador remoto
+    if (navigator.keyboard && navigator.keyboard.lock) { try { await navigator.keyboard.lock(); } catch (e) { /* no compatible */ } }
+    nota(tr("e.completa_nota"));
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && (!ws || ws.readyState > 1)) conectar(); });
+  conectar();
+})();
+</script>
+</body>
+</html>

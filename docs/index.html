@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo Control: talk to your Windows PC</title>
+<meta name="description" content="An open-source voice assistant for Windows that runs on your PC and uses your own Claude subscription through Claude Code.">
+<meta property="og:title" content="Nexo Control: talk to your Windows PC">
+<meta property="og:description" content="Open-source voice assistant for Windows, powered by your own Claude subscription.">
+<meta property="og:image" content="img/hud.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%237FE7F2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237FE7F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --abisal: #06141B; --hondo: #0A1F29; --cristal: #0F2A36; --borde: #1B4252;
+    --hielo: #7FE7F2; --niebla: #D3E6EA; --baja: #8FAEB6; --ambar: #F5B44A;
+    --ancho: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--abisal); color: var(--niebla);
+    font: 18px/1.6 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
+  a { color: var(--hielo); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+  .envoltura { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Montserrat", "Segoe UI", sans-serif; color: #fff; line-height: 1.15; }
+
+  /* cabecera */
+  header.barra { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .marca { font-family: "Montserrat", sans-serif; font-weight: 300; letter-spacing: .32em; color: var(--hielo); font-size: 18px;
+    text-decoration: none; }
+  nav.enlaces { display: flex; gap: 22px; flex-wrap: wrap; }
+  nav.enlaces a { color: var(--niebla); text-decoration: none; font-size: 16px; }
+  nav.enlaces a:hover { color: var(--hielo); }
+
+  /* portada: el núcleo y una conversación real que se escribe */
+  .portada { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
+  .portada h1 { font-weight: 300; font-size: clamp(40px, 5.4vw, 66px); margin: 0 0 22px; letter-spacing: -.01em; }
+  .portada h1 b { font-weight: 700; }
+  .portada p.entrada { font-size: 21px; color: var(--niebla); max-width: 34em; margin: 0 0 30px; }
+  .acciones { display: flex; gap: 14px; flex-wrap: wrap; }
+  .boton { display: inline-block; padding: 14px 24px; border-radius: 6px; font-weight: 700; text-decoration: none;
+    border: 2px solid var(--hielo); color: var(--hielo); }
+  .boton.lleno { background: var(--hielo); color: var(--abisal); }
+  .nota-estado { margin-top: 18px; font-size: 15px; color: var(--baja); }
+
+  .escena { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; justify-self: center; }
+  .escena svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .escena .pista { fill: none; stroke: var(--borde); stroke-width: 7; }
+  .escena .dato { fill: none; stroke: var(--hielo); stroke-width: 7; stroke-linecap: round; transform-origin: 200px 200px; }
+  .escena .marcas line { stroke: var(--borde); stroke-width: 2; }
+  .escena .g1, .escena .g2, .escena .g3 { transform-box: view-box; transform-origin: 200px 200px; }
+  .escena .corazon { fill: var(--hondo); stroke: var(--hielo); stroke-width: 2; }
+  .escena .estado { fill: #fff; font: 600 19px "Montserrat", sans-serif; text-anchor: middle; }
+  @media (prefers-reduced-motion: no-preference) {
+    .escena .g1 { animation: girar 26s linear infinite; }
+    .escena .g2 { animation: girar 18s linear infinite reverse; }
+    .escena .g3 { animation: girar 12s linear infinite; }
+    .escena .corazon { animation: latir 2.4s ease-in-out infinite; transform-origin: 200px 200px; }
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes latir { 50% { transform: scale(1.04); } }
+  .charla { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); width: min(92%, 440px);
+    background: rgba(15, 42, 54, .92); border: 1px solid var(--borde); border-radius: 10px; padding: 14px 18px;
+    font-size: 16px; min-height: 118px; backdrop-filter: blur(4px); }
+  .charla p { margin: 0 0 6px; }
+  .charla .tu { color: #fff; }
+  .charla .nexo { color: var(--hielo); }
+  .charla .quien { display: inline-block; min-width: 54px; color: var(--baja); font-size: 14px; }
+
+  /* captura real */
+  .captura { margin: 0 0 96px; }
+  .captura img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borde); display: block; }
+  .captura figcaption { color: var(--baja); font-size: 15px; margin-top: 10px; }
+
+  section { padding: 0 0 96px; }
+  section > h2 { font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); margin: 0 0 14px; }
+  section > p.intro { max-width: 44em; color: var(--niebla); margin: 0 0 40px; }
+
+  /* qué hace: lista a dos columnas, sin tarjetas iguales */
+  .funciones { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 56px; }
+  .funcion h3 { font-size: 21px; font-weight: 700; margin: 0 0 6px; }
+  .funcion p { margin: 0; color: var(--niebla); }
+  .funcion { border-left: 3px solid var(--hielo); padding-left: 20px; }
+  .funcion.opcional { border-left-color: var(--borde); }
+  .funcion .etiqueta { color: var(--baja); font-weight: 400; font-size: 15px; }
+
+  /* cómo funciona: secuencia real de cuatro pasos */
+  ol.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: paso; }
+  ol.pasos li { counter-increment: paso; padding: 0 22px 0 0; position: relative; }
+  ol.pasos li::before { content: counter(paso); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--hielo); color: var(--hielo); font: 700 18px "Montserrat", sans-serif; margin-bottom: 16px;
+    background: var(--abisal); position: relative; z-index: 1; }
+  ol.pasos li:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 44px; right: 0; height: 2px; background: var(--borde); }
+  ol.pasos h3 { font-size: 19px; margin: 0 0 6px; }
+  ol.pasos p { margin: 0; font-size: 16px; color: var(--niebla); }
+
+  /* instalar */
+  .instalar { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+  .instalar ul { padding-left: 20px; margin: 0; }
+  .instalar li { margin-bottom: 8px; }
+  pre { margin: 0; background: #031016; border: 1px solid var(--borde); border-radius: 8px; padding: 18px 20px; overflow-x: auto;
+    font: 15px/1.7 Consolas, "Cascadia Mono", monospace; color: var(--niebla); }
+  pre .com { color: var(--baja); }
+
+  .privacidad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .privacidad p { margin: 0; }
+  .privacidad b { color: #fff; display: block; margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--borde); padding: 30px 0 48px; color: var(--baja); font-size: 15px; }
+  footer .envoltura { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .portada, .instalar { grid-template-columns: 1fr; }
+    .escena { max-width: 380px; margin-bottom: 40px; }
+    .funciones, .privacidad { grid-template-columns: 1fr; }
+    ol.pasos { grid-template-columns: 1fr; gap: 26px; }
+    ol.pasos li { padding: 0 0 0 62px; }
+    ol.pasos li::before { position: absolute; left: 0; top: 0; margin: 0; }
+    ol.pasos li:not(:last-child)::after { top: 44px; bottom: -26px; left: 21px; right: auto; width: 2px; height: auto; }
+    nav.enlaces { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="barra">
+    <a class="marca" href="#">NEXO CONTROL</a>
+    <nav class="enlaces" aria-label="Sections">
+      <a href="#what">What it does</a><a href="#how">How it works</a><a href="#install">Install</a>
+      <a href="https://github.com/nexo-control/nexo-control">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="portada">
+      <div>
+        <h1>Talk to your Windows PC. <b>Claude does the rest.</b></h1>
+        <p class="entrada">An open-source voice assistant that runs on your own computer and uses your own Claude
+          subscription. Quick questions get instant answers; everything else, Claude does for you on your PC.</p>
+        <div class="acciones">
+          <a class="boton lleno" href="#install">Install it</a>
+          <a class="boton" href="https://github.com/nexo-control/nexo-control">See the code</a>
+        </div>
+        <p class="nota-estado">Early preview for Windows 10 and 11. MIT license.</p>
+      </div>
+
+      <div class="escena" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <g class="marcas" id="marcas"></g>
+          <circle class="pista" cx="200" cy="200" r="170"/>
+          <g class="g1"><circle class="dato" cx="200" cy="200" r="170" pathLength="100" stroke-dasharray="34 66"/></g>
+          <circle class="pista" cx="200" cy="200" r="138"/>
+          <g class="g2"><circle class="dato" cx="200" cy="200" r="138" pathLength="100" stroke-dasharray="58 42" opacity=".75"/></g>
+          <circle class="pista" cx="200" cy="200" r="106"/>
+          <g class="g3"><circle class="dato" cx="200" cy="200" r="106" pathLength="100" stroke-dasharray="22 78" opacity=".55"/></g>
+          <circle class="corazon" cx="200" cy="200" r="62"/>
+          <text class="estado" id="estado" x="200" y="207">Listening</text>
+        </svg>
+        <div class="charla" id="charla" aria-live="off">
+          <p class="tu"><span class="quien">You</span><span id="c-tu"></span></p>
+          <p class="nexo"><span class="quien">Nexo</span><span id="c-nexo"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="captura">
+      <img src="img/hud.png" width="1600" height="900" alt="The Nexo Control screen on a PC: live processor, memory and disk data around the core, and a conversation with three real answers.">
+      <figcaption>A real session: an instant answer about the PC, the local weather, and a question answered by Claude.</figcaption>
+    </figure>
+
+    <section id="what">
+      <h2>What it does</h2>
+      <p class="intro">Everything works by voice or by typing, in English, Spanish or Portuguese.</p>
+      <div class="funciones">
+        <div class="funcion"><h3>Instant answers</h3><p>Memory, disks, temperatures, the time, the date and the local
+          weather, without waiting for Claude.</p></div>
+        <div class="funcion"><h3>Claude for everything else</h3><p>Open programs and files, search the web, fill in forms,
+          drive any app with the mouse and keyboard. It asks before deleting, spending or sending anything.</p></div>
+        <div class="funcion"><h3>Fast in any program</h3><p>A half-second screen view, one-step actions and waits that
+          watch the screen instead of fixed delays. A WhatsApp message goes out in about two seconds.</p></div>
+        <div class="funcion"><h3>Gmail, timers and lists</h3><p>Read and search your email, set alarms, reminders and
+          shopping lists, and hear them when it's time.</p></div>
+        <div class="funcion opcional"><h3>From your phone <span class="etiqueta">optional</span></h3><p>Talk to it, see
+          the screen, use the phone as a trackpad, and get a notification when a long task is done.</p></div>
+        <div class="funcion opcional"><h3>AI images and videos <span class="etiqueta">optional</span></h3><p>The cheapest
+          good model first, switching service on its own when one runs out of credits. It tells you the cost first.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <p class="intro">Your voice never leaves the PC as audio. Only the text of what you ask Claude goes out, through your
+        own Claude Code account.</p>
+      <ol class="pasos">
+        <li><h3>You speak</h3><p>Say “Nexo” and what you want, press the hotkey, or type.</p></li>
+        <li><h3>It listens locally</h3><p>faster-whisper and Vosk turn your voice into text on your own PC.</p></li>
+        <li><h3>Quick or Claude</h3><p>Simple questions are answered on the spot; the rest goes to Claude Code.</p></li>
+        <li><h3>It acts and answers</h3><p>Claude uses your PC's tools, then Nexo tells you what it did, out loud.</p></li>
+      </ol>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <div class="instalar">
+        <div>
+          <p>You need:</p>
+          <ul>
+            <li>Windows 10 or 11 and Python 3.12</li>
+            <li><a href="https://claude.com/claude-code">Claude Code</a>, signed in with your Claude subscription</li>
+            <li>ffmpeg, for audio from the phone</li>
+            <li>A microphone, or just type</li>
+          </ul>
+          <p>Or simply download the ZIP and right-click <b>instalar.ps1</b> &gt; Run with PowerShell: it installs what is
+            missing and sets everything up. The first time, a setup page asks for your language, name, wake word, city and
+            folders. <a href="https://github.com/nexo-control/nexo-control/blob/main/docs/INSTALL.md">Full guide</a>.</p>
+        </div>
+<pre><code>git clone https://github.com/nexo-control/nexo-control.git
+cd nexo-control
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+<span class="com"># speech model for your language: en, es or pt</span>
+.venv\Scripts\python herramientas\descargar_modelos.py en
+.venv\Scripts\pythonw iniciar.pyw</code></pre>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Yours, on your PC</h2>
+      <div class="privacidad">
+        <p><b>Your own accounts</b>It uses your Claude subscription and your own Gmail or services. No middleman account.</p>
+        <p><b>Keys stay outside</b>Keys and personal data live in your user folder, never in the project.</p>
+        <p><b>Open source</b>MIT license. Read every line, change what you want.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="envoltura">
+    <span>Nexo Control · MIT license · An independent project, not affiliated with Anthropic. It runs Claude Code;
+      Claude is a trademark of Anthropic.</span>
+    <a href="https://github.com/nexo-control/nexo-control">github.com/nexo-control/nexo-control</a>
+  </div>
+</footer>
+<script>
+  // 60 rayitas del núcleo, como en la pantalla de Nexo
+  const marcas = document.getElementById("marcas");
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2, largo = i % 5 === 0 ? 12 : 5, r = 194;
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", 200 + Math.cos(a) * r); l.setAttribute("y1", 200 + Math.sin(a) * r);
+    l.setAttribute("x2", 200 + Math.cos(a) * (r - largo)); l.setAttribute("y2", 200 + Math.sin(a) * (r - largo));
+    marcas.appendChild(l);
+  }
+  // La conversación de la portada: respuestas reales (las dos primeras, de la grabación de demostración;
+  // la tercera, traducida de un envío real por WhatsApp)
+  const charlas = [
+    ["What's the weather like?", "In Lisbon it's 12 degrees now, partly cloudy."],
+    ["What can you do for me?", "I can run this computer for you by voice: open and close programs, manage files and windows…"],
+    ["Send me the video on WhatsApp.", "Done, I've sent it to your WhatsApp chat."],
+  ];
+  const tu = document.getElementById("c-tu"), nexo = document.getElementById("c-nexo"), estado = document.getElementById("estado");
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function escribir(el, texto) {
+    if (quieto) { el.textContent = texto; return; }
+    el.textContent = "";
+    for (const c of texto) { el.textContent += c; await espera(32); }
+  }
+  (async function bucle() {
+    for (let i = 0; ; i = (i + 1) % charlas.length) {
+      nexo.textContent = ""; estado.textContent = "Listening";
+      await escribir(tu, charlas[i][0]);
+      estado.textContent = "Thinking"; await espera(quieto ? 0 : 700);
+      estado.textContent = "Speaking"; await escribir(nexo, charlas[i][1]);
+      await espera(3200);
+      if (quieto && i === 0) break;
+    }
+  })();
+</script>
+</body>
+</html>
