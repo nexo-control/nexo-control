@@ -1,12 +1,12 @@
-# Nexo Control
+# NexoControl
 
 **Talk to your Windows PC. Claude does the rest.**
 
-Nexo Control is a voice assistant for Windows that runs on your own computer and uses your own Claude subscription
+NexoControl is a voice assistant for Windows that runs on your own computer and uses your own Claude subscription
 (through Claude Code). Ask it something about your PC and it answers instantly; ask anything else and Claude does it:
 open programs and files, search the web, read your Gmail, set timers, or drive any app with the mouse and keyboard.
 
-![Nexo Control on the PC: the core, live system data and a real conversation](docs/img/hud.png)
+![NexoControl on the PC: the core, live system data and a real conversation](docs/img/hud.png)
 
 > **Status: early preview.** It works every day on the developer's PC and the installer is tested on a clean copy.
 > Expect rough edges.
@@ -33,7 +33,7 @@ open programs and files, search the web, read your Gmail, set timers, or drive a
 - Windows 10 or 11.
 - Python 3.12.
 - [Claude Code](https://claude.com/claude-code), unmodified, signed in with your own Claude subscription or your own
-  Anthropic API key. Nexo Control runs it in the background (`claude -p`) and never reads, stores or uses your Claude
+  Anthropic API key. NexoControl runs it in the background (`claude -p`) and never reads, stores or uses your Claude
   credentials: you sign in through Anthropic's own flow.
 - [ffmpeg](https://ffmpeg.org) in the PATH (for audio from the phone).
 - A microphone (optional: you can also type, or talk from the phone).
@@ -69,7 +69,7 @@ and your folders. Everything can be changed later.
 
 ## License
 
-Nexo Control is an independent project, not affiliated with or endorsed by Anthropic. It runs Claude Code; Claude and
+NexoControl is an independent project, not affiliated with or endorsed by Anthropic. It runs Claude Code; Claude and
 Claude Code are trademarks of Anthropic.
 
 [MIT](LICENSE). Music, fonts and other third-party pieces keep their own licenses (see `demo/LICENCIAS.md`).

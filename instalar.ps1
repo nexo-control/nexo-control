@@ -1,9 +1,9 @@
-# Nexo Control installer for Windows 10/11.
+# NexoControl installer for Windows 10/11.
 #
 #   Right-click > "Run with PowerShell", or:
 #   powershell -ExecutionPolicy Bypass -File instalar.ps1 [-Language en|es|pt] [-NoStartup] [-NoLaunch] [-NoShortcuts]
 #
-# It installs only what is missing (Python 3.12, ffmpeg, Claude Code), sets up Nexo Control inside this folder,
+# It installs only what is missing (Python 3.12, ffmpeg, Claude Code), sets up NexoControl inside this folder,
 # downloads the speech model for your language, and creates a Start menu shortcut. Undo with desinstalar.ps1.
 param(
     [ValidateSet("en", "es", "pt")] [string]$Language = "en",
@@ -36,7 +36,7 @@ function Winget-Install($id) {
 try {
     Step "Windows"
     $ver = [Environment]::OSVersion.Version
-    if ($ver.Major -lt 10) { throw "Nexo Control needs Windows 10 or 11." }
+    if ($ver.Major -lt 10) { throw "NexoControl needs Windows 10 or 11." }
     Ok "Windows $($ver.Major).$($ver.Build)"
 
     Step "Python 3.12"
@@ -64,7 +64,7 @@ try {
 
     Step "Claude Code"
     Refresh-Path
-    # Also valid: the claude.exe that comes with the Claude Code extension for VS Code (Nexo Control finds it too)
+    # Also valid: the claude.exe that comes with the Claude Code extension for VS Code (NexoControl finds it too)
     $vsClaude = Get-ChildItem (Join-Path $env:USERPROFILE ".vscode\extensions") -Filter "claude.exe" -Recurse -Depth 4 `
         -ErrorAction SilentlyContinue | Where-Object { $_.FullName -like "*anthropic.claude-code-*" } | Select-Object -First 1
     if (-not (Have "claude") -and -not $vsClaude) {
@@ -76,7 +76,7 @@ try {
     Ok ("Claude Code found" + $(if ($vsClaude -and -not (Have "claude")) { " (VS Code extension)" } else { "" }))
     $loggedIn = Test-Path (Join-Path $env:USERPROFILE ".claude\.credentials.json")
 
-    Step "Nexo Control"
+    Step "NexoControl"
     Set-Location $Here
     if (-not (Test-Path ".venv\Scripts\python.exe")) { & py -3.12 -m venv .venv }
     & .venv\Scripts\python.exe -m pip install --quiet --upgrade pip
@@ -93,13 +93,13 @@ try {
     if (-not $NoShortcuts) {
     Step "Shortcuts"
     $shell = New-Object -ComObject WScript.Shell
-    $start = Join-Path ([Environment]::GetFolderPath("Programs")) "Nexo Control.lnk"
+    $start = Join-Path ([Environment]::GetFolderPath("Programs")) "NexoControl.lnk"
     $s = $shell.CreateShortcut($start)
     $s.TargetPath = $pyw; $s.Arguments = "`"$(Join-Path $Here 'iniciar.pyw')`""; $s.WorkingDirectory = $Here
-    $s.IconLocation = (Join-Path $Here "web\nexo.ico"); $s.Description = "Nexo Control"; $s.Save()
-    Ok "Start menu: Nexo Control"
+    $s.IconLocation = (Join-Path $Here "web\nexo.ico"); $s.Description = "NexoControl"; $s.Save()
+    Ok "Start menu: NexoControl"
     if (-not $NoStartup) {
-        $auto = Join-Path ([Environment]::GetFolderPath("Startup")) "Nexo Control.lnk"
+        $auto = Join-Path ([Environment]::GetFolderPath("Startup")) "NexoControl.lnk"
         Copy-Item $start $auto -Force
         Ok "Starts with Windows (remove it with desinstalar.ps1 or from the Startup folder)"
     }
@@ -112,7 +112,7 @@ try {
     }
     if (-not $NoLaunch) {
         Start-Process $pyw -ArgumentList "`"$(Join-Path $Here 'iniciar.pyw')`"" -WorkingDirectory $Here
-        Ok "Nexo Control is starting: the setup page opens in your browser."
+        Ok "NexoControl is starting: the setup page opens in your browser."
     }
     exit 0
 }

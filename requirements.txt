@@ -1,4 +1,4 @@
-# Lo que necesita Nexo Control para funcionar (versiones probadas). Para pruebas: requirements-dev.txt
+# Lo que necesita NexoControl para funcionar (versiones probadas). Para pruebas: requirements-dev.txt
 aiohttp==3.14.5
 edge-tts==7.3.1
 faster-whisper==1.2.1

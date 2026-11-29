@@ -112,7 +112,7 @@ def main(args: list) -> int:
         print("El servidor no se pudo preparar: mira el mensaje de arriba.")
         return 1
     guardar_config(CARPETA / "config.json", ip)
-    print(f"Listo. Reinicia Nexo Control: el móvil entrará por https://{dom}")
+    print(f"Listo. Reinicia NexoControl: el móvil entrará por https://{dom}")
     return 0
 
 
