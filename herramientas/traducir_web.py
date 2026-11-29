@@ -8,6 +8,8 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 
+DOMINIO = "https://getnexocontrol.com"
+
 COMUN = [
     ('href="img/', 'href="../img/'), ('src="img/', 'src="../img/'), ('content="img/', 'content="../img/'),
 ]
@@ -202,6 +204,8 @@ def main() -> None:
             raise ValueError("Falta el selector de idioma en la página inglesa")
         t = t.replace(viejo, selector(codigo, "../")).replace('hreflang="en" href="index.html"', 'hreflang="en" href="../"')
         t = t.replace('hreflang="es" href="es/"', 'hreflang="es" href="../es/"').replace('hreflang="pt-BR" href="pt/"', 'hreflang="pt-BR" href="../pt/"')
+        for etiqueta in ('<link rel="canonical" href="{}/">', '<meta property="og:url" content="{}/">'):  # la dirección propia de cada idioma
+            t = t.replace(etiqueta.format(DOMINIO), etiqueta.format(f"{DOMINIO}/{codigo}"))
         destino = DOCS / codigo / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(t, encoding="utf-8")

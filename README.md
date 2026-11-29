@@ -2,6 +2,8 @@
 
 **Talk to your Windows PC. Claude does the rest.**
 
+Website: [getnexocontrol.com](https://getnexocontrol.com) · Contact: hola@getnexocontrol.com
+
 NexoControl is a voice assistant for Windows that runs on your own computer and uses your own Claude subscription
 (through Claude Code). Ask it something about your PC and it answers instantly; ask anything else and Claude does it:
 open programs and files, search the web, read your Gmail, set timers, or drive any app with the mouse and keyboard.
