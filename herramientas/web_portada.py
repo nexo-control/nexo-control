@@ -226,7 +226,7 @@ nav.enlaces a:hover, .idiomas a[href]:hover { background-size: 100% 1px; color: 
   border: 1px solid rgba(127, 231, 242, .12); overflow: hidden; }
 .arte::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.movil { --px: 0px; --py: 0px; --z: 1; transform: translate(var(--px), var(--py)) scale(var(--z)); transition: transform .5s var(--sale); position: absolute; left: 12%; top: 7%; width: 50%; aspect-ratio: 9 / 17.2; border-radius: 34px; padding: 9px; background: #02090D;
+.movil { --px: 0px; --py: 0px; --z: 1; transform: translate(var(--px), var(--py)) scale(var(--z)); transition: transform .5s var(--sale); position: absolute; left: 12%; top: 7%; width: 47%; aspect-ratio: 390 / 844; border-radius: 34px; padding: 9px; background: #02090D;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(127, 231, 242, .14); }
 .movil video { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 26px; display: block; background: var(--abisal); }
 .nota { --px: 0px; --py: 0px; transform: translate(var(--px), var(--py)); transition: transform .6s var(--sale); position: absolute; right: 7%; bottom: 9%; width: 58%; z-index: 2; background: #F4FAFB; color: #0D2530; border-radius: 16px;
@@ -260,10 +260,9 @@ nav.enlaces a:hover, .idiomas a[href]:hover { background-size: 100% 1px; color: 
   object-fit: cover; filter: brightness(.62) saturate(1.15); transform: scale(1.12); transition: opacity 1.2s var(--sale), transform 9s linear; }
 .escenas video.fondo.activo { transform: scale(1.02); }
 @media (min-width: 901px) {
-  .escenas video:not(.fondo) { inset: 0 0 0 auto; width: 62vw; height: 100%; object-fit: cover; object-position: center 35%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
-  .escenas .velo { background: linear-gradient(90deg, rgba(6, 20, 27, .9) 0%, rgba(6, 20, 27, .45) 42%, transparent 62%),
-    linear-gradient(0deg, rgba(6, 20, 27, .55), transparent 30%); }
+  .escenas video:not(.fondo) { inset: auto; right: max(var(--lado), calc((100vw - var(--ancho)) / 2 + var(--lado))); top: 11svh; height: 80svh; width: auto;
+    aspect-ratio: 9 / 16; border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(127, 231, 242, .14); }
+  .escenas .velo { background: linear-gradient(90deg, rgba(6, 20, 27, .85) 0%, rgba(6, 20, 27, .35) 55%, transparent 80%); }
 }
 .escenas .velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 20, 27, .92) 0%, rgba(6, 20, 27, .55) 46%, rgba(6, 20, 27, .1) 75%),
   linear-gradient(0deg, rgba(6, 20, 27, .8), transparent 40%); }
@@ -299,7 +298,7 @@ section.bloque h2 { font-size: clamp(34px, 4vw, 56px); margin-bottom: 18px; }
 /* pestaña Nexo */
 .telefono { --z: 1; --ty: 0px; transform: translateY(var(--ty)) scale(var(--z)); will-change: transform; justify-self: center; width: min(100%, 320px); padding: 11px; border-radius: 44px; background: #02090D;
   border: 1px solid var(--borde); box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .8); }
-.telefono video { display: block; width: 100%; aspect-ratio: 9 / 17.2; object-fit: cover; object-position: top; border-radius: 34px; background: var(--hondo); }
+.telefono video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 34px; background: var(--hondo); }
 ul.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 34em; }
 ul.lista li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; }
 ul.lista li::before { content: ""; width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; border: 2px solid var(--hielo); }
@@ -349,6 +348,8 @@ footer nav a { color: var(--niebla); }
 footer nav a { display: inline-block; padding: 10px 0; }
 
 @media (max-width: 900px) {
+  .movil { width: 50%; aspect-ratio: 9 / 17.2; }
+  .telefono video { aspect-ratio: 9 / 17.2; }
   nav.enlaces { display: none; }
   .portada .wrap, .dos { grid-template-columns: 1fr; }
   .arte { justify-self: center; }
