@@ -341,3 +341,11 @@ body.modo-tele, body.modo-tele .visor { background: #000; }
 body.es-ios .solo-android, body.es-android .solo-ios { display: none !important; }
 .video-airplay { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; bottom: 0; left: 0; }
 .hoja-caja { max-height: 92vh; overflow-y: auto; }
+
+/* modelo y potencia de Claude (vista VS Code) */
+.campos-ajustes { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; }
+.campos-ajustes label { color: var(--niebla-baja); font-size: .92em; }
+.campos-ajustes select { width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 10px; font: inherit;
+  color: var(--niebla); background: rgba(127, 231, 242, .06); border: 1px solid var(--cristal-borde); }
+.campos-ajustes select:focus-visible { outline: 2px solid var(--hielo); outline-offset: 2px; }
+.ajustes-claude .nota { color: var(--niebla-baja); }

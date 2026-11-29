@@ -39,6 +39,8 @@ and your folders. Then say "Nexo" and what you want, press **Ctrl+F12**, or type
 - **Gmail**: give it a Google app password in the setup (not your normal password).
 - **AI images and videos**: put your API keys in `%USERPROFILE%\.jarvis\apis.env` (KIE, Higgsfield, Runway, fal.ai).
 
+If something doesn't work, see [When something doesn't work](TROUBLESHOOTING.md).
+
 ## Uninstall
 Right-click **desinstalar.ps1** > **Run with PowerShell**. It stops NexoControl and removes its shortcuts, Python
 environment and speech models. Add `-All` to also delete your settings. Python, ffmpeg and Claude Code stay installed.
@@ -56,5 +58,7 @@ Unos 5-10 minutos y 2 GB de disco (modelos de voz y la voz propia de Nexo). Wind
 3. **Entra en Claude**: si no tenías sesión, se abre una ventana: escribe `/login` y entra con tu cuenta de Claude.
 4. **Configura**: NexoControl se abre en el navegador con un asistente corto. Después di «Nexo» y lo que quieras,
    pulsa **Ctrl+F12** o escribe.
+
+Si algo no funciona: [Cuando algo no funciona](TROUBLESHOOTING.md#cuando-algo-no-funciona).
 
 Desinstalar: clic derecho en **desinstalar.ps1** > **Ejecutar con PowerShell** (`-All` borra también tu configuración).

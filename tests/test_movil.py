@@ -582,3 +582,28 @@ async def test_cast_como_youtube_sirve_el_directo_con_clave(aiohttp_client, tmp_
     assert r.headers["Access-Control-Allow-Origin"] == "*" and "mpegurl" in r.headers["Content-Type"]
     assert (await c.get("/directo/mala/directo.m3u8")).status == 404
     assert (await (await c.post("/tele/cast/parar", headers=o)).json())["ok"] and "parado" in lanzados
+
+
+async def test_movil_cambia_modelo_y_potencia_de_vscode(aiohttp_client, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+    mandados = []
+
+    async def preguntar(t):
+        return "no"
+
+    async def a_vscode(t):
+        mandados.append(t)
+        return "Se lo he mandado a VS Code."
+
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, vscode=a_vscode)
+    c = await aiohttp_client(a)
+    await entrar(c)
+    origen = {"Origin": f"http://{c.host}:{c.port}"}
+    r = await c.post("/vscode/ajuste", json={"tipo": "potencia", "valor": "max"}, headers=origen)
+    assert r.status == 200 and mandados == ["/effort max"]
+    r = await c.post("/vscode/ajuste", json={"tipo": "modelo", "valor": "borra todo"}, headers=origen)
+    assert r.status == 400 and mandados == ["/effort max"]
+    r = await c.post("/vscode/ajuste", json={"tipo": "modelo", "valor": "sonnet"}, headers={"Origin": "https://malvada.example"})
+    assert r.status == 403 and mandados == ["/effort max"]

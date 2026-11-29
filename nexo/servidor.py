@@ -448,7 +448,15 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
                 "titulo": next((e["texto"] for e in reversed(todo) if e["tipo"] == "titulo"), ""),
                 "eventos": [e for e in todo if e["tipo"] in ("tu", "claude")][-12:],
                 "actividad": [e for e in todo if e["tipo"] in ("herramienta", "codigo")][-6:],
-                "fase": fase_vscode(todo)}
+                "fase": fase_vscode(todo), "ajustes": ajustes_claude()}
+
+    def ajustes_claude() -> dict:
+        from . import claude_ajustes
+        try:
+            modelo = puente.modelo()
+        except Exception:  # noqa: BLE001 - sin conversación abierta
+            modelo = None
+        return {**claude_ajustes.actuales(modelo_sesion=modelo), **claude_ajustes.opciones(cfg.get("idioma", "en"))}
 
     def fase_vscode(todo: list) -> str:
         """pensando: acaba de recibir la orden y aún no ha hecho nada; trabajando: usando herramientas; reposo."""

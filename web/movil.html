@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="nexo-192.png">
 <link rel="apple-touch-icon" href="nexo-192.png">
-<link rel="stylesheet" href="movil.css?v=25">
+<link rel="stylesheet" href="movil.css?v=26">
 </head>
 <body data-vista="nexo">
 <header class="barra">
@@ -237,6 +237,17 @@
     <pre class="pantallita"><code id="cod-texto"></code><i class="cursor"></i></pre>
   </section>
 
+  <section class="tarjeta solo-vscode ajustes-claude" aria-labelledby="t-ajustes">
+    <h2 id="t-ajustes" data-t="ajustes.titulo"></h2>
+    <div class="campos-ajustes">
+      <label for="sel-modelo" data-t="ajustes.modelo"></label>
+      <select id="sel-modelo"></select>
+      <label for="sel-potencia" data-t="ajustes.potencia"></label>
+      <select id="sel-potencia"></select>
+    </div>
+    <p class="nota" id="ajuste-estado" aria-live="polite" data-t="ajustes.nota"></p>
+  </section>
+
   <section class="tarjeta solo-vscode" aria-labelledby="t-cuenta">
     <h2 id="t-cuenta" data-t="cuenta.titulo"></h2>
     <ul class="filas" id="cuenta"></ul>
@@ -289,7 +300,7 @@
   </button>
 </nav>
 <script src="textos.js?v=21"></script>
-<script src="movil.js?v=25"></script>
+<script src="movil.js?v=26"></script>
 <script>window.__onGCastApiAvailable = (ok) => { window.castListo = ok; };</script>
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
 </body>

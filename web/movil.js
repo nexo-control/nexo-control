@@ -633,6 +633,43 @@
   }
   setInterval(textoFase, 1000);
 
+  // ----- modelo y potencia de Claude en VS Code (/model y /effort escritos en el chat) -----
+  const ajustePendiente = { modelo: null, potencia: null, hasta: 0 };
+  function llenarSelect(sel, lista) {
+    if (sel.options.length === lista.length + 1) return;
+    sel.replaceChildren();
+    const nada = document.createElement("option"); nada.value = ""; nada.textContent = "--"; nada.disabled = true;
+    sel.appendChild(nada);
+    for (const o of lista) {
+      const op = document.createElement("option"); op.value = o.valor; op.textContent = o.nombre; sel.appendChild(op);
+    }
+  }
+  function pintarAjustes(a) {
+    if (!a) return;
+    const pares = [["modelo", $("sel-modelo"), a.modelos], ["potencia", $("sel-potencia"), a.potencias]];
+    for (const [tipo, sel, lista] of pares) {
+      llenarSelect(sel, lista || []);
+      if (document.activeElement === sel) continue;            // no cambiarlo mientras se elige
+      const valor = Date.now() < ajustePendiente.hasta && ajustePendiente[tipo] ? ajustePendiente[tipo] : a[tipo];
+      sel.value = valor || "";
+    }
+  }
+  async function cambiarAjuste(tipo, sel) {
+    const nombre = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : sel.value;
+    $("ajuste-estado").textContent = tr(tipo === "modelo" ? "ajustes.cambiando_modelo" : "ajustes.cambiando_potencia", { nombre });
+    ajustePendiente[tipo] = sel.value; ajustePendiente.hasta = Date.now() + 30000;
+    try {
+      const r = await fetch("vscode/ajuste", { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tipo, valor: sel.value }) });
+      const d = await r.json();
+      $("ajuste-estado").textContent = r.ok ? tr("ajustes.hecho", { nombre }) : tr(d.error === "vscode" ? "ajustes.sin_vscode" : "ajustes.fallo");
+    } catch (e) {
+      $("ajuste-estado").textContent = tr("ajustes.fallo");
+    }
+  }
+  $("sel-modelo").addEventListener("change", (e) => cambiarAjuste("modelo", e.target));
+  $("sel-potencia").addEventListener("change", (e) => cambiarAjuste("potencia", e.target));
+
   function pintarVscode(v) {
     if (!v) return;
     pintarActividad(v.actividad || [], v.trabajando);
@@ -641,6 +678,7 @@
     medidor("g-sesion", u.sesion); medidor("g-semana", u.semana);
     $("m-sesion").querySelector(".valor").textContent = u.sesion ? u.sesion.pct : "--";
     $("m-semana").querySelector(".valor").textContent = u.semana ? u.semana.pct : "--";
+    pintarAjustes(v.ajustes);
     const c = v.cuenta || {}, ul = $("cuenta"); ul.replaceChildren();
     for (const [k, x] of [[tr("cuenta.acceso"), c.metodo], [tr("cuenta.correo"), c.correo], [tr("cuenta.org"), c.organizacion], [tr("cuenta.plan"), c.plan]]) fila(ul, k, x || "--");
     $("vs-titulo").textContent = (v.trabajando ? `${tr("estado.trabajando")} · ` : "") + (v.titulo || "");

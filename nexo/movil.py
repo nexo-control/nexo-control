@@ -476,6 +476,18 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         esquema = request.headers.get("X-Forwarded-Proto", request.scheme)
         return web.json_response({"url": f"{esquema}://{request.host}/directo/{clave}/directo.m3u8"})
 
+    async def vscode_ajuste(request: web.Request) -> web.Response:
+        """Cambiar el modelo o la potencia de Claude en VS Code: solo las opciones de la lista (claude_ajustes)."""
+        from . import claude_ajustes
+        try:
+            d = await request.json()
+            orden = claude_ajustes.orden(str(d.get("tipo", "")), str(d.get("valor", "")))
+        except (ValueError, AttributeError):
+            return web.json_response({"error": "opcion"}, status=400)
+        if not vscode:
+            return web.json_response({"error": "vscode"}, status=503)
+        return web.json_response({"orden": orden, "respuesta": await vscode(orden)})
+
     async def tele_cast_parar(_):
         if directo:
             await asyncio.get_running_loop().run_in_executor(None, directo.parar)
@@ -530,6 +542,7 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
     app.router.add_post("/tele/codigo", tele_codigo)
     app.router.add_post("/tele/cast", tele_cast)
     app.router.add_post("/tele/cast/parar", tele_cast_parar)
+    app.router.add_post("/vscode/ajuste", vscode_ajuste)
     app.router.add_get("/directo/{clave}/{nombre}", directo_archivo)
     app.on_startup.append(vigilar_directo)
     app.on_cleanup.append(parar_vigilante)
