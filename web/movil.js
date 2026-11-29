@@ -584,7 +584,40 @@
     if (t) { mandarP({ tipo: "escribir", texto: t }); $("teclado").value = ""; }
   });
   document.querySelectorAll(".muelle .icono").forEach((b) => { b.onclick = () => ponerVista(b.dataset.vista); });
+  const vistaGuardada = vista;  // la de un ordenador se pone cuando llega su pestaña
   ponerVista(vista.startsWith("equipo:") ? "nexo" : vista);
+  // Añadir o quitar ordenadores desde el móvil (se comprueba que contestan antes de guardarlos)
+  function abrirEquipos(lista) {
+    $("eq-estado").textContent = "";
+    const ul = $("eq-lista"); ul.innerHTML = "";
+    for (const e of lista) {
+      const li = document.createElement("li"), q = document.createElement("button");
+      li.textContent = e.nombre; q.className = "boton"; q.type = "button"; q.textContent = tr("eq.quitar");
+      q.onclick = async () => {
+        await fetchOriginal("equipos/quitar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: e.id }) });
+        if (vista === `equipo:${e.id}`) ponerVista("nexo");
+        location.reload();
+      };
+      li.appendChild(q); ul.appendChild(li);
+    }
+    $("hoja-equipo").hidden = false;
+  }
+  $("eq-cerrar").onclick = () => { $("hoja-equipo").hidden = true; };
+  $("eq-anadir").onclick = async () => {
+    const nombre = $("eq-nombre").value.trim(), direccion = $("eq-direccion").value.trim(), codigo = $("eq-codigo").value.trim();
+    if (!nombre || !direccion || !codigo) { $("eq-estado").textContent = tr("eq.faltan"); return; }
+    $("eq-estado").textContent = tr("eq.comprobando");
+    $("eq-anadir").disabled = true;
+    try {
+      const r = await fetchOriginal("equipos/anadir", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre, direccion, codigo }) });
+      const d = await r.json();
+      if (!r.ok) { $("eq-estado").textContent = d.error || tr("eq.error"); return; }
+      try { localStorage.setItem("nexo-vista", `equipo:${d.id}`); } catch (er) { /* nada */ }
+      location.reload();
+    } catch (er) {
+      $("eq-estado").textContent = tr("eq.error");
+    } finally { $("eq-anadir").disabled = false; }
+  };
   // Una pestaña por cada otro ordenador con Nexo (se añaden con «nexo_cli.py equipo añadir»)
   (async () => {
     try {
@@ -598,7 +631,13 @@
         b.onclick = () => ponerVista(b.dataset.vista);
         muelle.appendChild(b);
       }
-      let g = null; try { g = localStorage.getItem("nexo-vista"); } catch (er) { /* nada */ }
+      const mas = document.createElement("button");
+      mas.className = "icono anadir-equipo"; mas.type = "button"; mas.setAttribute("aria-label", tr("eq.titulo"));
+      mas.innerHTML = '<span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12v24M12 24h24" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="nombre"></span>';
+      mas.querySelector(".nombre").textContent = tr("eq.boton");
+      mas.onclick = () => abrirEquipos(lista);
+      muelle.appendChild(mas);
+      const g = vistaGuardada;
       if (g && g.startsWith("equipo:") && document.querySelector(`.muelle .icono[data-vista="${g}"]`)) ponerVista(g);
     } catch (er) { /* sin otros ordenadores */ }
   })();

@@ -354,3 +354,11 @@ body.es-ios .solo-android, body.es-android .solo-ios { display: none !important;
 .muelle { overflow-x: auto; scrollbar-width: none; }
 .muelle .icono.equipo.apagado { opacity: .45; filter: grayscale(1); }
 body:not([data-equipo=""]) .barra .marca { letter-spacing: .04em; font-size: 1.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
+.hoja-caja .campo { display: grid; gap: .3em; color: var(--niebla-baja); font-size: .9em; }
+.hoja-caja .campo input { font: inherit; font-size: 1.05rem; padding: .7em .8em; border-radius: 12px; border: 1px solid var(--hielo-suave);
+  background: rgba(0, 0, 0, .25); color: inherit; }
+.eq-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .5em; }
+.eq-lista li { display: flex; justify-content: space-between; align-items: center; gap: 1em; }
+.eq-lista:empty { display: none; }
+#hoja-equipo { z-index: 80; }
+#hoja-equipo .hoja-caja { background: #0b1c23; padding-bottom: calc(1.4em + env(safe-area-inset-bottom, 0px)); }

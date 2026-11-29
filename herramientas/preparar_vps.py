@@ -5,7 +5,8 @@
 Una sola vez pide la contraseña del servidor (la que te dio el proveedor) y deja:
 - Caddy con HTTPS en https://nexo.<ip-con-guiones>.sslip.io (sslip.io: dirección gratis que apunta a tu IP).
 - Un usuario «nexo» sin contraseña ni consola cuya llave SOLO puede abrir el túnel hasta 127.0.0.1:47401.
-- Otro ordenador más: añade «--equipo 2» (o 3…): usa nexo2.<ip> y el puerto 47402, sin tocar el primero.
+- Varios ordenadores: cada uno coge solo el primer número libre (nexo2.<ip>, puerto 47402…) sin tocar los demás;
+  repetirlo en el mismo PC conserva su número. «--equipo N» lo fija a mano.
 - El PC configurado (config.json → movil) con su propia llave en %USERPROFILE%\\.ssh\\nexo_vps.
 No cambia cómo entras tú al servidor. Se puede repetir sin estropear nada (hace copia del Caddyfile).
 Servidores compatibles: Debian o Ubuntu.
@@ -30,6 +31,29 @@ def dominio(ip: str, equipo: int = 1) -> str:
 def puerto_vps(equipo: int = 1) -> int:
     """Cada PC llega al VPS por su propio puerto local (47401, 47402…)."""
     return PUERTO + equipo - 1
+
+
+def siguiente_equipo(usados: list, ip: str) -> int:
+    """El primer número libre en el servidor (1 = nexo.<ip>, 2 = nexo2.<ip>…)."""
+    ocupados = set(usados)
+    n = 1
+    while dominio(ip, n) in ocupados:
+        n += 1
+    return n
+
+
+def equipo_guardado(ruta: Path, ip: str) -> int | None:
+    """Si este PC ya se preparó en ese servidor, su número (para no coger otro al repetir)."""
+    try:
+        m = json.loads(Path(ruta).read_text(encoding="utf-8")).get("movil") or {}
+    except (OSError, ValueError):
+        return None
+    if m.get("vps") != ip or not m.get("dominio"):
+        return None
+    for n in range(1, 100):
+        if m["dominio"] == dominio(ip, n):
+            return n
+    return None
 
 
 def clave_autorizada(publica: str, puerto: int = PUERTO) -> str:
@@ -107,7 +131,16 @@ def main(args: list) -> int:
         return 1
     ip = args[0]
     usuario = args[args.index("--usuario") + 1] if "--usuario" in args else "root"
-    equipo = int(args[args.index("--equipo") + 1]) if "--equipo" in args else 1  # 2, 3… para otros PC
+    if "--equipo" in args:  # a mano: 2, 3… para otros PC
+        equipo = int(args[args.index("--equipo") + 1])
+    else:  # solo: el mismo número si este PC ya estaba; si no, el primero libre en el servidor
+        equipo = equipo_guardado(CARPETA / "config.json", ip)
+        if equipo is None:
+            ver = subprocess.run([_ssh(), "-o", "StrictHostKeyChecking=accept-new", f"{usuario}@{ip}",
+                                  "grep -ho 'nexo[0-9]*[.][0-9-]*[.]sslip[.]io' /etc/caddy/Caddyfile 2>/dev/null || true"],
+                                 capture_output=True, text=True)
+            equipo = siguiente_equipo(ver.stdout.split(), ip)
+        print(f"Este ordenador será el número {equipo} en el servidor.")
     dom = dominio(ip, equipo)
     if not LLAVE.exists():
         LLAVE.parent.mkdir(parents=True, exist_ok=True)

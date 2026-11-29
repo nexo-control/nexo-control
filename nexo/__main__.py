@@ -91,6 +91,7 @@ async def principal() -> None:
             pantalla=pantalla, viendo_pantalla=app["viendo_pantalla"], tele=la_tele,
             presente=app["movil_presente"],
             equipos=lambda: __import__("nexo.equipos", fromlist=["cargar"]).cargar(),
+            equipos_ruta=__import__("nexo.equipos", fromlist=["FICHERO"]).FICHERO,
             directo=__import__("nexo.directo", fromlist=["Directo"]).Directo(
                 cfg["ffmpeg"], config.Path(__import__("tempfile").gettempdir()) / "nexo-directo"))
         rm = web.AppRunner(app_movil, access_log=None)

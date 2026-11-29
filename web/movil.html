@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="nexo-192.png">
 <link rel="apple-touch-icon" href="nexo-192.png">
-<link rel="stylesheet" href="movil.css?v=27">
+<link rel="stylesheet" href="movil.css?v=28">
 </head>
 <body data-vista="nexo">
 <header class="barra">
@@ -299,8 +299,23 @@
     <span class="nombre" data-t="m.pantalla"></span>
   </button>
 </nav>
+<div class="hoja" id="hoja-equipo" hidden role="dialog" aria-labelledby="t-equipo">
+  <div class="hoja-caja">
+    <h2 id="t-equipo" data-t="eq.titulo"></h2>
+    <p class="hoja-estado" data-t="eq.ayuda"></p>
+    <label class="campo"><span data-t="eq.nombre"></span><input id="eq-nombre" maxlength="40" autocomplete="off" data-t-ph="eq.nombre_ph"></label>
+    <label class="campo"><span data-t="eq.direccion"></span><input id="eq-direccion" autocomplete="off" autocapitalize="off" inputmode="url" placeholder="nexo2.….sslip.io"></label>
+    <label class="campo"><span data-t="eq.codigo"></span><input id="eq-codigo" autocomplete="off" inputmode="numeric" maxlength="7" placeholder="000000"></label>
+    <p class="hoja-estado" id="eq-estado" role="status"></p>
+    <ul class="eq-lista" id="eq-lista"></ul>
+    <div class="hoja-botones">
+      <button class="boton" type="button" id="eq-cerrar" data-t="eq.cerrar"></button>
+      <button class="boton principal" type="button" id="eq-anadir" data-t="eq.anadir"></button>
+    </div>
+  </div>
+</div>
 <script src="textos.js?v=21"></script>
-<script src="movil.js?v=27"></script>
+<script src="movil.js?v=28"></script>
 <script>window.__onGCastApiAvailable = (ok) => { window.castListo = ok; };</script>
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
 </body>

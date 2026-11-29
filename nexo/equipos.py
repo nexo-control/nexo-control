@@ -30,7 +30,8 @@ def cargar(ruta: Path = FICHERO) -> list:
         datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    return [e for e in datos if isinstance(e, dict) and {"id", "nombre", "url", "llave"} <= e.keys()]
+    return [e for e in datos if isinstance(e, dict) and {"id", "nombre", "url"} <= e.keys()
+            and (e.get("llave") or e.get("cookie"))]
 
 
 def _guardar(lista: list, ruta: Path) -> None:
@@ -49,6 +50,19 @@ def anadir(nombre: str, enlace: str, ruta: Path = FICHERO) -> dict:
     lista = [x for x in cargar(ruta) if x["id"] != e["id"]] + [e]
     _guardar(lista, ruta)
     return e
+
+
+def anadir_vinculado(nombre: str, url: str, cookie: str, ruta: Path = FICHERO) -> dict:
+    """Añade un ordenador vinculado con su código de 6 cifras: se guarda la cookie que dio, no su llave."""
+    e = {"id": _id(nombre), "nombre": nombre.strip(), "url": url.rstrip("/"), "cookie": cookie}
+    lista = [x for x in cargar(ruta) if x["id"] != e["id"]] + [e]
+    _guardar(lista, ruta)
+    return e
+
+
+def credencial(e: dict, firmar) -> str:
+    """El valor de la cookie con la que este PC habla con el otro."""
+    return e.get("cookie") or firmar(e["llave"])
 
 
 def quitar(id_: str, ruta: Path = FICHERO) -> bool:

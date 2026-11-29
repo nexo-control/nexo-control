@@ -116,7 +116,8 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
                     push_clave: Callable[[], str] | None = None, push_suscripciones=None,
                     pantalla=None, viendo_pantalla: Callable[[bool], None] | None = None,
                     tele=None, presente: Callable[[], None] | None = None, directo=None,
-                    idioma: str = "es", equipos: Callable[[], list] | None = None) -> web.Application:
+                    idioma: str = "es", equipos: Callable[[], list] | None = None,
+                    equipos_ruta: Path | None = None) -> web.Application:
     carpeta_web = Path(carpeta_web)
     firma = _firma(llave)
     fallos: dict = {}
@@ -544,7 +545,7 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         e = next((x for x in (equipos() if equipos else []) if x["id"] == request.match_info["id"]), None)
         if not e:
             raise web.HTTPNotFound()
-        cabeceras = {"Origin": e["url"], "Cookie": f"{COOKIE}={_firma(e['llave'])}"}
+        cabeceras = {"Origin": e["url"], "Cookie": f"{COOKIE}={equipos_.credencial(e, _firma)}"}
         for h in ("Content-Type", "X-Peticion"):
             if h in request.headers:
                 cabeceras[h] = request.headers[h]
@@ -559,7 +560,58 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         except (aiohttp.ClientError, asyncio.TimeoutError, OSError):
             return web.json_response({"error": f"{e['nombre']} está desconectado o apagado."}, status=502)
 
+    async def equipos_anadir(request: web.Request) -> web.Response:
+        """Añadir otro ordenador desde el móvil: nombre y el enlace de vincular que enseña su pantalla.
+        Antes de guardarlo se comprueba que contesta y que la llave vale."""
+        if not equipos_ruta:
+            raise web.HTTPNotFound()
+        try:
+            d = await request.json()
+        except ValueError:
+            d = {}
+        nombre = str(d.get("nombre", "")).strip()[:40]
+        if not nombre:
+            return web.json_response({"error": "Ponle un nombre al ordenador."}, status=400)
+        from urllib.parse import parse_qs, urlsplit
+        texto = str(d.get("direccion") or d.get("enlace") or "").strip()
+        if texto and "://" not in texto:
+            texto = "https://" + texto  # la pantalla del PC enseña la dirección sin «https://»
+        p = urlsplit(texto)
+        if p.scheme not in ("http", "https") or not p.netloc:
+            return web.json_response({"error": "Escribe la dirección que sale en el otro ordenador al pulsar «Vincular móvil»."}, status=400)
+        url = f"{p.scheme}://{p.netloc}"
+        llave_otro = (parse_qs(p.query).get("llave") or [""])[0]
+        codigo = str(d.get("codigo", "")).strip().replace(" ", "")
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as s:
+                if llave_otro:
+                    cookie = _firma(llave_otro)
+                else:  # con el código de 6 cifras, como el móvil: el otro PC da su cookie
+                    async with s.post(f"{url}/vincular", json={"codigo": codigo}, headers={"Origin": url}) as r:
+                        if r.status != 200 or COOKIE not in r.cookies:
+                            return web.json_response({"error": "El código no vale o ha caducado: pulsa otra vez «Vincular móvil» en el otro ordenador y usa el nuevo."}, status=400)
+                        cookie = r.cookies[COOKIE].value
+                async with s.get(f"{url}/estado", headers={"Cookie": f"{COOKIE}={cookie}"}, allow_redirects=False) as r:
+                    codigo_estado = r.status
+        except (aiohttp.ClientError, asyncio.TimeoutError, OSError):
+            return web.json_response({"error": "El otro ordenador no contesta: comprueba que está encendido y con Nexo abierto."}, status=400)
+        if codigo_estado != 200:
+            return web.json_response({"error": "La llave de ese enlace no vale: vuelve a copiarlo del otro ordenador."}, status=400)
+        e = equipos_.anadir_vinculado(nombre, url, cookie, equipos_ruta)
+        return web.json_response({"id": e["id"], "nombre": e["nombre"]})
+
+    async def equipos_quitar(request: web.Request) -> web.Response:
+        if not equipos_ruta:
+            raise web.HTTPNotFound()
+        try:
+            id_ = str((await request.json()).get("id", ""))
+        except ValueError:
+            id_ = ""
+        return web.json_response({"quitado": equipos_.quitar(id_, equipos_ruta)})
+
     app = web.Application(middlewares=[sin_cache, guardian], client_max_size=MAX_AUDIO)
+    app.router.add_post("/equipos/anadir", equipos_anadir)
+    app.router.add_post("/equipos/quitar", equipos_quitar)
     app.router.add_get("/equipos", equipos_lista)
     app.router.add_route("*", "/equipo/{id}/{ruta:.+}", equipo_puente)
     app.router.add_get("/sw.js", sw)

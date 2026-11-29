@@ -67,3 +67,19 @@ def test_configuracion_del_segundo_pc(tmp_path):
     import json
     m = json.loads(cfg.read_text(encoding="utf-8"))["movil"]
     assert m["dominio"] == "nexo2.203-0-113-7.sslip.io" and m["puerto_vps"] == 47402
+
+
+def test_elige_solo_el_siguiente_numero_libre():
+    ip = "203.0.113.7"
+    assert pv.siguiente_equipo([], ip) == 1
+    assert pv.siguiente_equipo(["nexo.203-0-113-7.sslip.io"], ip) == 2
+    assert pv.siguiente_equipo(["nexo.203-0-113-7.sslip.io", "nexo3.203-0-113-7.sslip.io"], ip) == 2
+    assert pv.siguiente_equipo(["nexo.203-0-113-7.sslip.io", "nexo2.203-0-113-7.sslip.io"], ip) == 3
+
+
+def test_el_mismo_pc_repite_su_numero(tmp_path):
+    cfg = tmp_path / "config.json"
+    pv.guardar_config(cfg, "203.0.113.7", tmp_path / "llave", equipo=2)
+    assert pv.equipo_guardado(cfg, "203.0.113.7") == 2
+    assert pv.equipo_guardado(cfg, "198.51.100.1") is None  # otro servidor: no vale
+    assert pv.equipo_guardado(tmp_path / "no.json", "203.0.113.7") is None

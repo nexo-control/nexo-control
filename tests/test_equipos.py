@@ -51,9 +51,12 @@ async def pc_salon(tmp_path):
         preguntas.append(t)
         return f"Salón: {t}"
 
+    vinc = movil.Vinculacion()
     app = movil.crear_app_movil(LLAVE_SALON, preguntar, transcribir=lambda p: "", carpeta_web=web_dir,
-                                estado_pc=lambda: {"datos": {"cpu_temp": 47}, "avisos": [], "historial": []})
+                                estado_pc=lambda: {"datos": {"cpu_temp": 47}, "avisos": [], "historial": []},
+                                vinculacion=vinc)
     servidor = TestServer(app)
+    servidor.vinc = vinc
     await servidor.start_server()
     servidor.preguntas = preguntas
     yield servidor
@@ -130,3 +133,82 @@ def test_rutas_permitidas_incluyen_el_audio_de_la_respuesta():
     assert equipos.permitida("POST", "texto") and equipos.permitida("GET", "estado")
     assert not equipos.permitida("GET", "audio/../vscode/ajuste")
     assert not equipos.permitida("POST", "vscode/ajuste") and not equipos.permitida("GET", "pantalla/ws")
+
+
+@pytest.fixture
+def app_con_alta(tmp_path):
+    web_dir = tmp_path / "web"
+    web_dir.mkdir(exist_ok=True)
+    (web_dir / "movil.html").write_text("x", encoding="utf-8")
+    ruta = tmp_path / "equipos.json"
+
+    async def preguntar(t):
+        return t
+
+    app = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web_dir,
+                                equipos=lambda: equipos.cargar(ruta), equipos_ruta=ruta)
+    app["ruta"] = ruta
+    return app
+
+
+async def test_anadir_ordenador_desde_el_movil(aiohttp_client, app_con_alta, pc_salon):
+    c = await aiohttp_client(app_con_alta)
+    await entrar(c)
+    origen = {"Origin": f"http://{c.host}:{c.port}"}
+    enlace = str(pc_salon.make_url(f"/entrar?llave={LLAVE_SALON}"))
+    r = await c.post("/equipos/anadir", json={"nombre": "PC del salón", "enlace": enlace}, headers=origen)
+    assert r.status == 200 and (await r.json())["id"] == "pc-del-salon"
+    assert await (await c.get("/equipos")).json() == [{"id": "pc-del-salon", "nombre": "PC del salón"}]
+    r = await c.post("/equipos/quitar", json={"id": "pc-del-salon"}, headers=origen)
+    assert r.status == 200 and equipos.cargar(app_con_alta["ruta"]) == []
+
+
+async def test_no_se_anade_si_la_llave_no_vale(aiohttp_client, app_con_alta, pc_salon):
+    c = await aiohttp_client(app_con_alta)
+    await entrar(c)
+    enlace = str(pc_salon.make_url("/entrar?llave=una-llave-equivocada-0000"))
+    r = await c.post("/equipos/anadir", json={"nombre": "Salón", "enlace": enlace},
+                     headers={"Origin": f"http://{c.host}:{c.port}"})
+    assert r.status == 400 and "llave" in (await r.json())["error"].lower()
+    assert equipos.cargar(app_con_alta["ruta"]) == []
+
+
+async def test_no_se_anade_si_no_contesta(aiohttp_client, app_con_alta):
+    c = await aiohttp_client(app_con_alta)
+    await entrar(c)
+    r = await c.post("/equipos/anadir", json={"nombre": "Salón", "enlace": "http://127.0.0.1:9/entrar?llave=" + LLAVE_SALON},
+                     headers={"Origin": f"http://{c.host}:{c.port}"})
+    assert r.status == 400 and equipos.cargar(app_con_alta["ruta"]) == []
+
+
+async def test_otra_web_no_puede_anadir_ordenadores(aiohttp_client, app_con_alta):
+    c = await aiohttp_client(app_con_alta)
+    await entrar(c)
+    r = await c.post("/equipos/anadir", json={"nombre": "x", "enlace": "https://malo.example/entrar?llave=" + LLAVE_SALON},
+                     headers={"Origin": "https://malvada.example"})
+    assert r.status == 403 and equipos.cargar(app_con_alta["ruta"]) == []
+
+
+async def test_anadir_con_la_direccion_y_el_codigo_de_6_cifras(aiohttp_client, app_con_alta, pc_salon):
+    """Lo que de verdad enseña la pantalla del otro PC al pulsar «Vincular móvil»: su dirección y un código."""
+    c = await aiohttp_client(app_con_alta)
+    await entrar(c)
+    codigo = pc_salon.vinc.nuevo_codigo()
+    direccion = str(pc_salon.make_url("")).rstrip("/").replace("http://", "")  # sin «https://», como en la pantalla
+    r = await c.post("/equipos/anadir", json={"nombre": "Salón", "direccion": "http://" + direccion, "codigo": codigo},
+                     headers={"Origin": f"http://{c.host}:{c.port}"})
+    assert r.status == 200, await r.text()
+    guardado = equipos.cargar(app_con_alta["ruta"])[0]
+    assert "llave" not in guardado or not guardado["llave"]  # no hace falta la llave del otro PC
+    d = await (await c.get("/equipo/salon/estado")).json()
+    assert d["datos"]["cpu_temp"] == 47
+
+
+async def test_codigo_equivocado_no_anade(aiohttp_client, app_con_alta, pc_salon):
+    c = await aiohttp_client(app_con_alta)
+    await entrar(c)
+    pc_salon.vinc.nuevo_codigo()
+    r = await c.post("/equipos/anadir", json={"nombre": "Salón", "direccion": str(pc_salon.make_url("")), "codigo": "000000x"},
+                     headers={"Origin": f"http://{c.host}:{c.port}"})
+    assert r.status == 400 and "código" in (await r.json())["error"].lower()
+    assert equipos.cargar(app_con_alta["ruta"]) == []
