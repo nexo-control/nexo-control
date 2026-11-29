@@ -394,6 +394,16 @@ b.onclick = () => {
   document.querySelectorAll("video[data-bucle], .escenas video.activo, .escenas video.fondo.activo").forEach((v) => pausado ? v.pause() : v.play().catch(() => {}));
 };
 pintarPausa();
+// El anuncio empieza solo, sin sonido (los móviles no dejan con sonido), al aparecer en pantalla; tocarlo lo para o da sonido
+const anuncio = document.getElementById("anuncio");
+let anuncioTocado = false;
+anuncio.addEventListener("pointerdown", () => { anuncioTocado = true; });
+anuncio.addEventListener("pause", () => { if (anuncioTocado) anuncio.dataset.parado = "1"; });
+anuncio.addEventListener("play", () => { delete anuncio.dataset.parado; });
+new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting && !pausado && !quieto && !anuncio.dataset.parado) anuncio.play().catch(() => {});
+  else if (!e.isIntersecting && !anuncio.paused) anuncio.pause();
+}), { threshold: .5 }).observe(anuncio);
 if (!quieto) {
   // Se acercan al llegar al centro de la pantalla y se alejan al salir, al subir y al bajar
   const zoom = [...document.querySelectorAll(".telefono, .ventana, .movil")];
@@ -547,7 +557,7 @@ def pagina(idioma: str) -> str:
         <p class="nota-ia">{e(t["vid_p"])}</p>
       </div>
       <div class="telefono">
-        <video controls playsinline preload="none" width="720" height="1280" poster="{raiz}video/portada-{anuncio}.jpg" aria-label="{e(t["vid_label"])}">
+        <video id="anuncio" controls muted playsinline preload="metadata" width="720" height="1280" poster="{raiz}video/portada-{anuncio}.jpg" aria-label="{e(t["vid_label"])}">
           <source src="{raiz}video/nexocontrol-{anuncio}.mp4" type="video/mp4">
         </video>
       </div>
