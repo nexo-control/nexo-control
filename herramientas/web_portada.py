@@ -1,0 +1,587 @@
+"""Genera la portada de getnexocontrol.com (en, es, pt) con movimiento: entrada de la portada, escenas que cambian al
+bajar con vídeos de fondo, VS Code de verdad, la pestaña Nexo, el anuncio, instalar y privacidad.
+
+    python herramientas/web_portada.py [carpeta]     (por defecto: docs)
+
+Todo lo que dice está comprobado: hoy funciona con Claude a través de Claude Code (se dice claro en Instalar), los vídeos
+del móvil y de VS Code son grabaciones reales, y las escenas de fondo están hechas con IA (se avisa junto al anuncio).
+Nada se carga de fuera: letras y vídeos salen del propio servidor.
+"""
+import html
+import sys
+from pathlib import Path
+
+DOMINIO = "https://getnexocontrol.com"
+REPO = "https://github.com/nexo-control/nexo-control"
+CORREO = "hola@getnexocontrol.com"
+CARPETA = {"en": "", "es": "es/", "pt": "pt/"}
+LANG = {"en": "en", "es": "es", "pt": "pt-BR"}
+VIDEO_ANUNCIO = {"en": "en", "es": "es", "pt": "es"}
+BS = "\\"  # barra invertida de las rutas de Windows en el bloque de código
+
+T = {
+    "en": {
+        "title": "NexoControl: talk to your PC, even when you're away",
+        "desc": "An open-source voice assistant for Windows. Give your PC tasks by voice or from your phone, watch VS Code work, and check on it from anywhere.",
+        "nav": [("#escenas", "What it does"), ("#vscode", "VS Code"), ("#video", "Video"), ("#install", "Install")],
+        "cta": "Install it", "cta2": "Watch the video",
+        "h1": "Talk to your PC. It keeps working while you're away.",
+        "lead": "NexoControl is a voice assistant for Windows that runs on your own computer. Give it tasks by voice or from your phone: it codes in VS Code, uses your programs and tells you when it's done.",
+        "proof": "Free and open source. Windows 10 and 11.",
+        "nota": ["Task sent from your phone", "VS Code is coding at home", "Done: dark mode added"],
+        "nota_t": "Add dark mode to the website",
+        "escenas_h": "What it does",
+        "escenas": [
+            ("A_calle", "Your PC keeps working when you leave.", "Send it tasks from your phone and check on it from anywhere, at home or away."),
+            ("E_cerebro", "It comes ready to work.", "Coding, apps, images and video, any program, your email and WhatsApp. By voice or by typing."),
+            ("F_tienda", "It uses websites for you.", "It signs you up, fills in forms and compares prices. Before it pays for anything, it asks you."),
+            ("I_tele", "Your PC on any TV.", "Share the screen and drive it from your phone, as a trackpad with a keyboard."),
+        ],
+        "pausa": "Pause videos", "seguir": "Play videos",
+        "vs_h": "A remote control for VS Code",
+        "vs_p": "Write the task in the VS Code tab on your phone. At home, VS Code opens the file and writes the code, and you follow each step on the phone.",
+        "vs_alt": "VS Code writing a dark mode stylesheet, recorded on a real PC",
+        "nx_h": "Your PC's vital signs, on your phone",
+        "nx_list": ["Processor and graphics temperatures, memory and disks, live.",
+                    "How much of your AI plan you have used this session and this week.",
+                    "Ask Nexo for research, a message or a website while VS Code keeps working.",
+                    "More than one computer? Each one gets its own tab."],
+        "nx_alt": "The Nexo tab of the phone app with the temperature rings moving",
+        "vid_h": "See it in 90 seconds",
+        "vid_p": "The phone and computer screens are the real app. Some scenes around them were created with AI to show where you might be.",
+        "vid_label": "NexoControl ad, 92 seconds, with voice-over",
+        "inst_h": "Install it in a few minutes",
+        "inst_need": "You need",
+        "inst_list": ["Windows 10 or 11",
+                      "Claude Code signed in with your Claude plan. Today NexoControl works with Claude.",
+                      "A microphone, or just type"],
+        "inst_p": "Download the ZIP and right-click <b>instalar.ps1</b> &gt; Run with PowerShell. It installs whatever is missing, and the first time a page asks for your language, name and city.",
+        "inst_guia": "Full guide",
+        "priv_h": "Yours, on your PC",
+        "priv": [("Your own accounts", "It uses your own AI plan and your own services. No middleman account."),
+                 ("Nothing sent to us", "No telemetry. Your voice, files and keys stay on your computer."),
+                 ("Open source", "MIT license. Read every line and change what you want.")],
+        "priv_mas": "Read the privacy page",
+        "close_h": "Don't waste time while you're away.",
+        "close_p": "Install NexoControl and give your PC its first task today.",
+        "pie": "NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft.",
+        "legal": [("about.html", "About and contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms of use")],
+        "skip": "Skip to content", "menu": "Menu",
+    },
+    "es": {
+        "title": "NexoControl: habla con tu PC, también cuando no estás",
+        "desc": "Asistente de voz de código abierto para Windows. Dale tareas a tu PC con la voz o desde el móvil, mira cómo trabaja VS Code y vigílalo desde donde estés.",
+        "nav": [("#escenas", "Qué hace"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
+        "cta": "Instalarlo", "cta2": "Ver el vídeo",
+        "h1": "Habla con tu PC. Sigue trabajando aunque no estés.",
+        "lead": "NexoControl es un asistente de voz para Windows que funciona en tu propio ordenador. Le das tareas con la voz o desde el móvil: programa en VS Code, usa tus programas y te avisa cuando termina.",
+        "proof": "Gratis y de código abierto. Windows 10 y 11.",
+        "nota": ["Tarea enviada desde el móvil", "VS Code programa en casa", "Hecho: modo oscuro añadido"],
+        "nota_t": "Añade el modo oscuro a la web",
+        "escenas_h": "Qué hace",
+        "escenas": [
+            ("A_calle", "Tu PC sigue trabajando cuando sales.", "Mándale tareas desde el móvil y vigílalo desde donde estés, en casa o fuera."),
+            ("E_cerebro", "Viene preparado para trabajar.", "Programar, apps, imágenes y vídeo, cualquier programa, tu correo y WhatsApp. Con la voz o escribiendo."),
+            ("F_tienda", "Usa las webs por ti.", "Te da de alta, rellena formularios y compara precios. Antes de pagar nada, te pregunta."),
+            ("I_tele", "Tu PC en cualquier tele.", "Comparte la pantalla y manéjala desde el móvil, como un trackpad con teclado."),
+        ],
+        "pausa": "Pausar vídeos", "seguir": "Seguir vídeos",
+        "vs_h": "Un mando a distancia para VS Code",
+        "vs_p": "Escribe la tarea en la pestaña VS Code del móvil. En casa, VS Code abre el archivo y escribe el código, y tú ves cada paso en el móvil.",
+        "vs_alt": "VS Code escribiendo un modo oscuro, grabado en un PC de verdad",
+        "nx_h": "Las constantes de tu PC, en el móvil",
+        "nx_list": ["Temperatura del procesador y de la gráfica, memoria y discos, en directo.",
+                    "Cuánto has gastado de tu plan de IA en la sesión y en la semana.",
+                    "Pídele a Nexo que busque información, mande un mensaje o te haga una web mientras VS Code sigue trabajando.",
+                    "¿Más de un ordenador? Cada uno tiene su pestaña."],
+        "nx_alt": "La pestaña Nexo de la app del móvil con los anillos de temperatura en movimiento",
+        "vid_h": "Míralo en 90 segundos",
+        "vid_p": "Las pantallas del móvil y del ordenador son las del programa de verdad. Algunas escenas de alrededor están hechas con IA para mostrar dónde podrías estar.",
+        "vid_label": "Anuncio de NexoControl, 92 segundos, con voz",
+        "inst_h": "Se instala en unos minutos",
+        "inst_need": "Necesitas",
+        "inst_list": ["Windows 10 u 11",
+                      "Claude Code con tu plan de Claude. Hoy NexoControl funciona con Claude.",
+                      "Un micrófono, o simplemente escribir"],
+        "inst_p": "Descarga el ZIP y pulsa con el botón derecho en <b>instalar.ps1</b> &gt; Ejecutar con PowerShell. Instala lo que falte y, la primera vez, una página te pide el idioma, tu nombre y tu ciudad.",
+        "inst_guia": "Guía completa",
+        "priv_h": "Tuyo, en tu PC",
+        "priv": [("Tus propias cuentas", "Usa tu propio plan de IA y tus servicios. Sin cuentas de intermediarios."),
+                 ("No nos llega nada", "No envía estadísticas. Tu voz, tus archivos y tus claves se quedan en tu ordenador."),
+                 ("Código abierto", "Licencia MIT. Puedes leer cada línea y cambiar lo que quieras.")],
+        "priv_mas": "Leer la página de privacidad",
+        "close_h": "No pierdas tiempo mientras estás fuera de casa.",
+        "close_p": "Instala NexoControl y dale hoy la primera tarea a tu PC.",
+        "pie": "NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. Claude es una marca de Anthropic; VS Code es una marca de Microsoft.",
+        "legal": [("about.html", "Quiénes somos y contacto"), ("privacy.html", "Privacidad"), ("terms.html", "Condiciones de uso")],
+        "skip": "Ir al contenido", "menu": "Menú",
+    },
+    "pt": {
+        "title": "NexoControl: fale com seu PC, mesmo quando você não está",
+        "desc": "Assistente de voz de código aberto para Windows. Dê tarefas ao seu PC pela voz ou pelo celular, veja o VS Code trabalhar e acompanhe de onde estiver.",
+        "nav": [("#escenas", "O que faz"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
+        "cta": "Instalar", "cta2": "Ver o vídeo",
+        "h1": "Fale com seu PC. Ele continua trabalhando quando você sai.",
+        "lead": "O NexoControl é um assistente de voz para Windows que funciona no seu próprio computador. Você dá tarefas pela voz ou pelo celular: ele programa no VS Code, usa seus programas e avisa quando termina.",
+        "proof": "Grátis e de código aberto. Windows 10 e 11.",
+        "nota": ["Tarefa enviada do celular", "O VS Code programa em casa", "Pronto: modo escuro adicionado"],
+        "nota_t": "Adicione o modo escuro ao site",
+        "escenas_h": "O que faz",
+        "escenas": [
+            ("A_calle", "Seu PC continua trabalhando quando você sai.", "Mande tarefas pelo celular e acompanhe de onde estiver, em casa ou fora."),
+            ("E_cerebro", "Ele já vem pronto para trabalhar.", "Programar, apps, imagens e vídeo, qualquer programa, seu e-mail e WhatsApp. Pela voz ou digitando."),
+            ("F_tienda", "Ele usa os sites por você.", "Faz cadastros, preenche formulários e compara preços. Antes de pagar qualquer coisa, pergunta a você."),
+            ("I_tele", "Seu PC em qualquer TV.", "Compartilhe a tela e controle pelo celular, como um trackpad com teclado."),
+        ],
+        "pausa": "Pausar vídeos", "seguir": "Continuar vídeos",
+        "vs_h": "Um controle remoto para o VS Code",
+        "vs_p": "Escreva a tarefa na aba VS Code do celular. Em casa, o VS Code abre o arquivo e escreve o código, e você acompanha cada passo no celular.",
+        "vs_alt": "O VS Code escrevendo um modo escuro, gravado em um PC de verdade",
+        "nx_h": "Os sinais vitais do seu PC, no celular",
+        "nx_list": ["Temperatura do processador e da placa de vídeo, memória e discos, ao vivo.",
+                    "Quanto do seu plano de IA você usou na sessão e na semana.",
+                    "Peça ao Nexo uma pesquisa, uma mensagem ou um site enquanto o VS Code continua trabalhando.",
+                    "Mais de um computador? Cada um tem a sua aba."],
+        "nx_alt": "A aba Nexo do app do celular com os anéis de temperatura em movimento",
+        "vid_h": "Veja em 90 segundos",
+        "vid_p": "As telas do celular e do computador são do programa de verdade. Algumas cenas ao redor foram criadas com IA para mostrar onde você pode estar. Narração em espanhol.",
+        "vid_label": "Anúncio do NexoControl, 92 segundos, narrado em espanhol",
+        "inst_h": "Instala em poucos minutos",
+        "inst_need": "Você precisa de",
+        "inst_list": ["Windows 10 ou 11",
+                      "Claude Code com o seu plano do Claude. Hoje o NexoControl funciona com o Claude.",
+                      "Um microfone, ou simplesmente digitar"],
+        "inst_p": "Baixe o ZIP e clique com o botão direito em <b>instalar.ps1</b> &gt; Executar com o PowerShell. Ele instala o que faltar e, na primeira vez, uma página pede o idioma, seu nome e sua cidade.",
+        "inst_guia": "Guia completo",
+        "priv_h": "Seu, no seu PC",
+        "priv": [("Suas próprias contas", "Usa o seu próprio plano de IA e os seus serviços. Sem contas de intermediários."),
+                 ("Nada chega até nós", "Não envia estatísticas. Sua voz, seus arquivos e suas chaves ficam no seu computador."),
+                 ("Código aberto", "Licença MIT. Leia cada linha e altere o que quiser.")],
+        "priv_mas": "Ler a página de privacidade",
+        "close_h": "Não perca tempo enquanto está fora de casa.",
+        "close_p": "Instale o NexoControl e dê hoje a primeira tarefa ao seu PC.",
+        "pie": "NexoControl · Licença MIT · Projeto independente, sem ligação com a Anthropic nem a Microsoft. Claude é uma marca da Anthropic; VS Code é uma marca da Microsoft.",
+        "legal": [("about.html", "Quem somos e contato"), ("privacy.html", "Privacidade"), ("terms.html", "Termos de uso")],
+        "skip": "Pular para o conteúdo", "menu": "Menu",
+    },
+}
+
+CSS = r"""
+:root { --abisal: #06141B; --hondo: #0A1F29; --cristal: #0F2A36; --borde: #1B4252; --hielo: #7FE7F2; --niebla: #D3E6EA;
+  --baja: #8FAEB6; --ambar: #F5B44A; --ancho: 1240px; --lado: clamp(20px, 4vw, 48px);
+  --sale: cubic-bezier(.16, 1, .3, 1); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--borde) var(--abisal); caret-color: var(--hielo); }
+body { margin: 0; background: var(--abisal); color: var(--niebla); font: 18px/1.6 "Geist", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+::selection { background: var(--hielo); color: var(--abisal); }
+a { color: var(--hielo); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+h1, h2, h3 { color: #fff; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; margin: 0; }
+.wrap { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--lado); }
+.salto { position: absolute; left: 12px; top: -60px; background: var(--hielo); color: var(--abisal); padding: 10px 16px; border-radius: 8px; z-index: 50; }
+.salto:focus { top: 12px; }
+
+/* barra */
+header.barra { position: fixed; inset: 0 0 auto 0; z-index: 30; background: rgba(6, 20, 27, .86); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(127, 231, 242, .08); }
+header.barra .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+.marca { font: 300 17px "Montserrat", sans-serif; letter-spacing: .32em; color: var(--hielo); text-decoration: none; }
+nav.enlaces { display: flex; gap: 26px; }
+nav.enlaces a, .idiomas a { color: var(--niebla); text-decoration: none; font-size: 15px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .35s var(--sale), color .2s; padding: 4px 0; }
+nav.enlaces a:hover, .idiomas a[href]:hover { background-size: 100% 1px; color: #fff; }
+.derecha { display: flex; align-items: center; gap: 22px; }
+.idiomas { display: flex; gap: 10px; }
+.idiomas a { color: var(--baja); font-size: 14px; }
+.idiomas a[aria-current] { color: #fff; font-weight: 600; }
+
+/* botones: se levantan un poco al pasar y se hunden al pulsar */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-weight: 600;
+  font-size: 16px; text-decoration: none; border: 1.5px solid var(--hielo); color: var(--hielo); background: transparent;
+  transition: transform .25s var(--sale), background-color .2s, color .2s, box-shadow .25s; cursor: pointer; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(127, 231, 242, .7); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.lleno { background: var(--hielo); color: var(--abisal); }
+.btn.chico { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+
+/* portada */
+.portada { min-height: 100svh; display: grid; align-items: center; padding: 108px 0 56px; position: relative; overflow: hidden; }
+.portada::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 90vh; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(127, 231, 242, .14), transparent 70%); }
+.portada .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; width: 100%; }
+.portada h1 { font-size: clamp(40px, 4.4vw, 66px); letter-spacing: -.045em; margin-bottom: 26px; }
+.portada .lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--niebla); max-width: 34em; margin: 0 0 32px; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.prueba { margin: 22px 0 0; color: var(--baja); font-size: 15px; }
+.arte { position: relative; justify-self: end; width: min(100%, 560px); aspect-ratio: 1 / 1.02; border-radius: 28px;
+  background: radial-gradient(70% 60% at 25% 15%, rgba(127, 231, 242, .22), transparent 70%),
+              radial-gradient(60% 55% at 90% 100%, rgba(245, 180, 74, .12), transparent 70%), var(--hondo);
+  border: 1px solid rgba(127, 231, 242, .12); overflow: hidden; }
+.arte::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.movil { position: absolute; left: 12%; top: 7%; width: 47%; aspect-ratio: 390 / 844; border-radius: 34px; padding: 9px; background: #02090D;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(127, 231, 242, .14); }
+.movil video { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 26px; display: block; background: var(--abisal); }
+.nota { position: absolute; right: 7%; bottom: 9%; width: 58%; z-index: 2; background: #F4FAFB; color: #0D2530; border-radius: 16px;
+  padding: 16px 18px; box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .7); font-size: 14px; }
+.nota h3 { color: #06141B; font-size: 15px; letter-spacing: -.01em; margin: 0 0 8px; display: flex; justify-content: space-between; gap: 10px; }
+.nota h3 span { white-space: nowrap; flex: none; align-self: flex-start; font: 500 12px "Geist Mono", monospace; color: #0E6B76; background: #DDF6F8; border-radius: 99px; padding: 2px 8px; }
+.nota p { display: flex; gap: 10px; align-items: center; margin: 0; padding: 7px 0; border-top: 1px solid rgba(6, 20, 27, .08); }
+.nota p i { width: 18px; height: 18px; flex: none; border-radius: 50%; background: #DDF6F8; position: relative; }
+.nota p i::after { content: ""; position: absolute; left: 6px; top: 3px; width: 4px; height: 8px; border: solid #0E6B76; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* entrada de la portada: una vez, al cargar */
+@media (prefers-reduced-motion: no-preference) {
+  [data-entra] > * { animation: entra .9s var(--sale) both; }
+  [data-entra] > :nth-child(2) { animation-delay: .08s; } [data-entra] > :nth-child(3) { animation-delay: .16s; }
+  [data-entra] > :nth-child(4) { animation-delay: .24s; }
+  .arte { animation: arte 1.1s var(--sale) .15s both; }
+  .nota p { animation: paso 4s var(--sale) infinite; }
+  .nota p:nth-of-type(2) { animation-delay: .7s; } .nota p:nth-of-type(3) { animation-delay: 1.4s; }
+}
+@keyframes entra { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+@keyframes arte { from { opacity: 0; transform: translateY(30px) scale(.97); clip-path: inset(8% 8% 8% 8% round 28px); } to { clip-path: inset(0 round 28px); } }
+@keyframes paso { 0%, 8% { opacity: 0; transform: translateY(6px); } 18%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* escenas: el fondo cambia al bajar (el momento de la página) */
+.escenas { position: relative; height: 400svh; }
+.escenas .fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.escenas video, .escenas .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  transform: scale(1.06); transition: opacity 1s var(--sale), transform 2.4s var(--sale); }
+.escenas video.activo { opacity: 1; transform: scale(1); }
+.escenas .fondo { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(38px) brightness(.55) saturate(1.2);
+  opacity: 0; transition: opacity 1.2s var(--sale); }
+.escenas .fondo.activo { opacity: 1; }
+@media (min-width: 901px) {
+  .escenas video { inset: auto; right: max(var(--lado), calc((100vw - var(--ancho)) / 2 + var(--lado))); top: 11svh; height: 80svh; width: auto;
+    aspect-ratio: 9 / 16; border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(127, 231, 242, .14); }
+  .escenas .velo { background: linear-gradient(90deg, rgba(6, 20, 27, .85) 0%, rgba(6, 20, 27, .35) 55%, transparent 80%); }
+}
+.escenas .velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 20, 27, .92) 0%, rgba(6, 20, 27, .55) 46%, rgba(6, 20, 27, .1) 75%),
+  linear-gradient(0deg, rgba(6, 20, 27, .8), transparent 40%); }
+.escenas .texto { position: absolute; inset: 0; display: flex; align-items: center; }
+.escenas .texto .wrap { width: 100%; }
+.escenas .eti { font: 500 14px "Geist Mono", monospace; color: var(--hielo); letter-spacing: .02em; margin: 0 0 18px; display: flex; gap: 10px; align-items: center; }
+.escenas .eti b { color: #fff; font-weight: 500; }
+.escena-txt { max-width: 30rem; display: none; }
+.escena-txt.activo { display: block; }
+.escena-txt h2 { font-size: clamp(36px, 4.4vw, 64px); margin-bottom: 18px; }
+.escena-txt p { font-size: clamp(18px, 1.4vw, 21px); margin: 0; color: var(--niebla); }
+@media (prefers-reduced-motion: no-preference) { .escena-txt.activo > * { animation: entra .8s var(--sale) both; } .escena-txt.activo p { animation-delay: .1s; } }
+.puntos { display: flex; gap: 8px; margin-top: 34px; }
+.puntos i { width: 28px; height: 3px; border-radius: 3px; background: rgba(211, 230, 234, .25); transition: background .4s, width .4s var(--sale); }
+.puntos i.activo { background: var(--hielo); width: 48px; }
+.marcas-escena > div { height: 100svh; }
+.escenas .marcas-escena { position: absolute; inset: 0; pointer-events: none; }
+
+section.bloque { min-height: 100svh; display: grid; align-items: center; padding: 120px 0; }
+section.bloque h2 { font-size: clamp(34px, 4vw, 56px); margin-bottom: 18px; }
+.intro { font-size: 19px; max-width: 36em; margin: 0 0 40px; color: var(--niebla); }
+
+/* VS Code de verdad, grande */
+.ventana { border-radius: 16px; overflow: hidden; background: #1F1F1F; border: 1px solid #2B2B2B;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(127, 231, 242, .06); }
+.ventana .barra-v { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #181818; border-bottom: 1px solid #2B2B2B;
+  font: 13px "Geist", sans-serif; color: #9D9D9D; }
+.ventana .barra-v i { width: 11px; height: 11px; border-radius: 50%; background: #3A3A3A; }
+.ventana .barra-v span { margin-left: 10px; }
+.ventana video { display: block; width: 100%; height: auto; aspect-ratio: 1120 / 1080; max-height: 62vh; object-fit: cover; object-position: left top; }
+.dos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+
+/* pestaña Nexo */
+.telefono { justify-self: center; width: min(100%, 320px); padding: 11px; border-radius: 44px; background: #02090D;
+  border: 1px solid var(--borde); box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .8); }
+.telefono video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 34px; background: var(--hondo); }
+ul.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 34em; }
+ul.lista li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; }
+ul.lista li::before { content: ""; width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; border: 2px solid var(--hielo); }
+
+/* el anuncio */
+#video .telefono { width: min(100%, 340px); }
+#video .nota-ia { color: var(--baja); font-size: 16px; max-width: 34em; }
+
+/* instalar, sobre el fondo de cristal */
+#install { background: var(--hondo); }
+#install .dos { align-items: start; }
+#install ul { padding-left: 20px; margin: 0 0 22px; }
+#install li { margin-bottom: 8px; }
+pre { margin: 0; background: #031016; border: 1px solid var(--borde); border-radius: 12px; padding: 20px 22px; overflow-x: auto;
+  font: 14.5px/1.75 "Geist Mono", Consolas, monospace; color: var(--niebla); }
+pre .com { color: var(--baja); }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-bottom: 36px; }
+.tres h3 { font-size: 21px; letter-spacing: -.01em; margin-bottom: 8px; }
+.tres p { margin: 0; }
+
+/* cierre y pie */
+.cierre { min-height: 70svh; display: grid; align-items: center; text-align: left; padding: 120px 0 80px;
+  background: radial-gradient(60% 70% at 15% 100%, rgba(127, 231, 242, .16), transparent 70%); }
+.cierre h2 { font-size: clamp(40px, 6vw, 92px); letter-spacing: -.045em; max-width: 14ch; margin-bottom: 24px; }
+.cierre p { font-size: 20px; margin: 0 0 32px; }
+footer { border-top: 1px solid var(--borde); padding: 56px 0 44px; color: var(--baja); font-size: 15px; background: #04101599; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px 32px; }
+.pie-arriba { align-items: flex-end; padding-bottom: 36px; margin-bottom: 28px; border-bottom: 1px solid rgba(127, 231, 242, .1); }
+.pie-lema { margin: 14px 0 0; font-size: clamp(20px, 2vw, 26px); color: #fff; letter-spacing: -.02em; max-width: 22ch; }
+.contactos { display: flex; gap: 12px; flex-wrap: wrap; }
+.contacto { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--borde); color: var(--niebla); text-decoration: none; font-size: 15px;
+  transition: transform .25s var(--sale), border-color .2s, color .2s, background-color .2s; }
+.contacto svg { width: 20px; height: 20px; flex: none; }
+.contacto:hover { transform: translateY(-2px); border-color: var(--hielo); color: #fff; background: rgba(127, 231, 242, .06); }
+.contacto:active { transform: translateY(0) scale(.98); }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+footer nav a { color: var(--niebla); }
+.pie-abajo { align-items: center; }
+
+.pausa { position: fixed; right: 18px; bottom: 18px; z-index: 25; background: rgba(6, 20, 27, .82); backdrop-filter: blur(8px);
+  width: 48px; height: 48px; min-height: 48px; padding: 0; justify-content: center; }
+.pausa svg { width: 18px; height: 18px; }
+.pausa .sigue { display: none; } .pausa[aria-pressed="true"] .sigue { display: block; } .pausa[aria-pressed="true"] .para { display: none; }
+footer nav a { display: inline-block; padding: 10px 0; }
+
+@media (max-width: 900px) {
+  nav.enlaces { display: none; }
+  .portada .wrap, .dos { grid-template-columns: 1fr; }
+  .arte { justify-self: center; }
+  .tres { grid-template-columns: 1fr; gap: 22px; }
+  .escenas .velo { background: linear-gradient(0deg, rgba(6, 20, 27, .95) 0%, rgba(6, 20, 27, .6) 45%, rgba(6, 20, 27, .15) 80%); }
+  .escenas .texto { align-items: flex-end; padding-bottom: 12svh; }
+  section.bloque { min-height: auto; padding: 96px 0; }
+  .ventana video { max-height: none; }
+}
+@media (max-width: 480px) { .acciones .btn { width: 100%; justify-content: center; } .derecha .btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .escenas video { transition: none; transform: none; } html { scroll-behavior: auto; } }
+"""
+
+JS = r"""
+// Escenas: el vídeo de fondo cambia según la parte que estás viendo (solo esa sección se mueve con el scroll)
+const marcas = document.querySelectorAll(".marcas-escena > div");
+const vids = document.querySelectorAll(".escenas video");
+const textos = document.querySelectorAll(".escena-txt");
+const puntos = document.querySelectorAll(".puntos i");
+const fondos = document.querySelectorAll(".escenas .fondo");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pausado = quieto;
+function poner(n) {
+  vids.forEach((v, i) => { const a = i === n; v.classList.toggle("activo", a); if (a && !pausado) v.play().catch(() => {}); else if (!a) v.pause(); });
+  textos.forEach((t, i) => t.classList.toggle("activo", i === n));
+  puntos.forEach((p, i) => p.classList.toggle("activo", i === n));
+  fondos.forEach((f, i) => f.classList.toggle("activo", i === n));
+}
+const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) poner(+e.target.dataset.n); }), { rootMargin: "-45% 0px -45% 0px" });
+marcas.forEach((m) => obs.observe(m));
+poner(0);
+// Los vídeos solo se reproducen cuando se ven (ahorra datos en el móvil)
+const vistos = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target; if (e.isIntersecting && !pausado) v.play().catch(() => {}); else v.pause();
+}), { threshold: .2 });
+document.querySelectorAll("video[data-bucle]").forEach((v) => vistos.observe(v));
+// Botón para parar todo el movimiento
+const b = document.getElementById("pausa");
+function pintarPausa() { b.setAttribute("aria-label", pausado ? b.dataset.seguir : b.dataset.pausa); b.setAttribute("aria-pressed", pausado ? "true" : "false"); }
+b.onclick = () => {
+  pausado = !pausado; pintarPausa();
+  document.querySelectorAll("video[data-bucle], .escenas video.activo").forEach((v) => pausado ? v.pause() : v.play().catch(() => {}));
+};
+pintarPausa();
+"""
+
+
+def e(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def pagina(idioma: str) -> str:
+    t = T[idioma]
+    raiz = "" if idioma == "en" else "../"
+    v = f"{raiz}video/bucles/"
+    selector = " ".join(f'<a aria-current="page" lang="{i}">{i.upper()}</a>' if i == idioma else
+                        f'<a href="{raiz}{CARPETA[i]}" lang="{i}" hreflang="{LANG[i]}">{i.upper()}</a>' for i in ("en", "es", "pt"))
+    alternos = "\n".join(f'<link rel="alternate" hreflang="{LANG[i]}" href="{DOMINIO}/{CARPETA[i]}">' for i in ("en", "es", "pt"))
+    nav = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in t["nav"])
+    nota = "".join(f"<p><i></i>{e(x)}</p>" for x in t["nota"])
+    esc_f = "\n".join(f'      <div class="fondo" style="background-image:url({v}{n}.jpg)"></div>' for n, _, _ in t["escenas"])
+    esc_v = "\n".join(f'      <video muted loop playsinline preload="metadata" poster="{v}{n}.jpg" src="{v}{n}.mp4" aria-hidden="true"></video>'
+                      for n, _, _ in t["escenas"])
+    esc_t = "\n".join(f'          <div class="escena-txt" data-n="{k}"><h2>{e(h)}</h2><p>{e(p)}</p></div>' for k, (_, h, p) in enumerate(t["escenas"]))
+    puntos = "".join("<i></i>" for _ in t["escenas"])
+    marcas = "".join(f'<div data-n="{k}"></div>' for k in range(len(t["escenas"])))
+    nx = "".join(f"<li>{e(x)}</li>" for x in t["nx_list"])
+    inst = "".join(f"<li>{e(x)}</li>" for x in t["inst_list"])
+    priv = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["priv"])
+    legal = "".join(f'<a href="{a}">{e(b)}</a>' for a, b in t["legal"])
+    anuncio = VIDEO_ANUNCIO[idioma]
+    return f"""<!doctype html>
+<html lang="{LANG[idioma]}" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>{e(t["title"])}</title>
+<meta name="description" content="{e(t["desc"])}">
+<meta name="theme-color" content="#06141B">
+<meta property="og:title" content="{e(t["title"])}">
+<meta property="og:description" content="{e(t["desc"])}">
+<meta property="og:image" content="{DOMINIO}/img/hud.png">
+<meta property="og:url" content="{DOMINIO}/{CARPETA[idioma]}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{DOMINIO}/{CARPETA[idioma]}">
+{alternos}
+<link rel="alternate" hreflang="x-default" href="{DOMINIO}/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%237FE7F2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237FE7F2'/%3E%3C/svg%3E">
+<link rel="preload" href="{raiz}fuentes/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{raiz}fuentes/geist.css">
+<link rel="stylesheet" href="{raiz}fuentes/fuentes.css">
+<style>{CSS}</style>
+</head>
+<body>
+<a class="salto" href="#contenido">{e(t["skip"])}</a>
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="#top">NEXOCONTROL</a>
+    <nav class="enlaces" aria-label="{e(t["menu"])}">{nav}</nav>
+    <div class="derecha">
+      <span class="idiomas">{selector}</span>
+      <a class="btn lleno chico" href="#install">{e(t["cta"])}</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="portada" id="top" aria-labelledby="h1">
+    <div class="wrap">
+      <div data-entra>
+        <h1 id="h1">{e(t["h1"])}</h1>
+        <p class="lead">{e(t["lead"])}</p>
+        <div class="acciones"><a class="btn lleno" href="#install">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
+        <p class="prueba">{e(t["proof"])}</p>
+      </div>
+      <div class="arte" role="img" aria-label="{e(t["vs_alt"])}">
+        <div class="movil"><video data-bucle muted loop playsinline autoplay preload="metadata" src="{v}movil_vscode_{'en' if idioma == 'en' else 'es'}.mp4" aria-hidden="true"></video></div>
+        <div class="nota" aria-hidden="true"><h3>{e(t["nota_t"])}<span>VS Code</span></h3>{nota}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escenas" id="escenas" aria-label="{e(t["escenas_h"])}">
+    <div class="fijo">
+{esc_f}
+{esc_v}
+      <div class="velo"></div>
+      <div class="texto">
+        <div class="wrap">
+          <p class="eti"><b>NexoControl</b> · {e(t["escenas_h"])}</p>
+{esc_t}
+          <div class="puntos" aria-hidden="true">{puntos}</div>
+        </div>
+      </div>
+    </div>
+    <div class="marcas-escena" aria-hidden="true">{marcas}</div>
+  </section>
+
+  <section class="bloque" id="vscode" aria-labelledby="h-vs">
+    <div class="wrap">
+      <h2 id="h-vs">{e(t["vs_h"])}</h2>
+      <p class="intro">{e(t["vs_p"])}</p>
+      <div class="ventana" role="img" aria-label="{e(t["vs_alt"])}">
+        <div class="barra-v"><i></i><i></i><i></i><span>estilos.css — Visual Studio Code</span></div>
+        <video data-bucle muted loop playsinline preload="metadata" poster="{v}vscode_real.jpg" src="{v}vscode_real.mp4" aria-hidden="true"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="nexo" aria-labelledby="h-nx">
+    <div class="wrap dos">
+      <div class="telefono" role="img" aria-label="{e(t["nx_alt"])}"><video data-bucle muted loop playsinline preload="metadata" src="{v}movil_nexo_{'en' if idioma == 'en' else 'es'}.mp4" aria-hidden="true"></video></div>
+      <div>
+        <h2 id="h-nx">{e(t["nx_h"])}</h2>
+        <ul class="lista">{nx}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="video" aria-labelledby="h-vid">
+    <div class="wrap dos">
+      <div>
+        <h2 id="h-vid">{e(t["vid_h"])}</h2>
+        <p class="nota-ia">{e(t["vid_p"])}</p>
+      </div>
+      <div class="telefono">
+        <video controls playsinline preload="none" width="720" height="1280" poster="{raiz}video/portada-{anuncio}.jpg" aria-label="{e(t["vid_label"])}">
+          <source src="{raiz}video/nexocontrol-{anuncio}.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="install" aria-labelledby="h-in">
+    <div class="wrap dos">
+      <div>
+        <h2 id="h-in">{e(t["inst_h"])}</h2>
+        <p>{e(t["inst_need"])}:</p>
+        <ul>{inst}</ul>
+        <p>{t["inst_p"]} <a href="{REPO}/blob/main/docs/INSTALL.md">{e(t["inst_guia"])}</a>.</p>
+      </div>
+<pre><code>git clone {REPO}.git
+cd nexo-control
+py -3.12 -m venv .venv
+.venv{BS}Scripts{BS}python -m pip install -r requirements.txt
+<span class="com"># {"speech model" if idioma == "en" else "modelo de voz"}: en, es, pt</span>
+.venv{BS}Scripts{BS}python herramientas{BS}descargar_modelos.py {idioma}
+.venv{BS}Scripts{BS}pythonw iniciar.pyw</code></pre>
+    </div>
+  </section>
+
+  <section class="bloque" id="privacidad" aria-labelledby="h-pr">
+    <div class="wrap">
+      <h2 id="h-pr">{e(t["priv_h"])}</h2>
+      <div class="tres">{priv}</div>
+      <a href="privacy.html">{e(t["priv_mas"])}</a>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="h-ci">
+    <div class="wrap">
+      <h2 id="h-ci">{e(t["close_h"])}</h2>
+      <p>{e(t["close_p"])}</p>
+      <a class="btn lleno" href="#install">{e(t["cta"])}</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap pie-arriba">
+    <div>
+      <a class="marca" href="#top">NEXOCONTROL</a>
+      <p class="pie-lema">{e(t["close_h"])}</p>
+    </div>
+    <div class="contactos">
+      <a class="contacto" href="{REPO}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <a class="contacto" href="mailto:{CORREO}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{CORREO}</span></a>
+    </div>
+  </div>
+  <div class="wrap pie-abajo">
+    <span>{e(t["pie"])}</span>
+    <nav aria-label="Legal">{legal}</nav>
+  </div>
+</footer>
+<button class="btn chico pausa" id="pausa" type="button" data-pausa="{e(t["pausa"])}" data-seguir="{e(t["seguir"])}" aria-pressed="false" aria-label="{e(t["pausa"])}"><svg class="para" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="10.5" y="3" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="sigue" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l10-5.5z" fill="currentColor"/></svg></button>
+<script>{JS}</script>
+</body>
+</html>
+"""
+
+
+def main(destino: Path) -> None:
+    for idioma in ("en", "es", "pt"):
+        f = destino / CARPETA[idioma] / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(pagina(idioma), encoding="utf-8")
+        print("Hecha", f)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "docs")

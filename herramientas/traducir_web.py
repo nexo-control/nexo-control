@@ -1,4 +1,5 @@
-"""Genera docs/es/index.html y docs/pt/index.html a partir de docs/index.html (inglés).
+"""(Ya no genera la portada: la hace herramientas/web_portada.py. Se conserva solo por las rutas comunes.)
+Genera docs/es/index.html y docs/pt/index.html a partir de docs/index.html (inglés).
 
     python herramientas/traducir_web.py
 
