@@ -1,8 +1,20 @@
 # NexoControl
 
-**Talk to your Windows PC. Claude does the rest.**
+**Control your Windows PC by voice, from anywhere.** Use VS Code from your phone, let an AI agent run your errands, and
+put your PC screen on the TV. Free and open source.
 
-Website: [getnexocontrol.com](https://getnexocontrol.com) · Contact: hola@getnexocontrol.com
+[![License: MIT](https://img.shields.io/badge/license-MIT-7FE7F2)](LICENSE) ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-06141B)
+![Languages](https://img.shields.io/badge/voice-EN%20%C2%B7%20ES%20%C2%B7%20PT-7FE7F2)
+
+![NexoControl: your Windows PC, by voice, from anywhere](docs/img/banner.jpg)
+
+Website: [getnexocontrol.com](https://getnexocontrol.com) · Contact: hola@getnexocontrol.com · X: [@getnexocontrol](https://x.com/getnexocontrol)
+
+**In short:** a voice assistant for Windows that runs on your own computer. From your phone you get two tabs: **VS Code**,
+to give coding tasks to VS Code on your PC and watch it work, and **Nexo**, a personal AI agent that does everything else
+(WhatsApp, email, sign-ups, research, shopping lists) in the background. You can also see your PC's temperatures and how
+much of your Claude plan is left, control several PCs from the same phone, and use the phone as a trackpad and keyboard
+while your PC shows on the TV.
 
 NexoControl is a voice assistant for Windows that runs on your own computer and uses your own Claude subscription
 (through Claude Code). Ask it something about your PC and it answers instantly; ask anything else and Claude does it:
@@ -24,7 +36,8 @@ open programs and files, search the web, read your Gmail, set timers, or drive a
 - **Moves fast in any program**: a quick screen view (about half a second), one-step actions, and waits that watch the
   screen instead of fixed delays. WhatsApp Desktop messages go out in a couple of seconds.
 - **Phone app** (optional): talk to it from your phone, see the screen and use the phone as a trackpad, get a
-  notification when a long task is done. Needs your own small server for access from outside your home.
+  notification when a long task is done. From outside your home it needs a small server: your own (free
+  setup script included) or [NexoControl Pro](https://getnexocontrol.com/pro.html), with nothing to set up.
 - **Remote desktop from any browser** and **screen sharing to an Android TV** (optional).
 - **Gmail, timers, alarms, reminders and lists.**
 - **AI images and videos** with the cheapest good model first, switching to the next service by itself when one runs

@@ -7,6 +7,9 @@ Todo lo que dice está comprobado: hoy funciona con Claude a través de Claude C
 del móvil y de VS Code son grabaciones reales, y las escenas de fondo están hechas con IA (se avisa junto al anuncio).
 Nada se carga de fuera: letras y vídeos salen del propio servidor.
 """
+import sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import seo_comun  # noqa: E402
 import html
 import sys
 from pathlib import Path
@@ -21,8 +24,8 @@ BS = "\\"  # barra invertida de las rutas de Windows en el bloque de código
 
 T = {
     "en": {
-        "title": "NexoControl: talk to your PC, even when you're away",
-        "desc": "An open-source voice assistant for Windows. Give your PC tasks by voice or from your phone, watch VS Code work, and check on it from anywhere.",
+        "title": "NexoControl: control your Windows PC by voice, from anywhere",
+        "desc": "Open-source AI voice assistant for Windows. Use VS Code from your phone, let an AI agent run your errands, and put your PC screen on the TV.",
         "nav": [("#escenas", "What it does"), ("#vscode", "VS Code"), ("#video", "Video"), ("#install", "Install")],
         "cta": "Install it", "cta2": "Watch the video",
         "h1": "Talk to your PC. It keeps working while you're away.",
@@ -71,8 +74,8 @@ T = {
         "skip": "Skip to content", "menu": "Menu",
     },
     "es": {
-        "title": "NexoControl: habla con tu PC, también cuando no estás",
-        "desc": "Asistente de voz de código abierto para Windows. Dale tareas a tu PC con la voz o desde el móvil, mira cómo trabaja VS Code y vigílalo desde donde estés.",
+        "title": "NexoControl: tu PC con Windows, por voz y desde el móvil",
+        "desc": "Asistente de voz con IA y código abierto para Windows. Usa VS Code desde el móvil, deja tus recados a un agente de IA y pon tu PC en la tele.",
         "nav": [("#escenas", "Qué hace"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
         "cta": "Instalarlo", "cta2": "Ver el vídeo",
         "h1": "Habla con tu PC. Sigue trabajando aunque no estés.",
@@ -121,8 +124,8 @@ T = {
         "skip": "Ir al contenido", "menu": "Menú",
     },
     "pt": {
-        "title": "NexoControl: fale com seu PC, mesmo quando você não está",
-        "desc": "Assistente de voz de código aberto para Windows. Dê tarefas ao seu PC pela voz ou pelo celular, veja o VS Code trabalhar e acompanhe de onde estiver.",
+        "title": "NexoControl: seu PC com Windows, por voz e pelo celular",
+        "desc": "Assistente de voz com IA e código aberto para Windows. Use o VS Code pelo celular, deixe as tarefas com um agente de IA e coloque o PC na TV.",
         "nav": [("#escenas", "O que faz"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
         "cta": "Instalar", "cta2": "Ver o vídeo",
         "h1": "Fale com seu PC. Ele continua trabalhando quando você sai.",
@@ -469,16 +472,12 @@ def pagina(idioma: str) -> str:
 <title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
 <meta name="theme-color" content="#06141B">
-<meta property="og:title" content="{e(t["title"])}">
-<meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="{DOMINIO}/img/hud.png">
-<meta property="og:url" content="{DOMINIO}/{CARPETA[idioma]}">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+{seo_comun.compartir(idioma, t["title"], t["desc"], f"{DOMINIO}/{CARPETA[idioma]}")}
+{seo_comun.datos(idioma, t["desc"], portada=True)}
 <link rel="canonical" href="{DOMINIO}/{CARPETA[idioma]}">
 {alternos}
 <link rel="alternate" hreflang="x-default" href="{DOMINIO}/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%237FE7F2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237FE7F2'/%3E%3C/svg%3E">
+{seo_comun.ICONOS}
 <link rel="preload" href="{raiz}fuentes/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{raiz}fuentes/geist.css">
 <link rel="stylesheet" href="{raiz}fuentes/fuentes.css">

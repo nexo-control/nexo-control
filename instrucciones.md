@@ -100,7 +100,11 @@ The person's request is already the permission to create that account: don't ask
 4. Confirmation email: `correo buscar from:<site domain> newer_than:1h`, read the newest one. Enter the code or open the
    confirmation link **only** if the email is from that site and arrived after the sign-up started.
 5. Finish by saying which email the account was created with (without the password).
-**Stop and ask** if: a "I'm not a robot" check or an SMS code appears (tell them they can do it from the phone in the Screen
+**Verification codes: look for them yourself.** Before asking the person, check Gmail (`correo buscar newer_than:15m`), the
+newest WhatsApp chats (Instagram, Facebook, PayPal and other sites send codes there, and the person may forward it to their
+own chat) and the file `~/.jarvis/codigo.txt` (if it is there, use it and empty the file). Only use codes that arrived after
+you asked, from that same site. If nothing shows up in 5 minutes (an SMS that only reaches the phone), message the person.
+**Stop and ask** if: a "I'm not a robot" check appears or the SMS code doesn't show up anywhere (tell them they can do it from the phone in the Screen
 tab); they ask for details you don't know; or any payment, card or free trial that later charges appears. Never skip these.
 
 ## Passwords

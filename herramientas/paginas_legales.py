@@ -6,7 +6,11 @@ portugués (docs/about.html, docs/es/about.html, docs/pt/about.html…), con el 
 Todo lo que dicen está comprobado en el código (a qué servicios se conecta el programa) y en el servidor (sin registros de
 visitas, letras y vídeo alojados aquí). Si cambia algo de eso, hay que cambiar el texto.
 """
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo_comun  # noqa: E402
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 DOMINIO = "https://getnexocontrol.com"
@@ -347,7 +351,10 @@ def pagina(nombre: str, idioma: str) -> str:
 <meta name="description" content="{descripcion}">
 <link rel="canonical" href="{url}">
 {alternos}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%237FE7F2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237FE7F2'/%3E%3C/svg%3E">
+{seo_comun.ICONOS}
+<meta name="theme-color" content="#06141B">
+{seo_comun.compartir(idioma, f"{titulo} · NexoControl", descripcion, url)}
+{seo_comun.datos(idioma, descripcion)}
 <link rel="stylesheet" href="{raiz}fuentes/fuentes.css">
 <style>{CSS}</style>
 </head>
