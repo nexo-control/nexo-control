@@ -4,7 +4,11 @@
 code live while you're out. Plus a personal AI agent for your errands, and your PC on the TV. Free and open source.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-7FE7F2)](LICENSE) ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-06141B)
-![Languages](https://img.shields.io/badge/voice-EN%20%C2%B7%20ES%20%C2%B7%20PT-7FE7F2)
+![Languages](https://img.shields.io/badge/voice-EN%20%C2%B7%20ES%20%C2%B7%20PT-7FE7F2) ![Status: beta](https://img.shields.io/badge/status-beta-F2A93B)
+
+> **Beta (v0.9.0).** NexoControl works and we use it every day, but it is still changing: new features are on the way
+> and some things will move. If something breaks, [open an issue](https://github.com/nexo-control/nexo-control/issues)
+> or write to hola@getnexocontrol.com.
 
 ![NexoControl: your Windows PC, by voice, from anywhere](docs/img/banner.jpg)
 
