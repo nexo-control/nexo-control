@@ -113,3 +113,20 @@ def test_tres_ordenadores_por_clave_como_mucho(tmp_path):
     with pytest.raises(lic.ClaveNoValida, match="3"):
         a.activar("I-ABC123", "Tele", PUB4, Cobros())
     a.activar("I-ABC123", "PC", PUB, Cobros())  # repetir uno que ya está sí vale
+
+
+def test_el_plan_lleva_cuota_de_alta_y_cuota_mensual(monkeypatch):
+    enviados = []
+
+    def abrir(req, timeout=None):
+        if req.full_url.endswith("/v1/oauth2/token"):
+            return Resp(json.dumps({"access_token": "t", "expires_in": 3600}).encode())
+        enviados.append((req.full_url, json.loads(req.data)))
+        return Resp(json.dumps({"id": "PROD-1" if "products" in req.full_url else "P-NUEVO"}).encode())
+
+    monkeypatch.setattr(paypal.urllib.request, "urlopen", abrir)
+    assert _pp().crear_plan(precio="9", alta="9") == "P-NUEVO"
+    plan = enviados[-1][1]
+    assert plan["payment_preferences"]["setup_fee"] == {"value": "9", "currency_code": "EUR"}
+    assert plan["billing_cycles"][0]["pricing_scheme"]["fixed_price"] == {"value": "9", "currency_code": "EUR"}
+    assert plan["billing_cycles"][0]["frequency"]["interval_unit"] == "MONTH"

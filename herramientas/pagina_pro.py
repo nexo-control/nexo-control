@@ -15,7 +15,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paginas_legales as pl  # noqa: E402
 
-PRECIO = {"en": "€9 a month", "es": "9 € al mes", "pt": "€ 9 por mês"}
+PRECIO = {"en": "€9 to start, then €9 a month", "es": "9 € al empezar y 9 € al mes", "pt": "€ 9 para começar e € 9 por mês"}
+DETALLE = {"en": "One payment of €9 when you subscribe, then €9 every month. Cancel any time.",
+           "es": "Un pago de 9 € al suscribirte y después 9 € cada mes. Cancela cuando quieras.",
+           "pt": "Um pagamento de € 9 ao assinar e depois € 9 por mês. Cancele quando quiser."}
 
 TEXTO = {
     "en": {
@@ -28,7 +31,7 @@ TEXTO = {
                   "Up to 3 computers per subscription.",
                   "Email help at hola@getnexocontrol.com."],
         "como": "How it works",
-        "pasos": ["Subscribe with PayPal below.",
+        "pasos": ["Subscribe with PayPal below: €9 now, then €9 a month.",
                   "PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also "
                   "appears in your PayPal receipt.",
                   "On your PC, in the NexoControl folder, run: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
@@ -52,7 +55,7 @@ TEXTO = {
                   "Hasta 3 ordenadores por suscripción.",
                   "Ayuda por correo en hola@getnexocontrol.com."],
         "como": "Cómo funciona",
-        "pasos": ["Suscríbete con PayPal aquí abajo.",
+        "pasos": ["Suscríbete con PayPal aquí abajo: 9 € ahora y después 9 € al mes.",
                   "PayPal te da un número de suscripción que empieza por <code>I-</code>. Esa es tu clave. También sale "
                   "en el recibo de PayPal.",
                   "En tu PC, en la carpeta de NexoControl, ejecuta: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
@@ -76,7 +79,7 @@ TEXTO = {
                   "Até 3 computadores por assinatura.",
                   "Ajuda por e-mail em hola@getnexocontrol.com."],
         "como": "Como funciona",
-        "pasos": ["Assine com o PayPal aqui embaixo.",
+        "pasos": ["Assine com o PayPal aqui embaixo: € 9 agora e depois € 9 por mês.",
                   "O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele "
                   "também aparece no recibo do PayPal.",
                   "No seu PC, na pasta do NexoControl, execute: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
@@ -142,6 +145,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {{
     return f"""
 <p class="entrada">{t["entrada"]}</p>
 <p class="precio">{PRECIO[idioma]}</p>
+<p>{DETALLE[idioma]}</p>
 <h2>{t["incluye"]}</h2>
 <ul>{lista}</ul>
 {pago}

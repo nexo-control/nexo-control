@@ -88,7 +88,8 @@
     <article>
       <h1>NexoControl Pro</h1>
 <p class="entrada">NexoControl is free and stays free. Pro adds one thing that is hard to do yourself: reaching your PC from your phone when you are away from home, through our server, with nothing to set up.</p>
-<p class="precio">€9 a month</p>
+<p class="precio">€9 to start, then €9 a month</p>
+<p>One payment of €9 when you subscribe, then €9 every month. Cancel any time.</p>
 <h2>What you get</h2>
 <ul><li>Your own private address to open your PC from your phone, from anywhere, with HTTPS.</li><li>No router, ports or server to configure: paste your key and you are done.</li><li>Up to 3 computers per subscription.</li><li>Email help at hola@getnexocontrol.com.</li></ul>
 <div class="pago" id="pago"><div id="boton-paypal"></div>
@@ -98,7 +99,7 @@
 <script>
 paypal.Buttons({
   style: { shape: "pill", color: "blue", label: "subscribe" },
-  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-76987633XN699980ENMGPDKI" }),
+  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-7XG08819PW7131335NMGQX3A" }),
   onApprove: (datos) => {
     document.getElementById("boton-paypal").hidden = true;
     document.getElementById("clave").textContent = datos.subscriptionID;
@@ -110,7 +111,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {
 });
 </script>
 <h2>How it works</h2>
-<ol><li>Subscribe with PayPal below.</li><li>PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also appears in your PayPal receipt.</li><li>On your PC, in the NexoControl folder, run: <code>.venv\Scripts\python nexo_cli.py pro activar YOUR-KEY</code> and restart NexoControl.</li></ol>
+<ol><li>Subscribe with PayPal below: €9 now, then €9 a month.</li><li>PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also appears in your PayPal receipt.</li><li>On your PC, in the NexoControl folder, run: <code>.venv\Scripts\python nexo_cli.py pro activar YOUR-KEY</code> and restart NexoControl.</li></ol>
 <h2>Cancel any time</h2>
 <p>Cancel from your PayPal account (Settings → Payments → Automatic payments). You keep Pro until the end of the month you already paid. Nothing else changes: the free version keeps working on your own network.</p>
       <p class="fecha">Last updated: 30 November 2026</p>
@@ -122,6 +123,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {
   <div class="envoltura">
     <span>NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft.</span>
     <nav aria-label="About and legal"><a href="pro.html" aria-current="page">NexoControl Pro</a><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a></nav>
+    <nav aria-label="Redes"><a href="https://github.com/nexo-control/nexo-control" rel="me noopener" target="_blank">GitHub</a> <a href="https://x.com/getnexocontrol" rel="me noopener" target="_blank">X</a></nav>
   </div>
 </footer>
 </body>

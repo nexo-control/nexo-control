@@ -95,7 +95,8 @@ class PayPal:
     def validar(self, clave: str, instancia: str) -> str:
         return self._estado(self._suscripcion(clave))
 
-    def crear_plan(self, precio: str = "9", moneda: str = "EUR") -> str:
+    def crear_plan(self, precio: str = "9", moneda: str = "EUR", alta: str | None = None) -> str:
+        """Plan mensual; con «alta», además una cuota única al comprar (la cobra PayPal en el primer pago)."""
         prod = self._pedir("POST", "/v1/catalogs/products", {
             "name": "NexoControl Pro", "type": "SERVICE", "category": "SOFTWARE",
             "description": "Use NexoControl from your phone, anywhere, through our server.",
@@ -105,12 +106,14 @@ class PayPal:
             "billing_cycles": [{"frequency": {"interval_unit": "MONTH", "interval_count": 1}, "tenure_type": "REGULAR",
                                 "sequence": 1, "total_cycles": 0,
                                 "pricing_scheme": {"fixed_price": {"value": precio, "currency_code": moneda}}}],
-            "payment_preferences": {"auto_bill_outstanding": True, "payment_failure_threshold": 1}})
+            "payment_preferences": {"auto_bill_outstanding": True, "payment_failure_threshold": 1,
+                                    **({"setup_fee": {"value": alta, "currency_code": moneda},
+                                        "setup_fee_failure_action": "CANCEL"} if alta else {})}})
         return plan["id"]
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["crear-plan"]:
-        print(PayPal().crear_plan())
+    if sys.argv[1:2] == ["crear-plan"]:  # crear-plan [cuota de alta]
+        print(PayPal().crear_plan(alta=sys.argv[2] if len(sys.argv) > 2 else None))
     else:
         print(__doc__)
