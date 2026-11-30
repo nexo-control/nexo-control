@@ -501,3 +501,26 @@ async def test_primera_vez_va_al_asistente_y_guarda_la_configuracion(aiohttp_cli
     assert "ana@gmail.com = abcdefghijklmnop" in (tmp_path / "correo.env").read_text(encoding="utf-8")
     r = await c.get("/", allow_redirects=False)
     assert r.status == 200  # ya configurado: la pantalla normal
+
+
+async def test_activar_pro_desde_la_pantalla_de_configuracion(aiohttp_client, tmp_path, monkeypatch):
+    from nexo import pro
+    llamadas = []
+
+    def activar_falso(clave, servidor_url, ruta_config, llave=None, nombre=None, pedir=None):
+        llamadas.append((clave, servidor_url, str(ruta_config)))
+        if clave != "I-BUENA123":
+            raise pro.ErrorPro("Esa clave no es una suscripción activa")
+        return {"dominio": "abc123defg.r.ejemplo.com", "nota": "Reinicia NexoControl"}
+
+    monkeypatch.setattr(pro, "activar", activar_falso)
+    a = app_config(tmp_path, monkeypatch)
+    c = await aiohttp_client(a)
+    o = {"Origin": f"http://{c.host}:{c.port}"}
+    assert (await (await c.get("/api/pro")).json()) == {"activo": False, "dominio": ""}
+    assert (await c.post("/api/pro/activar", json={"clave": "I-BUENA123"})).status == 403  # solo desde la pantalla de Nexo
+    r = await c.post("/api/pro/activar", json={"clave": "I-MALA"}, headers=o)
+    assert r.status == 400 and "suscripción" in (await r.json())["error"]
+    r = await c.post("/api/pro/activar", json={"clave": " I-BUENA123 "}, headers=o)
+    assert r.status == 200 and (await r.json())["dominio"] == "abc123defg.r.ejemplo.com"
+    assert llamadas[-1][0] == "I-BUENA123" and llamadas[-1][2] == str(tmp_path / "config.json")

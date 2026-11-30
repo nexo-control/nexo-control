@@ -1,7 +1,7 @@
 # NexoControl
 
-**Control your Windows PC by voice, from anywhere.** Use VS Code from your phone, let an AI agent run your errands, and
-put your PC screen on the TV. Free and open source.
+**Control VS Code from your phone, from anywhere.** Give VS Code on your Windows PC a task by voice or text and watch it
+code live while you're out. Plus a personal AI agent for your errands, and your PC on the TV. Free and open source.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-7FE7F2)](LICENSE) ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-06141B)
 ![Languages](https://img.shields.io/badge/voice-EN%20%C2%B7%20ES%20%C2%B7%20PT-7FE7F2)

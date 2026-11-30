@@ -406,6 +406,26 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
             tarea(cerebro.olvidar())
         return web.json_response({"ok": True})
 
+    async def leer_pro(_):
+        m = cfg.get("movil") or {}
+        return web.json_response({"activo": bool(m.get("pro") and m.get("activo")), "dominio": m.get("dominio", "") if m.get("pro") else ""})
+
+    async def activar_pro(request: web.Request):
+        """NexoControl Pro: la clave (número de suscripción de PayPal, I-…) conecta el móvil desde fuera sin servidor propio."""
+        if not es_local(request):
+            raise web.HTTPForbidden(text="Solo desde la pantalla de Nexo.")
+        try:
+            clave = str((await request.json()).get("clave", "")).strip()
+        except (ValueError, AttributeError):
+            raise web.HTTPBadRequest()
+        from . import pro
+        try:
+            r = await asyncio.get_running_loop().run_in_executor(
+                None, lambda: pro.activar(clave, cfg.get("pro_servidor", ""), ruta_cfg))
+        except pro.ErrorPro as e:
+            return web.json_response({"error": str(e)}, status=400)
+        return web.json_response(r)
+
     async def al_arrancar(a: web.Application) -> None:
         a["tareas"] = set()
         a["bucle"] = asyncio.get_running_loop()
@@ -485,6 +505,8 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
     app.router.add_get("/api/configuracion", leer_configuracion)
     app.router.add_get("/api/ciudades", ciudades)
     app.router.add_post("/api/configuracion", guardar_configuracion)
+    app.router.add_get("/api/pro", leer_pro)
+    app.router.add_post("/api/pro/activar", activar_pro)
     app.router.add_get("/ws", ws_handler)
     app.router.add_static("/", carpeta_web)
     app.on_startup.append(al_arrancar)
