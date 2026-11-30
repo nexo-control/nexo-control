@@ -52,7 +52,10 @@ def main() -> None:
         cuerpo += "".join(f"<h2>{n}. {escape(t)}</h2>\n<p>{escape(x)}</p>\n" for n, (t, x) in enumerate(pasos, 1))
         cuerpo += f"<p><b>{escape(consejo)}</b></p>\n"
         mas = {"en": ("Questions and answers", "faq.html"), "es": ("Preguntas frecuentes", "faq.html"), "pt": ("Perguntas frequentes", "faq.html")}[idioma]
-        cuerpo += f'<p><a href="{mas[1]}">{escape(mas[0])}</a> · <a href="pro.html">NexoControl Pro</a> · <a href="{REPO}">GitHub</a></p>\n'
+        art = {"en": "How to code with AI from your phone", "es": "Cómo programar con IA desde el móvil",
+               "pt": "Como programar com IA pelo celular"}[idioma]
+        cuerpo += (f'<p><a href="programar-ia-movil.html">{escape(art)}</a> · <a href="{mas[1]}">{escape(mas[0])}</a> · '
+                   f'<a href="pro.html">NexoControl Pro</a> · <a href="{REPO}">GitHub</a></p>\n')
         ld = {"@context": "https://schema.org", "@type": "HowTo", "name": titulo, "description": desc, "inLanguage": pl.HTML_LANG[idioma],
               "tool": ["Windows 10/11", "VS Code", "NexoControl"],
               "step": [{"@type": "HowToStep", "position": n, "name": t, "text": x} for n, (t, x) in enumerate(pasos, 1)]}

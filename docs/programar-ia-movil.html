@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to code with AI from your phone · NexoControl</title>
+<meta name="description" content="Code with an AI agent from your phone: leave VS Code working on your PC, give it tasks by voice or text and check the result from anywhere.">
+<link rel="canonical" href="https://getnexocontrol.com/programar-ia-movil.html">
+<link rel="alternate" hreflang="en" href="https://getnexocontrol.com/programar-ia-movil.html">
+<link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/programar-ia-movil.html">
+<link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/programar-ia-movil.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#06141B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NexoControl">
+<meta property="og:title" content="How to code with AI from your phone · NexoControl">
+<meta property="og:description" content="Code with an AI agent from your phone: leave VS Code working on your PC, give it tasks by voice or text and check the result from anywhere.">
+<meta property="og:url" content="https://getnexocontrol.com/programar-ia-movil.html">
+<meta property="og:image" content="https://getnexocontrol.com/img/compartir_en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to code with AI from your phone · NexoControl">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getnexocontrol">
+<meta name="twitter:title" content="How to code with AI from your phone · NexoControl">
+<meta name="twitter:description" content="Code with an AI agent from your phone: leave VS Code working on your PC, give it tasks by voice or text and check the result from anywhere.">
+<meta name="twitter:image" content="https://getnexocontrol.com/img/compartir_en.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getnexocontrol.com/#org", "name": "NexoControl", "url": "https://getnexocontrol.com/", "logo": "https://getnexocontrol.com/icon-512.png", "email": "hola@getnexocontrol.com", "sameAs": ["https://github.com/nexo-control/nexo-control", "https://x.com/getnexocontrol"]}]}</script>
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<style>
+  :root { --abisal: #06141B; --hondo: #0A1F29; --borde: #1B4252; --hielo: #7FE7F2; --niebla: #D3E6EA; --baja: #8FAEB6;
+    --ambar: #F5B44A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--abisal); color: var(--niebla); font: 18px/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
+  a { color: var(--hielo); text-underline-offset: .18em; }
+  a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+  ::selection { background: var(--hielo); color: var(--abisal); }
+  html { scrollbar-color: var(--borde) var(--abisal); }
+  .envoltura { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.barra { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 20px; }
+  .marca { font-family: "Montserrat", sans-serif; font-weight: 300; letter-spacing: .32em; color: var(--hielo); font-size: 18px; text-decoration: none; }
+  .idiomas { display: flex; gap: 10px; font-size: 15px; }
+  .idiomas a { color: var(--baja); text-decoration: none; padding: 4px 2px; }
+  .idiomas a[href]:hover { color: var(--hielo); }
+  .idiomas a[aria-current] { color: #fff; font-weight: 700; }
+  article { max-width: 68ch; padding: 48px 0 88px; }
+  h1, h2 { font-family: "Montserrat", "Segoe UI", sans-serif; color: #fff; line-height: 1.15; text-wrap: balance; }
+  h1 { font-weight: 300; font-size: clamp(36px, 5vw, 54px); margin: 0 0 18px; letter-spacing: -.01em; }
+  h2 { font-weight: 500; font-size: 24px; margin: 44px 0 10px; }
+  p { margin: 0 0 14px; }
+  p.entrada { font-size: 21px; color: #fff; margin-bottom: 8px; }
+  ul { padding-left: 22px; margin: 0 0 14px; }
+  li { margin-bottom: 10px; }
+  li b { color: #fff; }
+  code { font: 15px Consolas, "Cascadia Mono", monospace; background: var(--hondo); border: 1px solid var(--borde); padding: 1px 6px; border-radius: 4px; }
+  .fecha { color: var(--baja); font-size: 15px; margin-top: 40px; }
+  .volver { display: inline-block; margin-top: 8px; }
+  footer { border-top: 1px solid var(--borde); padding: 30px 0 48px; color: var(--baja); font-size: 15px; }
+  footer .envoltura { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; }
+  footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  footer nav a { color: var(--niebla); }
+  footer nav a[aria-current] { color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="barra">
+    <a class="marca" href="./">NEXOCONTROL</a>
+    <span class="idiomas"><a aria-current="page" lang="en">EN</a> <a href="es/programar-ia-movil.html" lang="es" hreflang="es">ES</a> <a href="pt/programar-ia-movil.html" lang="pt" hreflang="pt-BR">PT</a></span>
+  </header>
+  <main>
+    <article>
+      <h1>How to code with AI from your phone</h1>
+<p class="entrada">Coding on a phone screen is slow. Telling an AI what to build, and letting it write the code on your own computer, is not. That is the idea behind coding with AI from your phone: the work happens in VS Code on your PC, and the phone is where you give instructions and check progress.</p>
+<h2>Why not code on the phone itself?</h2>
+<p>Your projects, tools and passwords live on your computer. Copying them to a phone or to a cloud service is slow and not always safe. If the AI works on your PC, it uses your real setup, and the phone only needs a browser.</p>
+<h2>What a good setup looks like</h2>
+<p>You write or say a clear task (&quot;add a contact form and test it&quot;), the AI works in VS Code on your PC, and your phone shows every step: the file it opens, the code it writes and when it finishes. You can change the model and how hard it thinks, and see how much of your plan is left before the next task.</p>
+<h2>How to get started</h2>
+<p>Install NexoControl on your Windows PC (free and open source), pair your phone with the 6-digit code and open the VS Code tab. It uses your own Claude subscription through Claude Code, so there is no separate bill. The step-by-step guide is here: <a href="guia-vscode-movil.html">guia-vscode-movil.html</a>.</p>
+<h2>Tips for good results</h2>
+<p>Give one task at a time, say how to check it (&quot;run the tests&quot;), and look at the result before the next step. For big reviews, put your PC on the TV and use the phone as trackpad and keyboard.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to code with AI from your phone", "description": "Code with an AI agent from your phone: leave VS Code working on your PC, give it tasks by voice or text and check the result from anywhere.", "inLanguage": "en", "author": {"@type": "Organization", "name": "NexoControl"}, "publisher": {"@id": "https://getnexocontrol.com/#org"}, "datePublished": "2026-11-30", "image": "https://getnexocontrol.com/img/compartir_en.jpg"}</script>
+      <p class="fecha">Last updated: 30 November 2026</p>
+      <a class="volver" href="./">Back to the home page</a>
+    </article>
+  </main>
+</div>
+<footer>
+  <div class="envoltura">
+    <span>NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft.</span>
+    <nav aria-label="About and legal"><a href="pro.html">NexoControl Pro</a><a href="guia-vscode-movil.html">VS Code from your phone</a><a href="faq.html">FAQ</a><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a></nav>
+    <nav aria-label="Redes"><a href="https://github.com/nexo-control/nexo-control" rel="me noopener" target="_blank">GitHub</a> <a href="https://x.com/getnexocontrol" rel="me noopener" target="_blank">X</a></nav>
+  </div>
+</footer>
+</body>
+</html>
