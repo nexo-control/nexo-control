@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar Claude Code desde el móvil · NexoControl</title>
+<meta name="description" content="Usa Claude Code desde el móvil: sigue en tu PC con Windows con tu suscripción, y tú le mandas tareas y miras su trabajo desde cualquier sitio.">
+<link rel="canonical" href="https://getnexocontrol.com/es/claude-code-movil.html">
+<link rel="alternate" hreflang="en" href="https://getnexocontrol.com/claude-code-movil.html">
+<link rel="alternate" hreflang="es" href="https://getnexocontrol.com/es/claude-code-movil.html">
+<link rel="alternate" hreflang="pt-BR" href="https://getnexocontrol.com/pt/claude-code-movil.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#06141B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NexoControl">
+<meta property="og:title" content="Cómo usar Claude Code desde el móvil · NexoControl">
+<meta property="og:description" content="Usa Claude Code desde el móvil: sigue en tu PC con Windows con tu suscripción, y tú le mandas tareas y miras su trabajo desde cualquier sitio.">
+<meta property="og:url" content="https://getnexocontrol.com/es/claude-code-movil.html">
+<meta property="og:image" content="https://getnexocontrol.com/img/compartir_es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cómo usar Claude Code desde el móvil · NexoControl">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getnexocontrol">
+<meta name="twitter:title" content="Cómo usar Claude Code desde el móvil · NexoControl">
+<meta name="twitter:description" content="Usa Claude Code desde el móvil: sigue en tu PC con Windows con tu suscripción, y tú le mandas tareas y miras su trabajo desde cualquier sitio.">
+<meta name="twitter:image" content="https://getnexocontrol.com/img/compartir_es.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getnexocontrol.com/#org", "name": "NexoControl", "url": "https://getnexocontrol.com/", "logo": "https://getnexocontrol.com/icon-512.png", "email": "hola@getnexocontrol.com", "sameAs": ["https://github.com/nexo-control/nexo-control", "https://x.com/getnexocontrol", "https://www.facebook.com/people/NexoControl/61597019523471/", "https://alternativeto.net/software/nexocontrol/"]}]}</script>
+<link rel="stylesheet" href="../fuentes/fuentes.css">
+<style>
+  :root { --abisal: #06141B; --hondo: #0A1F29; --borde: #1B4252; --hielo: #7FE7F2; --niebla: #D3E6EA; --baja: #8FAEB6;
+    --ambar: #F5B44A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--abisal); color: var(--niebla); font: 18px/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
+  a { color: var(--hielo); text-underline-offset: .18em; }
+  a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+  ::selection { background: var(--hielo); color: var(--abisal); }
+  html { scrollbar-color: var(--borde) var(--abisal); }
+  .envoltura { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.barra { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 20px; }
+  .marca { font-family: "Montserrat", sans-serif; font-weight: 300; letter-spacing: .32em; color: var(--hielo); font-size: 18px; text-decoration: none; }
+  .idiomas { display: flex; gap: 10px; font-size: 15px; }
+  .idiomas a { color: var(--baja); text-decoration: none; padding: 4px 2px; }
+  .idiomas a[href]:hover { color: var(--hielo); }
+  .idiomas a[aria-current] { color: #fff; font-weight: 700; }
+  article { max-width: 68ch; padding: 48px 0 88px; }
+  h1, h2 { font-family: "Montserrat", "Segoe UI", sans-serif; color: #fff; line-height: 1.15; text-wrap: balance; }
+  h1 { font-weight: 300; font-size: clamp(36px, 5vw, 54px); margin: 0 0 18px; letter-spacing: -.01em; }
+  h2 { font-weight: 500; font-size: 24px; margin: 44px 0 10px; }
+  p { margin: 0 0 14px; }
+  p.entrada { font-size: 21px; color: #fff; margin-bottom: 8px; }
+  ul { padding-left: 22px; margin: 0 0 14px; }
+  li { margin-bottom: 10px; }
+  li b { color: #fff; }
+  code { font: 15px Consolas, "Cascadia Mono", monospace; background: var(--hondo); border: 1px solid var(--borde); padding: 1px 6px; border-radius: 4px; }
+  .fecha { color: var(--baja); font-size: 15px; margin-top: 40px; }
+  .volver { display: inline-block; margin-top: 8px; }
+  footer { border-top: 1px solid var(--borde); padding: 30px 0 48px; color: var(--baja); font-size: 15px; }
+  footer .envoltura { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; }
+  footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  footer nav a { color: var(--niebla); }
+  footer nav a[aria-current] { color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="barra">
+    <a class="marca" href="./">NEXOCONTROL</a>
+    <span class="idiomas"><a href="../claude-code-movil.html" lang="en" hreflang="en">EN</a> <a aria-current="page" lang="es">ES</a> <a href="../pt/claude-code-movil.html" lang="pt" hreflang="pt-BR">PT</a></span>
+  </header>
+  <main>
+    <article>
+      <h1>Cómo usar Claude Code desde el móvil</h1>
+<p class="entrada">Claude Code rinde mejor en tu propio ordenador, con tus proyectos y tus herramientas. El problema llega cuando te levantas de la mesa: la tarea va por la mitad y no ves qué está haciendo. Con NexoControl, Claude Code sigue funcionando en tu PC con Windows y el móvil hace de mando: le mandas la siguiente tarea y ves el trabajo mientras pasa.</p>
+<h2>Qué puedes hacer desde el móvil</h2>
+<p>Mandarle una tarea con la voz o escribiendo. Ver lo que está haciendo Claude Code en ese momento y el archivo que toca. Cambiar el modelo y cuánto piensa. Mirar cuánto te queda de tu plan de Claude antes de la siguiente tarea, para no quedarte sin uso a medias.</p>
+<h2>Qué necesitas</h2>
+<p>Un PC con Windows 10 u 11 con VS Code y tu propia suscripción de Claude. NexoControl usa esa suscripción a través de Claude Code, así que no hay otra factura de IA. En el móvil basta con el navegador.</p>
+<h2>En casa y fuera</h2>
+<p>Con el wifi de casa funciona gratis. Para llegar a tu PC desde cualquier sitio hace falta un pequeño servidor en medio: el tuyo, preparado con el guion gratis, o NexoControl Pro, que le da a tu PC una dirección privada con HTTPS sin configurar nada (más en <a href="pro.html">NexoControl Pro</a>).</p>
+<h2>Prepáralo en unos minutos</h2>
+<p>Instala NexoControl en el PC, vincula el móvil con el código de 6 cifras y abre la pestaña VS Code. Tienes cada paso en la <a href="guia-vscode-movil.html">guía paso a paso</a>, y las dudas habituales en las <a href="faq.html">preguntas frecuentes</a>.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo usar Claude Code desde el móvil", "description": "Usa Claude Code desde el móvil: sigue en tu PC con Windows con tu suscripción, y tú le mandas tareas y miras su trabajo desde cualquier sitio.", "inLanguage": "es", "author": {"@type": "Organization", "name": "NexoControl"}, "publisher": {"@id": "https://getnexocontrol.com/#org"}, "datePublished": "2026-11-30", "image": "https://getnexocontrol.com/img/compartir_es.jpg"}</script>
+      <p class="fecha">Última actualización: 30 de noviembre de 2026</p>
+      <a class="volver" href="./">Volver a la portada</a>
+    </article>
+  </main>
+</div>
+<footer>
+  <div class="envoltura">
+    <span>NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. Claude es una marca de Anthropic; VS Code es una marca de Microsoft.</span>
+    <nav aria-label="Sobre el proyecto y legal"><a href="pro.html">NexoControl Pro</a><a href="guia-vscode-movil.html">VS Code desde el móvil</a><a href="faq.html">Preguntas frecuentes</a><a href="about.html">Quiénes somos y contacto</a><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones de uso</a></nav>
+    <nav aria-label="Redes"><a href="https://github.com/nexo-control/nexo-control" rel="me noopener" target="_blank">GitHub</a> <a href="https://x.com/getnexocontrol" rel="me noopener" target="_blank">X</a> <a href="https://www.facebook.com/people/NexoControl/61597019523471/" rel="me noopener" target="_blank">Facebook</a></nav>
+  </div>
+</footer>
+</body>
+</html>

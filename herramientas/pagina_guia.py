@@ -54,7 +54,10 @@ def main() -> None:
         mas = {"en": ("Questions and answers", "faq.html"), "es": ("Preguntas frecuentes", "faq.html"), "pt": ("Perguntas frequentes", "faq.html")}[idioma]
         art = {"en": "How to code with AI from your phone", "es": "Cómo programar con IA desde el móvil",
                "pt": "Como programar com IA pelo celular"}[idioma]
-        cuerpo += (f'<p><a href="programar-ia-movil.html">{escape(art)}</a> · <a href="{mas[1]}">{escape(mas[0])}</a> · '
+        cc = {"en": "How to use Claude Code from your phone", "es": "Cómo usar Claude Code desde el móvil",
+              "pt": "Como usar o Claude Code pelo celular"}[idioma]
+        cuerpo += (f'<p><a href="programar-ia-movil.html">{escape(art)}</a> · <a href="claude-code-movil.html">{escape(cc)}</a> · '
+                   f'<a href="{mas[1]}">{escape(mas[0])}</a> · '
                    f'<a href="pro.html">NexoControl Pro</a> · <a href="{REPO}">GitHub</a></p>\n')
         ld = {"@context": "https://schema.org", "@type": "HowTo", "name": titulo, "description": desc, "inLanguage": pl.HTML_LANG[idioma],
               "tool": ["Windows 10/11", "VS Code", "NexoControl"],

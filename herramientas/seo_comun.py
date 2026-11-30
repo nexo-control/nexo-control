@@ -7,6 +7,7 @@ DOMINIO = "https://getnexocontrol.com"
 REPO = "https://github.com/nexo-control/nexo-control"
 X = "https://x.com/getnexocontrol"
 FACEBOOK = "https://www.facebook.com/people/NexoControl/61597019523471/"
+ALTERNATIVETO = "https://alternativeto.net/software/nexocontrol/"
 CORREO = "hola@getnexocontrol.com"
 LOCALE = {"en": "en_US", "es": "es_ES", "pt": "pt_BR"}
 
@@ -43,7 +44,7 @@ def compartir(idioma: str, titulo: str, desc: str, url: str, tipo: str = "websit
 
 def organizacion() -> dict:
     return {"@type": "Organization", "@id": f"{DOMINIO}/#org", "name": "NexoControl", "url": f"{DOMINIO}/",
-            "logo": f"{DOMINIO}/icon-512.png", "email": CORREO, "sameAs": [REPO, X, FACEBOOK]}
+            "logo": f"{DOMINIO}/icon-512.png", "email": CORREO, "sameAs": [REPO, X, FACEBOOK, ALTERNATIVETO]}
 
 
 def datos(idioma: str, desc: str, portada: bool = False) -> str:
