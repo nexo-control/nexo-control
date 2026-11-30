@@ -114,6 +114,9 @@ try {
         Start-Process $pyw -ArgumentList "`"$(Join-Path $Here 'iniciar.pyw')`"" -WorkingDirectory $Here
         Ok "NexoControl is starting: the setup page opens in your browser."
     }
+    Write-Host ""
+    Write-Host "   If NexoControl is useful to you, a star on GitHub helps other people find it:"
+    Write-Host "   https://github.com/nexo-control/nexo-control" -ForegroundColor Cyan
     exit 0
 }
 catch {

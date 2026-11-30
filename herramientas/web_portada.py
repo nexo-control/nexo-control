@@ -27,7 +27,7 @@ T = {
         "title": "NexoControl: control VS Code from your phone, anywhere",
         "desc": "Control VS Code on your Windows PC from your phone, by voice or text, and watch it code live. Plus a personal AI agent. Free and open source.",
         "nav": [("#escenas", "What it does"), ("#vscode", "VS Code"), ("#video", "Video"), ("#install", "Install")],
-        "cta": "Install it", "cta2": "Watch the video",
+        "cta": "Install it", "cta2": "Watch the video", "star": "Star it on GitHub",
         "h1": "Control VS Code from your phone, from anywhere.",
         "lead": "Give VS Code on your Windows PC a task by voice or text, then watch it code live from your phone while you're out. NexoControl also brings a personal AI agent for everything else, runs on your own computer and is open source.",
         "proof": "Free and open source. Windows 10 and 11.",
@@ -77,7 +77,7 @@ T = {
         "title": "NexoControl: controla VS Code desde el móvil",
         "desc": "Controla el VS Code de tu PC con Windows desde el móvil, por voz o escribiendo, y míralo programar en directo. Con agente de IA. Gratis y libre.",
         "nav": [("#escenas", "Qué hace"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
-        "cta": "Instalarlo", "cta2": "Ver el vídeo",
+        "cta": "Instalarlo", "cta2": "Ver el vídeo", "star": "Dale una estrella en GitHub",
         "h1": "Controla VS Code desde el móvil, estés donde estés.",
         "lead": "Dale una tarea al VS Code de tu PC con la voz o escribiendo, y míralo programar en directo desde el móvil mientras estás fuera. NexoControl trae además un agente de IA para todo lo demás, funciona en tu propio ordenador y es de código abierto.",
         "proof": "Gratis y de código abierto. Windows 10 y 11.",
@@ -127,7 +127,7 @@ T = {
         "title": "NexoControl: controle o VS Code pelo celular",
         "desc": "Controle o VS Code do seu PC com Windows pelo celular, por voz ou digitando, e veja programar ao vivo. Com agente de IA. Grátis e aberto.",
         "nav": [("#escenas", "O que faz"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
-        "cta": "Instalar", "cta2": "Ver o vídeo",
+        "cta": "Instalar", "cta2": "Ver o vídeo", "star": "Dê uma estrela no GitHub",
         "h1": "Controle o VS Code pelo celular, de qualquer lugar.",
         "lead": "Dê uma tarefa ao VS Code do seu PC pela voz ou digitando, e veja ele programar ao vivo pelo celular enquanto você está fora. O NexoControl ainda traz um agente de IA para todo o resto, funciona no seu próprio computador e é de código aberto.",
         "proof": "Grátis e de código aberto. Windows 10 e 11.",
@@ -593,7 +593,7 @@ py -3.12 -m venv .venv
     <div class="wrap">
       <h2 id="h-ci">{e(t["close_h"])}</h2>
       <p>{e(t["close_p"])}</p>
-      <a class="btn lleno" href="#install">{e(t["cta"])}</a>
+      <div class="acciones"><a class="btn lleno" href="#install">{e(t["cta"])}</a><a class="btn" href="{REPO}" rel="noopener">★ {e(t["star"])}</a></div>
     </div>
   </section>
 </main>
