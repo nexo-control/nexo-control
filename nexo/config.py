@@ -45,6 +45,8 @@ POR_DEFECTO = {
     "voz_movil": None,          # None: la del idioma (VOCES)
     # Ciudad para el tiempo (Open-Meteo). Va en config.json.
     "ciudad": {"nombre": "", "lat": None, "lon": None},
+    # Plan Pro: servidor de NexoControl donde se activa la clave de licencia (se puede cambiar en config.json)
+    "pro_servidor": "https://pro.getnexocontrol.com",
     # Móvil como micrófono a distancia. Los datos del VPS van en config.json (dependen de cada instalación).
     "movil": {
         "activo": False,

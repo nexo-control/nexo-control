@@ -180,6 +180,13 @@ def main(args: list) -> dict:
         if len(args) == 3 and args[1] == "quitar":
             return {"quitado": equipos.quitar(args[2])}
         return {"equipos": equipos.publico(equipos.cargar())}
+    if args[:2] == ["pro", "activar"] and len(args) >= 3:  # plan Pro: pro activar <CLAVE> ["Nombre del PC"]
+        from nexo import pro
+        try:
+            return pro.activar(args[2], cfg["pro_servidor"], config.CARPETA / "config.json",
+                               nombre=args[3] if len(args) > 3 else None)
+        except pro.ErrorPro as err:
+            return {"error": str(err)}
     if args[:1] == ["correo"]:
         return _correo(args[1:])
     if args[:1] == ["abrir"] and len(args) >= 2:  # abrir o traer delante cualquier programa, en un paso
