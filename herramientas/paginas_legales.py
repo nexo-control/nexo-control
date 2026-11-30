@@ -21,15 +21,15 @@ CARPETA = {"en": "", "es": "es/", "pt": "pt/"}
 HTML_LANG = {"en": "en", "es": "es", "pt": "pt-BR"}
 
 COMUN = {
-    "en": {"volver": "Back to the home page", "actualizado": "Last updated", "nav": "About and legal", "pro": "NexoControl Pro",
+    "en": {"volver": "Back to the home page", "actualizado": "Last updated", "nav": "About and legal", "pro": "NexoControl Pro", "faq": "FAQ", "guia-vscode-movil": "VS Code from your phone",
            "about": "About and contact", "privacy": "Privacy", "terms": "Terms of use",
            "pie": "NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. "
                   "Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft."},
-    "es": {"volver": "Volver a la portada", "actualizado": "Última actualización", "nav": "Sobre el proyecto y legal", "pro": "NexoControl Pro",
+    "es": {"volver": "Volver a la portada", "actualizado": "Última actualización", "nav": "Sobre el proyecto y legal", "pro": "NexoControl Pro", "faq": "Preguntas frecuentes", "guia-vscode-movil": "VS Code desde el móvil",
            "about": "Quiénes somos y contacto", "privacy": "Privacidad", "terms": "Condiciones de uso",
            "pie": "NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. "
                   "Claude es una marca de Anthropic; VS Code es una marca de Microsoft."},
-    "pt": {"volver": "Voltar à página inicial", "actualizado": "Última atualização", "nav": "Sobre o projeto e legal", "pro": "NexoControl Pro",
+    "pt": {"volver": "Voltar à página inicial", "actualizado": "Última atualização", "nav": "Sobre o projeto e legal", "pro": "NexoControl Pro", "faq": "Perguntas frequentes", "guia-vscode-movil": "VS Code pelo celular",
            "about": "Quem somos e contato", "privacy": "Privacidade", "terms": "Termos de uso",
            "pie": "NexoControl · Licença MIT · Projeto independente, sem ligação com a Anthropic nem a Microsoft. "
                   "Claude é uma marca da Anthropic; VS Code é uma marca da Microsoft."},
@@ -341,7 +341,7 @@ def pagina(nombre: str, idioma: str) -> str:
                          for i in ("en", "es", "pt"))
     actual = ' aria-current="page"'
     enlaces = "".join(f'<a href="{n}.html"{actual if n == nombre else ""}>{c[n]}</a>'
-                      for n in ("pro", "about", "privacy", "terms"))
+                      for n in ("pro", "guia-vscode-movil", "faq", "about", "privacy", "terms"))
     return f"""<!doctype html>
 <html lang="{HTML_LANG[idioma]}">
 <head>
