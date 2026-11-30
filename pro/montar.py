@@ -155,7 +155,7 @@ if ! grep -q '{pro} {{' /etc/caddy/Caddyfile; then
 fi
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 systemctl daemon-reload
-if grep -q '^CREEM_API_KEY=.' /etc/nexo-pro.env; then systemctl enable --now nexo-pro && systemctl restart nexo-pro; else echo "AVISO: falta CREEM_API_KEY en /etc/nexo-pro.env: el servicio no arranca hasta ponerla"; fi
+if grep -qE '^(CREEM_API_KEY|PAYPAL_SECRET)=.' /etc/nexo-pro.env; then systemctl enable --now nexo-pro && systemctl restart nexo-pro; else echo "AVISO: falta CREEM_API_KEY en /etc/nexo-pro.env: el servicio no arranca hasta ponerla"; fi
 systemctl reload caddy
 echo "LISTO https://{pro}/activar"
 """
@@ -171,7 +171,7 @@ def main(args: list) -> int:
     ssh = ["ssh"] + (["-i", llave] if llave else []) + [destino]
     scp = ["scp"] + (["-i", llave] if llave else [])
     subprocess.run(ssh + [f"mkdir -p {CODIGO}/pro"], check=True)
-    ficheros = [str(CARPETA / f) for f in ("__init__.py", "licencias.py", "creem.py", "servidor.py")]
+    ficheros = [str(CARPETA / f) for f in ("__init__.py", "licencias.py", "creem.py", "paypal.py", "servidor.py")]
     subprocess.run(scp + ficheros + [f"{destino}:{CODIGO}/pro/"], check=True)
     r = subprocess.run(ssh + ["bash -s"], input=guion(pro, base, ssh_host).encode("utf-8"))
     return r.returncode

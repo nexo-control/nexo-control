@@ -12,20 +12,20 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 DOMINIO = "https://getnexocontrol.com"
 CORREO = "hola@getnexocontrol.com"
 REPO = "https://github.com/nexo-control/nexo-control"
-FECHA = {"en": "29 November 2026", "es": "29 de noviembre de 2026", "pt": "29 de novembro de 2026"}
+FECHA = {"en": "30 November 2026", "es": "30 de noviembre de 2026", "pt": "30 de novembro de 2026"}
 CARPETA = {"en": "", "es": "es/", "pt": "pt/"}
 HTML_LANG = {"en": "en", "es": "es", "pt": "pt-BR"}
 
 COMUN = {
-    "en": {"volver": "Back to the home page", "actualizado": "Last updated", "nav": "About and legal",
+    "en": {"volver": "Back to the home page", "actualizado": "Last updated", "nav": "About and legal", "pro": "NexoControl Pro",
            "about": "About and contact", "privacy": "Privacy", "terms": "Terms of use",
            "pie": "NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. "
                   "Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft."},
-    "es": {"volver": "Volver a la portada", "actualizado": "Última actualización", "nav": "Sobre el proyecto y legal",
+    "es": {"volver": "Volver a la portada", "actualizado": "Última actualización", "nav": "Sobre el proyecto y legal", "pro": "NexoControl Pro",
            "about": "Quiénes somos y contacto", "privacy": "Privacidad", "terms": "Condiciones de uso",
            "pie": "NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. "
                   "Claude es una marca de Anthropic; VS Code es una marca de Microsoft."},
-    "pt": {"volver": "Voltar à página inicial", "actualizado": "Última atualização", "nav": "Sobre o projeto e legal",
+    "pt": {"volver": "Voltar à página inicial", "actualizado": "Última atualização", "nav": "Sobre o projeto e legal", "pro": "NexoControl Pro",
            "about": "Quem somos e contato", "privacy": "Privacidade", "terms": "Termos de uso",
            "pie": "NexoControl · Licença MIT · Projeto independente, sem ligação com a Anthropic nem a Microsoft. "
                   "Claude é uma marca da Anthropic; VS Code é uma marca da Microsoft."},
@@ -212,6 +212,11 @@ program always shows the cost and waits for your yes before spending.</li>
 <li>You are responsible for what you ask it to do, and for using other people's websites and services according to their
 rules.</li>
 </ul>
+<h2>NexoControl Pro (paid plan)</h2>
+<p>Pro is an optional monthly subscription (€9 a month) paid through PayPal. It gives your PC a private address on our
+server so you can reach it from your phone anywhere, for up to 3 computers. You can cancel at any time from your PayPal
+account; Pro keeps working until the end of the month you already paid, and the free version keeps working as before.
+If something is wrong with a charge, write to <a href="mailto:{CORREO}">{CORREO}</a> and we will sort it out with you.</p>
 <h2>Trademarks</h2>
 <p>NexoControl is an independent project. It is not affiliated with, endorsed by or sponsored by Anthropic or Microsoft.
 Claude is a trademark of Anthropic. VS Code and Windows are trademarks of Microsoft.</p>
@@ -237,6 +242,12 @@ su uso.</p>
 nosotros. El programa siempre enseña el coste y espera a tu sí antes de gastar.</li>
 <li>Eres responsable de lo que le pides y de usar webs y servicios de otros según sus normas.</li>
 </ul>
+<h2>NexoControl Pro (plan de pago)</h2>
+<p>Pro es una suscripción mensual opcional (9 € al mes) que se paga con PayPal. Le da a tu PC una dirección privada en
+nuestro servidor para llegar a él desde el móvil estés donde estés, para hasta 3 ordenadores. Puedes cancelarla cuando
+quieras desde tu cuenta de PayPal; Pro sigue funcionando hasta que acaba el mes que ya pagaste, y la versión gratis sigue
+igual que antes. Si hay algún problema con un cobro, escribe a <a href="mailto:{CORREO}">{CORREO}</a> y lo resolvemos
+contigo.</p>
 <h2>Marcas</h2>
 <p>NexoControl es un proyecto independiente. No tiene relación con Anthropic ni con Microsoft, ni está respaldado o
 patrocinado por ellas. Claude es una marca de Anthropic. VS Code y Windows son marcas de Microsoft.</p>
@@ -262,6 +273,11 @@ perdas causados pelo uso.</p>
 fornecedores, não por nós. O programa sempre mostra o custo e espera o seu sim antes de gastar.</li>
 <li>Você é responsável pelo que pede e por usar sites e serviços de terceiros segundo as regras deles.</li>
 </ul>
+<h2>NexoControl Pro (plano pago)</h2>
+<p>O Pro é uma assinatura mensal opcional (€ 9 por mês) paga pelo PayPal. Ele dá ao seu PC um endereço privado no nosso
+servidor para você acessá-lo pelo celular de qualquer lugar, para até 3 computadores. Você pode cancelar quando quiser
+pela sua conta do PayPal; o Pro continua funcionando até o fim do mês já pago, e a versão grátis continua igual. Se
+houver algum problema com uma cobrança, escreva para <a href="mailto:{CORREO}">{CORREO}</a> e resolvemos com você.</p>
 <h2>Marcas</h2>
 <p>O NexoControl é um projeto independente. Não tem ligação com a Anthropic nem com a Microsoft, nem é apoiado ou
 patrocinado por elas. Claude é uma marca da Anthropic. VS Code e Windows são marcas da Microsoft.</p>
@@ -321,7 +337,7 @@ def pagina(nombre: str, idioma: str) -> str:
                          for i in ("en", "es", "pt"))
     actual = ' aria-current="page"'
     enlaces = "".join(f'<a href="{n}.html"{actual if n == nombre else ""}>{c[n]}</a>'
-                      for n in ("about", "privacy", "terms"))
+                      for n in ("pro", "about", "privacy", "terms"))
     return f"""<!doctype html>
 <html lang="{HTML_LANG[idioma]}">
 <head>

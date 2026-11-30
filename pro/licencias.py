@@ -20,7 +20,9 @@ class ClaveNoValida(Exception):
 
 
 class Almacen:
-    def __init__(self, ruta: Path, base: str, primer_puerto: int = 48001, ultimo_puerto: int = 48999):
+    def __init__(self, ruta: Path, base: str, primer_puerto: int = 48001, ultimo_puerto: int = 48999,
+                 limite_por_clave: int | None = None):
+        self.limite = limite_por_clave  # PayPal no cuenta ordenadores: lo cuenta el almacén
         self.base = base.lower().strip(".")
         self.primer, self.ultimo = primer_puerto, ultimo_puerto
         Path(ruta).parent.mkdir(parents=True, exist_ok=True)
@@ -46,6 +48,10 @@ class Almacen:
                 raise ClaveNoValida("La licencia no está activa")
             self._estado(fila[0], ACTIVA)
             return self._respuesta(fila[0], fila[1])
+        if self.limite and not fila:
+            (usados,) = self.db.execute("SELECT COUNT(*) FROM equipos WHERE clave = ?", (clave,)).fetchone()
+            if usados >= self.limite:
+                raise ClaveNoValida(f"Esta licencia ya está en {self.limite} ordenadores")
         r = cobros.activar(clave, nombre)
         if r.get("estado") != ACTIVA:
             raise ClaveNoValida("La licencia no está activa")

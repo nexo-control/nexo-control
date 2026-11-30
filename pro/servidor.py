@@ -7,7 +7,8 @@
 Cada hora pregunta a la plataforma de cobros por cada ordenador y reescribe el fichero de llaves SSH
 (lo lee sshd con AuthorizedKeysCommand para el usuario del túnel).
 
-    python -m pro.servidor      (variables: PRO_DATOS, PRO_BASE, PRO_SSH_HOST, PRO_USUARIO, PRO_PUERTO, CREEM_API_KEY)
+    python -m pro.servidor      (variables: PRO_DATOS, PRO_BASE, PRO_SSH_HOST, PRO_USUARIO, PRO_PUERTO, PRO_COBROS=creem|paypal
+                                 y las de la plataforma: CREEM_API_KEY o PAYPAL_CLIENT_ID/PAYPAL_SECRET/PAYPAL_PLAN)
 """
 import asyncio
 import logging
@@ -114,11 +115,16 @@ def crear_app(almacen: Almacen, cobros, llaves: Path, ssh_host: str, usuario: st
 
 
 def main() -> None:
-    from .creem import Creem
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     datos = Path(os.environ.get("PRO_DATOS", "/var/lib/nexo-pro"))
-    alm = Almacen(datos / "pro.sqlite", base=os.environ["PRO_BASE"])
-    app = crear_app(alm, Creem(), datos / "llaves", ssh_host=os.environ["PRO_SSH_HOST"],
+    if os.environ.get("PRO_COBROS", "creem") == "paypal":
+        from .paypal import PayPal
+        cobros, limite = PayPal(), 3
+    else:
+        from .creem import Creem
+        cobros, limite = Creem(), None  # Creem ya cuenta los ordenadores de cada licencia
+    alm = Almacen(datos / "pro.sqlite", base=os.environ["PRO_BASE"], limite_por_clave=limite)
+    app = crear_app(alm, cobros, datos / "llaves", ssh_host=os.environ["PRO_SSH_HOST"],
                     usuario=os.environ.get("PRO_USUARIO", "nexopro"), revisar=True)
     web.run_app(app, host="127.0.0.1", port=int(os.environ.get("PRO_PUERTO", "47300")), print=None)
 

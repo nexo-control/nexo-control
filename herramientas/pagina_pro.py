@@ -1,0 +1,168 @@
+"""Genera la página de NexoControl Pro (docs/pro.html, docs/es/pro.html, docs/pt/pro.html) con el botón de suscripción
+de PayPal. Mismo aspecto que las páginas legales.
+
+    python herramientas/pagina_pro.py
+
+El identificador público de la app de PayPal y el del plan van en config.json («paypal_client_id» y «paypal_plan»;
+o en las variables PAYPAL_CLIENT_ID_PUBLICO y PAYPAL_PLAN). Sin ellos, la página sale sin botón («muy pronto»).
+"""
+import json
+import os
+import sys
+from html import escape
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paginas_legales as pl  # noqa: E402
+
+PRECIO = {"en": "€9 a month", "es": "9 € al mes", "pt": "€ 9 por mês"}
+
+TEXTO = {
+    "en": {
+        "titulo": "NexoControl Pro", "desc": "Use NexoControl from your phone, anywhere, with no server to set up.",
+        "entrada": "NexoControl is free and stays free. Pro adds one thing that is hard to do yourself: reaching your PC "
+                   "from your phone when you are away from home, through our server, with nothing to set up.",
+        "incluye": "What you get",
+        "lista": ["Your own private address to open your PC from your phone, from anywhere, with HTTPS.",
+                  "No router, ports or server to configure: paste your key and you are done.",
+                  "Up to 3 computers per subscription.",
+                  "Email help at hola@getnexocontrol.com."],
+        "como": "How it works",
+        "pasos": ["Subscribe with PayPal below.",
+                  "PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also "
+                  "appears in your PayPal receipt.",
+                  "On your PC, in the NexoControl folder, run: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
+                  "YOUR-KEY</code> and restart NexoControl."],
+        "boton": "Subscribe", "pronto": "Subscriptions open very soon. Write to hola@getnexocontrol.com and we will "
+                                        "tell you when they do.",
+        "gracias": "Thank you! Your key is:", "copiar": "Copy", "copiado": "Copied",
+        "tras": "Keep it safe. Now run the command from step 3 with this key.",
+        "cancelar": "Cancel any time",
+        "cancelar_txt": "Cancel from your PayPal account (Settings → Payments → Automatic payments). You keep Pro "
+                        "until the end of the month you already paid. Nothing else changes: the free version keeps "
+                        "working on your own network.",
+    },
+    "es": {
+        "titulo": "NexoControl Pro", "desc": "Usa NexoControl desde el móvil, estés donde estés, sin montar ningún servidor.",
+        "entrada": "NexoControl es gratis y lo seguirá siendo. Pro añade una cosa que cuesta hacer por tu cuenta: llegar a "
+                   "tu PC desde el móvil cuando estás fuera de casa, a través de nuestro servidor y sin configurar nada.",
+        "incluye": "Qué incluye",
+        "lista": ["Tu propia dirección privada para abrir tu PC desde el móvil, desde cualquier sitio, con HTTPS.",
+                  "Sin tocar el router, los puertos ni ningún servidor: pegas tu clave y listo.",
+                  "Hasta 3 ordenadores por suscripción.",
+                  "Ayuda por correo en hola@getnexocontrol.com."],
+        "como": "Cómo funciona",
+        "pasos": ["Suscríbete con PayPal aquí abajo.",
+                  "PayPal te da un número de suscripción que empieza por <code>I-</code>. Esa es tu clave. También sale "
+                  "en el recibo de PayPal.",
+                  "En tu PC, en la carpeta de NexoControl, ejecuta: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
+                  "TU-CLAVE</code> y reinicia NexoControl."],
+        "boton": "Suscribirme", "pronto": "Las suscripciones se abren muy pronto. Escríbenos a hola@getnexocontrol.com y "
+                                          "te avisamos.",
+        "gracias": "¡Gracias! Tu clave es:", "copiar": "Copiar", "copiado": "Copiada",
+        "tras": "Guárdala. Ahora ejecuta la orden del paso 3 con esta clave.",
+        "cancelar": "Cancela cuando quieras",
+        "cancelar_txt": "Se cancela desde tu cuenta de PayPal (Configuración → Pagos → Pagos automáticos). Sigues con "
+                        "Pro hasta que acaba el mes que ya pagaste. Lo demás no cambia: la versión gratis sigue "
+                        "funcionando en tu red de casa.",
+    },
+    "pt": {
+        "titulo": "NexoControl Pro", "desc": "Use o NexoControl pelo celular, de qualquer lugar, sem montar servidor.",
+        "entrada": "O NexoControl é grátis e vai continuar grátis. O Pro acrescenta uma coisa difícil de fazer sozinho: "
+                   "acessar o seu PC pelo celular quando você está fora de casa, pelo nosso servidor, sem configurar nada.",
+        "incluye": "O que inclui",
+        "lista": ["O seu próprio endereço privado para abrir o PC pelo celular, de qualquer lugar, com HTTPS.",
+                  "Sem mexer no roteador, nas portas nem em servidor: cole a sua chave e pronto.",
+                  "Até 3 computadores por assinatura.",
+                  "Ajuda por e-mail em hola@getnexocontrol.com."],
+        "como": "Como funciona",
+        "pasos": ["Assine com o PayPal aqui embaixo.",
+                  "O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele "
+                  "também aparece no recibo do PayPal.",
+                  "No seu PC, na pasta do NexoControl, execute: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
+                  "SUA-CHAVE</code> e reinicie o NexoControl."],
+        "boton": "Assinar", "pronto": "As assinaturas abrem muito em breve. Escreva para hola@getnexocontrol.com e "
+                                      "avisamos você.",
+        "gracias": "Obrigado! A sua chave é:", "copiar": "Copiar", "copiado": "Copiada",
+        "tras": "Guarde-a. Agora execute o comando do passo 3 com esta chave.",
+        "cancelar": "Cancele quando quiser",
+        "cancelar_txt": "Cancele pela sua conta do PayPal (Configurações → Pagamentos → Pagamentos automáticos). Você "
+                        "continua com o Pro até o fim do mês já pago. O resto não muda: a versão grátis continua "
+                        "funcionando na sua rede de casa.",
+    },
+}
+
+CSS_EXTRA = """
+  .precio { font-family: "Montserrat", sans-serif; font-size: 34px; color: var(--hielo); margin: 6px 0 22px; }
+  ol { padding-left: 22px; } ol li { margin-bottom: 12px; }
+  .pago { background: var(--hondo); border: 1px solid var(--borde); border-radius: 14px; padding: 22px; margin: 34px 0; max-width: 420px; }
+  .pago p.aviso { margin: 0; color: var(--niebla); }
+  .clave { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+  .clave code { font-size: 20px; padding: 6px 10px; color: #fff; }
+  .clave button { font: inherit; font-size: 15px; background: var(--hielo); color: var(--abisal); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .clave button:active { transform: scale(.97); }
+  .clave button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+"""
+
+
+def ajustes() -> tuple[str, str]:
+    try:
+        cfg = json.loads((pl.DOCS.parent / "config.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cfg = {}
+    return (os.environ.get("PAYPAL_CLIENT_ID_PUBLICO") or cfg.get("paypal_client_id", ""),
+            os.environ.get("PAYPAL_PLAN") or cfg.get("paypal_plan", ""))
+
+
+def cuerpo(idioma: str, cliente: str, plan: str) -> str:
+    t = TEXTO[idioma]
+    lista = "".join(f"<li>{x}</li>" for x in t["lista"])
+    pasos = "".join(f"<li>{x}</li>" for x in t["pasos"])
+    if cliente and plan:
+        pago = f"""<div class="pago" id="pago"><div id="boton-paypal"></div>
+<div id="hecho" hidden><p>{t["gracias"]}</p><div class="clave"><code id="clave"></code>
+<button type="button" id="copiar">{t["copiar"]}</button></div><p>{t["tras"]}</p></div></div>
+<script src="https://www.paypal.com/sdk/js?client-id={escape(cliente)}&vault=true&intent=subscription&currency=EUR&locale={ {"en": "en_US", "es": "es_ES", "pt": "pt_BR"}[idioma] }"></script>
+<script>
+paypal.Buttons({{
+  style: {{ shape: "pill", color: "blue", label: "subscribe" }},
+  createSubscription: (datos, acciones) => acciones.subscription.create({{ plan_id: "{escape(plan)}" }}),
+  onApprove: (datos) => {{
+    document.getElementById("boton-paypal").hidden = true;
+    document.getElementById("clave").textContent = datos.subscriptionID;
+    document.getElementById("hecho").hidden = false;
+  }}
+}}).render("#boton-paypal");
+document.getElementById("copiar").addEventListener("click", (e) => {{
+  navigator.clipboard.writeText(document.getElementById("clave").textContent).then(() => {{ e.target.textContent = "{t["copiado"]}"; }});
+}});
+</script>"""
+    else:
+        pago = f'<div class="pago"><p class="aviso">{t["pronto"]}</p></div>'
+    return f"""
+<p class="entrada">{t["entrada"]}</p>
+<p class="precio">{PRECIO[idioma]}</p>
+<h2>{t["incluye"]}</h2>
+<ul>{lista}</ul>
+{pago}
+<h2>{t["como"]}</h2>
+<ol>{pasos}</ol>
+<h2>{t["cancelar"]}</h2>
+<p>{t["cancelar_txt"]}</p>
+"""
+
+
+def main() -> None:
+    cliente, plan = ajustes()
+    pl.CSS = pl.CSS + CSS_EXTRA if CSS_EXTRA not in pl.CSS else pl.CSS
+    for idioma in ("en", "es", "pt"):
+        t = TEXTO[idioma]
+        pl.PAGINAS["pro"] = {idioma: (t["titulo"], t["desc"], cuerpo(idioma, cliente, plan))}
+        pl.COMUN[idioma].setdefault("pro", "Pro")
+        destino = pl.DOCS / pl.CARPETA[idioma] / "pro.html"
+        destino.write_text(pl.pagina("pro", idioma), encoding="utf-8")
+        print("Hecha", destino.relative_to(pl.DOCS.parent), "(con botón)" if cliente and plan else "(sin botón: muy pronto)")
+
+
+if __name__ == "__main__":
+    main()
