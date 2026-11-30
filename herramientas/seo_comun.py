@@ -6,6 +6,7 @@ from html import escape
 DOMINIO = "https://getnexocontrol.com"
 REPO = "https://github.com/nexo-control/nexo-control"
 X = "https://x.com/getnexocontrol"
+FACEBOOK = "https://www.facebook.com/people/NexoControl/61597019523471/"
 CORREO = "hola@getnexocontrol.com"
 LOCALE = {"en": "en_US", "es": "es_ES", "pt": "pt_BR"}
 
@@ -42,7 +43,7 @@ def compartir(idioma: str, titulo: str, desc: str, url: str, tipo: str = "websit
 
 def organizacion() -> dict:
     return {"@type": "Organization", "@id": f"{DOMINIO}/#org", "name": "NexoControl", "url": f"{DOMINIO}/",
-            "logo": f"{DOMINIO}/icon-512.png", "email": CORREO, "sameAs": [REPO, X]}
+            "logo": f"{DOMINIO}/icon-512.png", "email": CORREO, "sameAs": [REPO, X, FACEBOOK]}
 
 
 def datos(idioma: str, desc: str, portada: bool = False) -> str:
@@ -63,10 +64,11 @@ def datos(idioma: str, desc: str, portada: bool = False) -> str:
 
 
 ICONO_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20Z"/></svg>'
+ICONO_FACEBOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>'
 ICONO_LINKEDIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>'
 
 
 def redes_enlaces() -> list:
     """(nombre, url, icono) de las redes que existen. Instagram y Facebook se añaden cuando estén abiertas."""
     # LinkedIn: solo el perfil personal del dueño (su nombre está en la lista privada): no va en la web
-    return [("X", X, ICONO_X)]
+    return [("X", X, ICONO_X), ("Facebook", FACEBOOK, ICONO_FACEBOOK)]
