@@ -8,6 +8,10 @@ code live while you're out. Plus a personal AI agent for your errands, and your 
 
 ![NexoControl: your Windows PC, by voice, from anywhere](docs/img/banner.jpg)
 
+https://github.com/user-attachments/assets/862ed82d-d7eb-41d0-b6f7-8256d4d1feab
+
+<sub>Voice: ElevenLabs.</sub>
+
 Website: [getnexocontrol.com](https://getnexocontrol.com) · Contact: hola@getnexocontrol.com · X: [@getnexocontrol](https://x.com/getnexocontrol)
 
 **In short:** a voice assistant for Windows that runs on your own computer. From your phone you get two tabs: **VS Code**,

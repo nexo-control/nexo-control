@@ -64,7 +64,8 @@ def _correo(args: list) -> dict:
             if orden == "recientes":
                 return {"cuenta": direccion, "correos": c.recientes(int(_opcion(args, "--n", 10)), "--no-leidos" in args)}
             if orden == "buscar" and len(args) >= 2:
-                consulta = " ".join(a for a in args[1:] if not a.startswith("--") and a != _opcion(args, "--cuenta"))
+                valores = {i + 1 for i, a in enumerate(args) if a in ("--cuenta", "--n")}  # lo que va tras una opción
+                consulta = " ".join(a for i, a in enumerate(args) if i >= 1 and not a.startswith("--") and i not in valores)
                 return {"cuenta": direccion, "correos": c.buscar(consulta, int(_opcion(args, "--n", 10)))}
             if orden == "leer" and len(args) >= 2:
                 return {"cuenta": direccion, "correo": c.leer(args[1]) or "No encuentro ese correo."}
