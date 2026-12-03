@@ -1116,6 +1116,11 @@
     for (const a of lista || []) {
       const li = document.createElement("li"); li.className = "ia-subida";
       if (a.tipo === "imagen") { const img = document.createElement("img"); img.src = a.url; img.alt = a.titulo || tr("ia.foto"); li.appendChild(img); }
+      else if (a.tipo === "audio") {
+        const d = document.createElement("span"); d.className = "doc audio"; d.textContent = `🎙 ${tr("ia.tu_voz")}`;
+        const au = document.createElement("audio"); au.src = a.url; au.controls = true; au.preload = "none";
+        d.appendChild(au); li.appendChild(d);
+      }
       else { const d = document.createElement("span"); d.className = "doc"; d.textContent = `📄 ${a.titulo || "PDF"}`; li.appendChild(d); }
       const x = document.createElement("button"); x.type = "button"; x.className = "quitar"; x.textContent = "✕";
       x.setAttribute("aria-label", tr("ia.quitar", { n: a.titulo || "" }));
@@ -1127,9 +1132,7 @@
       ul.appendChild(li);
     }
   }
-  $("ia-archivo").addEventListener("change", async () => {
-    const archivos = [...$("ia-archivo").files];
-    $("ia-archivo").value = "";
+  async function subirIA(archivos) {
     let bien = true;
     for (const f of archivos) {
       $("ia-subir-nota").textContent = tr("ia.subiendo", { n: f.name });
@@ -1142,6 +1145,42 @@
     }
     if (bien) $("ia-subir-nota").textContent = tr("ia.subido");
     cargarIA();
+  }
+  $("ia-archivo").addEventListener("change", () => {
+    const archivos = [...$("ia-archivo").files];
+    $("ia-archivo").value = "";
+    subirIA(archivos);
+  });
+  // Grabar tu voz (para tu avatar): hasta 60 s; se sube sola al parar.
+  let grabadoraVoz = null, grabacionFin = 0, grabacionReloj = 0;
+  function pararGrabacion() { if (grabadoraVoz && grabadoraVoz.state === "recording") grabadoraVoz.stop(); }
+  $("ia-grabar").addEventListener("click", async () => {
+    if (grabadoraVoz && grabadoraVoz.state === "recording") { pararGrabacion(); return; }
+    let flujo;
+    try { flujo = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { $("ia-subir-nota").textContent = tr("ia.sin_micro"); return; }
+    const trozos = [];
+    grabadoraVoz = new MediaRecorder(flujo);
+    grabadoraVoz.ondataavailable = (ev) => { if (ev.data.size) trozos.push(ev.data); };
+    grabadoraVoz.onstop = () => {
+      clearInterval(grabacionReloj);
+      flujo.getTracks().forEach((t) => t.stop());
+      $("ia-grabar").classList.remove("grabando");
+      $("ia-grabar-t").textContent = tr("ia.grabar");
+      const tipo = grabadoraVoz.mimeType || "audio/webm";
+      const ext = tipo.includes("mp4") ? "m4a" : tipo.includes("ogg") ? "ogg" : "webm";
+      if (trozos.length) subirIA([new File(trozos, `${tr("ia.tu_voz")}.${ext}`, { type: tipo })]);
+    };
+    grabadoraVoz.start();
+    grabacionFin = Date.now() + 60000;
+    $("ia-grabar").classList.add("grabando");
+    const pintar = () => {
+      const quedan = Math.max(0, Math.ceil((grabacionFin - Date.now()) / 1000));
+      $("ia-grabar-t").textContent = tr("ia.parar", { s: quedan });
+      if (!quedan) pararGrabacion();
+    };
+    pintar();
+    grabacionReloj = setInterval(pintar, 500);
   });
   const UNIDAD_IA = { peticiones: "ia.u_peticiones", neuronas: "ia.u_neuronas" };
   function pintarIA(h) {
@@ -1158,7 +1197,7 @@
         const fila = document.createElement("div"); fila.className = "ia-mini-subidas";
         for (const a of r.subidas) {
           if (a.tipo === "imagen") { const img = document.createElement("img"); img.src = a.url; img.alt = a.titulo || tr("ia.foto"); img.loading = "lazy"; fila.appendChild(img); }
-          else { const d = document.createElement("span"); d.textContent = `📄 ${a.titulo || "PDF"}`; fila.appendChild(d); }
+          else { const d = document.createElement("span"); d.textContent = a.tipo === "audio" ? `🎙 ${tr("ia.tu_voz")}` : `📄 ${a.titulo || "PDF"}`; fila.appendChild(d); }
         }
         li.appendChild(fila);
       }
@@ -1169,6 +1208,10 @@
         if (a.tipo === "imagen") {
           const img = document.createElement("img"); img.src = a.url; img.alt = a.titulo || tr("ia.foto"); img.loading = "lazy";
           enl.appendChild(img);
+        } else if (a.tipo === "video") {
+          const v = document.createElement("video"); v.src = a.url; v.controls = true; v.playsInline = true; v.preload = "metadata";
+          caja.append(v);
+          enl.className = "boton"; enl.textContent = tr("ia.abrir_video");
         } else { enl.className = "boton"; enl.textContent = `📄 ${a.titulo || tr("ia.documento")}`; }
         caja.append(enl, botonWhatsapp(a.nombre));
         li.appendChild(caja);

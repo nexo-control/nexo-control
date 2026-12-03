@@ -141,7 +141,7 @@ async def principal() -> None:
             copias=__import__("nexo.copia_seguridad", fromlist=["carpeta_copias"]).carpeta_copias(),
             ia=__import__("nexo.ia", fromlist=["Asistente"]).Asistente(
                 pantalla, __import__("nexo.abrir", fromlist=["abrir"]), config.DATOS / "ia", rapida=app["rapida"],
-                whatsapp=mensajero,
+                whatsapp=mensajero, ffmpeg=cfg["ffmpeg"],
                 idioma=cfg.get("idioma", "en")),
             manos=__import__("nexo.manos", fromlist=["Manos"]).Manos(
                 pantalla, __import__("nexo.abrir", fromlist=["abrir"]), rapida=app["rapida"],

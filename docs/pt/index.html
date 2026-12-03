@@ -227,6 +227,34 @@ footer nav a { display: inline-block; padding: 10px 0; }
 }
 @media (max-width: 480px) { .acciones .btn { width: 100%; justify-content: center; } .derecha .btn { display: none; } }
 @media (prefers-reduced-motion: reduce) { .escenas video { transition: none; transform: none; } html { scroll-behavior: auto; } }
+
+/* añadido dic-2026: clips, «Todo en uno», avatar, seguridad, empresa y contacto, con el mismo estilo */
+.clips { --n: 4; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); max-width: calc(var(--n) * 250px); }
+.clip { aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: var(--hondo); border: 1px solid rgba(127, 231, 242, .12);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .8); }
+.clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#remoto > .wrap, #crea > .wrap, #perdido > .wrap { min-width: 0; width: 100%; }
+.nota-ia { color: var(--baja); font-size: 15px; margin: 18px 0 0; }
+.nota.suelta { position: relative; right: auto; bottom: auto; width: min(100%, 420px); justify-self: center; }
+.cajas { margin-bottom: 0; }
+.cajas > div { border-top: 1px solid var(--borde); padding-top: 22px; }
+.eti-nexo { font: 500 14px "Geist Mono", monospace; color: var(--hielo); letter-spacing: .02em; margin: 0 0 18px; }
+h3.sub { font-size: clamp(26px, 2.6vw, 36px); margin: 0 0 28px; }
+.cuatro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-bottom: 72px; }
+.cuatro h3 { font-size: 21px; letter-spacing: -.01em; margin: 18px 0 8px; }
+.cuatro p { margin: 0; }
+.foto { display: block; }
+.foto img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid rgba(127, 231, 242, .12); }
+.cuatro .foto img { aspect-ratio: 4 / 5; object-fit: cover; }
+#seguridad .foto { justify-self: center; width: min(100%, 380px); }
+#seguridad .foto img { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85); }
+#contacto { min-height: auto; padding-bottom: 40px; }
+@media (max-width: 900px) {
+  .clips { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; max-width: none; margin: 0 calc(-1 * var(--lado)); padding: 0 var(--lado) 8px; }
+  .clip { flex: 0 0 min(62vw, 260px); scroll-snap-align: start; }
+  .cuatro { grid-template-columns: 1fr 1fr; gap: 22px; }
+}
+@media (max-width: 480px) { .cuatro { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -310,6 +338,51 @@ footer nav a { display: inline-block; padding: 10px 0; }
     </div>
   </section>
 
+  <section class="bloque" id="remoto" aria-labelledby="h-re">
+    <div class="wrap">
+      <h2 id="h-re">Trabalhe de onde estiver.</h2>
+      <p class="intro">Seu computador não sabe que você saiu. Ele segue com a tarefa em casa enquanto você acompanha da praia, da rua ou do sofá.</p>
+      <div class="clips" style="--n: 5"><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A1_E01-480.webp" aria-hidden="true"><source src="../media/A1_E01.webm" type="video/webm"><source src="../media/A1_E01.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A1_E02-480.webp" aria-hidden="true"><source src="../media/A1_E02.webm" type="video/webm"><source src="../media/A1_E02.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A1_E03-480.webp" aria-hidden="true"><source src="../media/A1_E03.webm" type="video/webm"><source src="../media/A1_E03.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A1_E04-480.webp" aria-hidden="true"><source src="../media/A1_E04.webm" type="video/webm"><source src="../media/A1_E04.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A1_E05-480.webp" aria-hidden="true"><source src="../media/A1_E05.webm" type="video/webm"><source src="../media/A1_E05.mp4" type="video/mp4"></video></div></div>
+      <p class="nota-ia">Cenas criadas com IA para mostrar onde você pode estar.</p>
+    </div>
+  </section>
+
+  <section class="bloque" id="crea" aria-labelledby="h-cr">
+    <div class="wrap">
+      <h2 id="h-cr">Peça com a sua voz. Ele cria.</h2>
+      <p class="intro">Com o Claude Code no seu PC, você pede o que quiser e ele começa a construir. Um site para o seu ateliê, uma ferramenta para o seu trabalho ou um jogo para os seus filhos.</p>
+      <div class="clips" style="--n: 6"><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A3_E01-480.webp" aria-hidden="true"><source src="../media/A3_E01.webm" type="video/webm"><source src="../media/A3_E01.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A3_E02-480.webp" aria-hidden="true"><source src="../media/A3_E02.webm" type="video/webm"><source src="../media/A3_E02.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A3_E03-480.webp" aria-hidden="true"><source src="../media/A3_E03.webm" type="video/webm"><source src="../media/A3_E03.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A3_E04-480.webp" aria-hidden="true"><source src="../media/A3_E04.webm" type="video/webm"><source src="../media/A3_E04.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A3_E05-480.webp" aria-hidden="true"><source src="../media/A3_E05.webm" type="video/webm"><source src="../media/A3_E05.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A3_E06-480.webp" aria-hidden="true"><source src="../media/A3_E06.webm" type="video/webm"><source src="../media/A3_E06.mp4" type="video/mp4"></video></div></div>
+      <p class="nota-ia">Cenas criadas com IA para mostrar onde você pode estar.</p>
+    </div>
+  </section>
+
+  <section class="bloque" id="avatar" aria-labelledby="h-av">
+    <div class="wrap dos">
+      <div>
+        <h2 id="h-av">Seu avatar, falando por você.</h2>
+        <p class="intro">Envie uma foto sua e grave a sua voz pelo celular, ou escreva o texto e uma voz do programa lê. O NexoControl devolve um vídeo com você falando.</p>
+        <ul class="lista"><li>Até um minuto de vídeo, em 480p ou 720p.</li><li>Antes de fazer, ele diz quanto custa e espera o seu sim.</li><li>Usa a sua própria chave da kie.ai: você paga direto, sem intermediários (a partir de US$ 0,015 por segundo).</li><li>Você assiste no celular e no computador, pronto para as redes.</li></ul>
+      </div>
+      <div class="nota suelta" aria-hidden="true"><h3>Seu avatar<span>Vídeo</span></h3><p><i></i>Foto enviada</p><p><i></i>Voz gravada</p><p><i></i>Vídeo pronto</p></div>
+    </div>
+  </section>
+
+  <section class="bloque" id="perdido" aria-labelledby="h-pe">
+    <div class="wrap">
+      <h2 id="h-pe">Perdeu o celular. Não o controle.</h2>
+      <p class="intro">Seu computador continua em casa, trabalhando. O que você pediu fica pronto mesmo que o celular descarregue ou se perca.</p>
+      <div class="clips" style="--n: 3"><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A2_E03-480.webp" aria-hidden="true"><source src="../media/A2_E03.webm" type="video/webm"><source src="../media/A2_E03.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A2_E04-480.webp" aria-hidden="true"><source src="../media/A2_E04.webm" type="video/webm"><source src="../media/A2_E04.mp4" type="video/mp4"></video></div><div class="clip"><video data-bucle muted loop playsinline preload="none" poster="../media/A2_E05-480.webp" aria-hidden="true"><source src="../media/A2_E05.webm" type="video/webm"><source src="../media/A2_E05.mp4" type="video/mp4"></video></div></div>
+      <p class="nota-ia">Cenas criadas com IA para mostrar onde você pode estar.</p>
+    </div>
+  </section>
+
+  <section class="bloque" id="funciones" aria-labelledby="h-fu">
+    <div class="wrap">
+      <h2 id="h-fu">Tudo em um.</h2>
+      <div class="tres cajas"><div><h3>Controle do VS Code</h3><p>Mande a tarefa pelo celular e veja programar, ao vivo.</p></div><div><h3>Pela voz</h3><p>Fale, ou digite, e ele começa a trabalhar.</p></div><div><h3>Um agente para o resto</h3><p>E-mail, WhatsApp, sites, imagens e vídeos.</p></div><div><h3>Fora de casa</h3><p>Chega ao seu PC por uma conexão criptografada, de onde você estiver.</p></div><div><h3>Avisos no celular</h3><p>Avisa quando termina ou quando precisa de você.</p></div><div><h3>Seu PC na TV</h3><p>Compartilhe a tela e controle pelo celular.</p></div></div>
+    </div>
+  </section>
+
   <section class="bloque" id="video" aria-labelledby="h-vid">
     <div class="wrap dos">
       <div>
@@ -320,6 +393,19 @@ footer nav a { display: inline-block; padding: 10px 0; }
         <video id="anuncio" controls muted playsinline preload="metadata" width="720" height="1280" poster="../video/portada-es.jpg" aria-label="Anúncio do NexoControl, 92 segundos, narrado em espanhol">
           <source src="../video/nexocontrol-es.mp4" type="video/mp4">
         </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="empezar" aria-labelledby="h-em">
+    <div class="wrap dos">
+      <div class="telefono"><video data-bucle muted loop playsinline preload="none" poster="../media/A3_E07-480.webp" aria-hidden="true"><source src="../media/A3_E07.webm" type="video/webm"><source src="../media/A3_E07.mp4" type="video/mp4"></video></div>
+      <div>
+        <h2 id="h-em">Comece hoje.</h2>
+        <p class="intro">NexoControl. Seu computador, no seu bolso.</p>
+        <div class="acciones"><a class="btn lleno" href="https://getnexocontrol.com/descargar/InstalarNexoControl.exe">Baixar grátis para Windows</a><a class="btn" href="pro.html">Ver o NexoControl Pro</a></div>
+        <p class="prueba">Windows 10 e 11. Funciona com o Claude Code e o seu plano do Claude.</p>
+        <p class="prueba">Se o Windows mostrar um aviso ao abrir, clique em “Mais informações” e depois em “Executar assim mesmo”. Ele aparece porque o instalador ainda não tem assinatura digital.</p>
       </div>
     </div>
   </section>
@@ -347,6 +433,37 @@ py -3.12 -m venv .venv
       <h2 id="h-pr">Seu, no seu PC</h2>
       <div class="tres"><div><h3>Suas próprias contas</h3><p>Usa o seu próprio plano de IA e os seus serviços. Sem contas de intermediários.</p></div><div><h3>Nada chega até nós</h3><p>Não envia estatísticas. Sua voz, seus arquivos e suas chaves ficam no seu computador.</p></div><div><h3>Código aberto</h3><p>Licença MIT. Leia cada linha e altere o que quiser.</p></div></div>
       <a href="privacy.html">Ler a página de privacidade</a>
+    </div>
+  </section>
+
+  <section class="bloque" id="seguridad" aria-labelledby="h-se">
+    <div class="wrap dos">
+      <div>
+        <h2 id="h-se">Seu computador. Suas regras.</h2>
+        <p class="intro">O celular entra no seu PC com a própria chave e por uma conexão criptografada: nada fica aberto na internet. Suas senhas ficam no seu navegador, e ele pergunta antes de pagar ou enviar algo.</p>
+        <div class="acciones"><a class="btn" href="privacy.html">Privacidade</a><a class="btn" href="https://github.com/nexo-control/nexo-control" rel="noopener">Código aberto (MIT)</a></div>
+      </div>
+      <picture class="foto"><source type="image/avif" srcset="../media/A2_E06-480.avif 480w, ../media/A2_E06-960.avif 960w" sizes="(max-width: 900px) 80vw, 380px"><source type="image/webp" srcset="../media/A2_E06-480.webp 480w, ../media/A2_E06-960.webp 960w" sizes="(max-width: 900px) 80vw, 380px"><img src="../media/A2_E06-960.jpg" srcset="../media/A2_E06-480.jpg 480w, ../media/A2_E06-960.jpg 960w" sizes="(max-width: 900px) 80vw, 380px" width="960" height="1720" alt="Um notebook e um celular com o NexoControl na mesa de casa" loading="lazy" decoding="async"></picture>
+    </div>
+  </section>
+
+  <section class="bloque" id="empresa" aria-labelledby="h-ep">
+    <div class="wrap">
+      <p class="eti-nexo">Feito pela Nexo</p>
+      <h2 id="h-ep">Ideias que viram software.</h2>
+      <p class="intro">A Nexo é uma empresa de desenvolvimento de software. Criamos aplicativos, sites e ferramentas inteligentes que simplificam o trabalho de pessoas e empresas.</p>
+      <h3 class="sub">O que fazemos.</h3>
+      <div class="cuatro"><div><picture class="foto"><source type="image/avif" srcset="../media/A3_E02-480.avif 480w, ../media/A3_E02-960.avif 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><source type="image/webp" srcset="../media/A3_E02-480.webp 480w, ../media/A3_E02-960.webp 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><img src="../media/A3_E02-960.jpg" srcset="../media/A3_E02-480.jpg 480w, ../media/A3_E02-960.jpg 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px" width="960" height="1720" alt="" loading="lazy" decoding="async"></picture><h3>Aplicativos</h3><p>Apps para celular e computador, da ideia ao lançamento.</p></div><div><picture class="foto"><source type="image/avif" srcset="../media/A3_E01-480.avif 480w, ../media/A3_E01-960.avif 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><source type="image/webp" srcset="../media/A3_E01-480.webp 480w, ../media/A3_E01-960.webp 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><img src="../media/A3_E01-960.jpg" srcset="../media/A3_E01-480.jpg 480w, ../media/A3_E01-960.jpg 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px" width="960" height="1720" alt="" loading="lazy" decoding="async"></picture><h3>Sites</h3><p>Sites rápidos, bonitos e fáceis de gerenciar.</p></div><div><picture class="foto"><source type="image/avif" srcset="../media/A3_E05-480.avif 480w, ../media/A3_E05-960.avif 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><source type="image/webp" srcset="../media/A3_E05-480.webp 480w, ../media/A3_E05-960.webp 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><img src="../media/A3_E05-960.jpg" srcset="../media/A3_E05-480.jpg 480w, ../media/A3_E05-960.jpg 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px" width="960" height="1720" alt="" loading="lazy" decoding="async"></picture><h3>Inteligência artificial</h3><p>Assistentes e automações treinados para o seu negócio.</p></div><div><picture class="foto"><source type="image/avif" srcset="../media/A3_E06-480.avif 480w, ../media/A3_E06-960.avif 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><source type="image/webp" srcset="../media/A3_E06-480.webp 480w, ../media/A3_E06-960.webp 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px"><img src="../media/A3_E06-960.jpg" srcset="../media/A3_E06-480.jpg 480w, ../media/A3_E06-960.jpg 960w" sizes="(max-width: 480px) 90vw, (max-width: 900px) 45vw, 280px" width="960" height="1720" alt="" loading="lazy" decoding="async"></picture><h3>Ferramentas sob medida</h3><p>Se não existe, nós construímos.</p></div></div>
+      <h3 class="sub">Como trabalhamos.</h3>
+      <div class="tres cajas"><div><h3>Ouvimos</h3><p>Entendemos o que você precisa e por quê.</p></div><div><h3>Construímos</h3><p>Projetamos e programamos com as melhores ferramentas.</p></div><div><h3>Acompanhamos</h3><p>Lançamos com você e seguimos melhorando.</p></div></div>
+    </div>
+  </section>
+
+  <section class="bloque" id="contacto" aria-labelledby="h-co">
+    <div class="wrap">
+      <h2 id="h-co">Tem um projeto?</h2>
+      <p class="intro">Conte para a gente. Respondemos logo.</p>
+      <a class="btn lleno" href="mailto:hola@getnexocontrol.com">Escreva para hola@getnexocontrol.com</a>
     </div>
   </section>
 

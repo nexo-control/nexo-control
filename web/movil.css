@@ -635,3 +635,11 @@ body[data-vista="ia"] .movil > .tarjeta.solo-ia { order: 2; }
 .wa-nexo .boton { width: 100%; }
 .wa-nexo .nota { margin: .7em 0 0; }
 .wa-nexo .wa-unido { color: var(--hielo); }
+
+/* Tu avatar: botón Grabar voz, audio subido y vídeo en resultados */
+button.ia-subir { font-family: inherit; background: none; }
+.ia-subir.grabando .mas { color: #ff6b6b; animation: latido 1s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .45; } }
+.ia-subidas .doc.audio { display: grid; place-items: center; gap: .3em; padding: .3em; text-align: center; font-size: .85em; height: 100%; }
+.ia-subidas .doc.audio audio { width: 100%; height: 2em; }
+.ia-adjunto video { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--cristal-borde); background: #000; }
