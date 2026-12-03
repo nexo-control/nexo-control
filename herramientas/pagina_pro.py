@@ -34,12 +34,14 @@ TEXTO = {
         "pasos": ["Subscribe with PayPal below: $20 now, then $5 a month.",
                   "PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also "
                   "appears in your PayPal receipt.",
+                  "<a href=\"https://getnexocontrol.com/descargar/InstalarNexoControl.exe\">Download the installer</a>, open it and follow the steps.",
                   "On your PC, open NexoControl, go to the Services tab and paste the key in the License box. "
                   "Press Activate, then close NexoControl and open it again."],
         "boton": "Subscribe", "pronto": "Subscriptions open very soon. Write to hola@getnexocontrol.com and we will "
                                         "tell you when they do.",
         "gracias": "Thank you! Your key is:", "copiar": "Copy", "copiado": "Copied",
-        "tras": "Keep it safe. Now run the command from step 3 with this key.",
+        "tras": "Keep it safe. Now download the installer and, once NexoControl is open, paste the key in the Services tab.",
+        "bajar": "Download the installer", "paga_con": "Pay with a Visa or Mastercard card, or with your PayPal account.",
         "cancelar": "Cancel any time",
         "cancelar_txt": "Cancel from your PayPal account (Settings → Payments → Automatic payments). You keep Pro "
                         "until the end of the month you already paid. Nothing else changes: the free version keeps "
@@ -58,12 +60,14 @@ TEXTO = {
         "pasos": ["Suscríbete con PayPal aquí abajo: 20 $ ahora y después 5 $ al mes.",
                   "PayPal te da un número de suscripción que empieza por <code>I-</code>. Esa es tu clave. También sale "
                   "en el recibo de PayPal.",
+                  "<a href=\"https://getnexocontrol.com/descargar/InstalarNexoControl.exe\">Descarga el instalador</a>, ábrelo y sigue los pasos.",
                   "En tu PC, abre NexoControl, ve a la pestaña Servicios y pega la clave en el recuadro Licencia. "
                   "Pulsa Activar y después cierra NexoControl y vuelve a abrirlo."],
         "boton": "Suscribirme", "pronto": "Las suscripciones se abren muy pronto. Escríbenos a hola@getnexocontrol.com y "
                                           "te avisamos.",
         "gracias": "¡Gracias! Tu clave es:", "copiar": "Copiar", "copiado": "Copiada",
-        "tras": "Guárdala. Ahora ejecuta la orden del paso 3 con esta clave.",
+        "tras": "Guárdala. Ahora descarga el instalador y, cuando NexoControl esté abierto, pega la clave en la pestaña Servicios.",
+        "bajar": "Descargar el instalador", "paga_con": "Paga con tarjeta Visa o Mastercard, o con tu cuenta de PayPal.",
         "cancelar": "Cancela cuando quieras",
         "cancelar_txt": "Se cancela desde tu cuenta de PayPal (Configuración → Pagos → Pagos automáticos). Sigues con "
                         "Pro hasta que acaba el mes que ya pagaste. Lo demás no cambia: la versión gratis sigue "
@@ -82,12 +86,14 @@ TEXTO = {
         "pasos": ["Assine com o PayPal aqui embaixo: US$ 20 agora e depois US$ 5 por mês.",
                   "O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele "
                   "também aparece no recibo do PayPal.",
+                  "<a href=\"https://getnexocontrol.com/descargar/InstalarNexoControl.exe\">Baixe o instalador</a>, abra e siga os passos.",
                   "No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. "
                   "Toque em Ativar e depois feche o NexoControl e abra de novo."],
         "boton": "Assinar", "pronto": "As assinaturas abrem muito em breve. Escreva para hola@getnexocontrol.com e "
                                       "avisamos você.",
         "gracias": "Obrigado! A sua chave é:", "copiar": "Copiar", "copiado": "Copiada",
-        "tras": "Guarde-a. Agora execute o comando do passo 3 com esta chave.",
+        "tras": "Guarde-a. Agora baixe o instalador e, quando o NexoControl estiver aberto, cole a chave na aba Serviços.",
+        "bajar": "Baixar o instalador", "paga_con": "Pague com cartão Visa ou Mastercard, ou com a sua conta PayPal.",
         "cancelar": "Cancele quando quiser",
         "cancelar_txt": "Cancele pela sua conta do PayPal (Configurações → Pagamentos → Pagamentos automáticos). Você "
                         "continua com o Pro até o fim do mês já pago. O resto não muda: a versão grátis continua "
@@ -104,6 +110,10 @@ CSS_EXTRA = """
   .clave code { font-size: 20px; padding: 6px 10px; color: #fff; }
   .clave button { font: inherit; font-size: 15px; background: var(--hielo); color: var(--abisal); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   .clave button:active { transform: scale(.97); }
+  .tarjetas { display: flex; gap: 18px; align-items: center; margin: 0 0 8px; color: #fff; }
+  .tarjetas svg { width: 42px; height: 42px; fill: currentColor; display: block; }
+  .paga-con { margin: 0 0 18px; color: var(--niebla); font-size: 15px; }
+  a.bajar { display: inline-block; margin-top: 6px; padding: 10px 20px; border-radius: 999px; background: var(--hielo); color: var(--abisal); font-weight: 600; text-decoration: none; }
   .clave button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
 """
 
@@ -117,14 +127,24 @@ def ajustes() -> tuple[str, str]:
             os.environ.get("PAYPAL_PLAN") or cfg.get("paypal_plan", ""))
 
 
+def tarjetas(t: dict) -> str:
+    """Logos de cómo se puede pagar (lo que acepta el botón de PayPal), en línea para que tomen el color del texto."""
+    import web_portada
+    carpeta = pl.DOCS / "img" / "pago"
+    logos = "".join(f'<span title="{n}">{web_portada.svg_logo(carpeta / (f + ".svg"))}</span>'
+                    for f, n in (("visa", "Visa"), ("mastercard", "Mastercard"), ("paypal", "PayPal")))
+    return f'<p class="tarjetas" aria-label="{escape(t["paga_con"])}">{logos}</p><p class="paga-con">{t["paga_con"]}</p>'
+
+
 def cuerpo(idioma: str, cliente: str, plan: str) -> str:
     t = TEXTO[idioma]
     lista = "".join(f"<li>{x}</li>" for x in t["lista"])
     pasos = "".join(f"<li>{x}</li>" for x in t["pasos"])
     if cliente and plan:
-        pago = f"""<div class="pago" id="pago"><div id="boton-paypal"></div>
+        pago = f"""<div class="pago" id="pago">{tarjetas(t)}<div id="boton-paypal"></div>
 <div id="hecho" hidden><p>{t["gracias"]}</p><div class="clave"><code id="clave"></code>
-<button type="button" id="copiar">{t["copiar"]}</button></div><p>{t["tras"]}</p></div></div>
+<button type="button" id="copiar">{t["copiar"]}</button></div><p>{t["tras"]}</p>
+<p><a class="bajar" href="https://getnexocontrol.com/descargar/InstalarNexoControl.exe">{t["bajar"]}</a></p></div></div>
 <script src="https://www.paypal.com/sdk/js?client-id={escape(cliente)}&vault=true&intent=subscription&currency=USD&locale={ {"en": "en_US", "es": "es_ES", "pt": "pt_BR"}[idioma] }"></script>
 <script>
 paypal.Buttons({{
@@ -141,7 +161,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {{
 }});
 </script>"""
     else:
-        pago = f'<div class="pago"><p class="aviso">{t["pronto"]}</p></div>'
+        pago = f'<div class="pago" id="pago"><p class="aviso">{t["pronto"]}</p></div>'
     return f"""
 <p class="entrada">{t["entrada"]}</p>
 <p class="precio">{PRECIO[idioma]}</p>

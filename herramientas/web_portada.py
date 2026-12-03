@@ -27,10 +27,10 @@ T = {
         "title": "NexoControl: control VS Code from your phone, anywhere",
         "desc": "Control VS Code on your Windows PC from your phone, by voice or text, and watch it code live. Plus a personal AI agent. Free and open source.",
         "nav": [("#escenas", "What it does"), ("#vscode", "VS Code"), ("#video", "Video"), ("#install", "Install")],
-        "cta": "Install it", "cta2": "Watch the video", "star": "Star it on GitHub",
+        "cta": "Buy now", "cta2": "Watch the video", "star": "Star it on GitHub",
         "h1": "Control VS Code from your phone, from anywhere.",
         "lead": "Give VS Code on your Windows PC a task by voice or text, then watch it code live from your phone while you're out. NexoControl also brings a personal AI agent for everything else, runs on your own computer and is open source.",
-        "proof": "Free and open source. Windows 10 and 11.",
+        "proof": "Free to use at home. Pro, to reach it from anywhere: $20 to start, then $5 a month. Windows 10 and 11.",
         "nota": ["Task sent from your phone", "VS Code is coding at home", "Done: dark mode added"],
         "nota_t": "Add dark mode to the website",
         "escenas_h": "What it does",
@@ -58,9 +58,9 @@ T = {
         "inst_h": "Install it in a few minutes",
         "inst_need": "You need",
         "inst_list": ["Windows 10 or 11",
-                      "Claude Code signed in with your Claude plan. Today NexoControl works with Claude.",
+                      "A Claude account with Claude Code, the engine that Nexo runs on",
                       "A microphone, or just type"],
-        "inst_p": "Download the ZIP and right-click <b>instalar.ps1</b> &gt; Run with PowerShell. It installs whatever is missing, and the first time a page asks for your language, name and city.",
+        "inst_p": "Three steps, no technical knowledge needed:",
         "inst_guia": "Full guide",
         "priv_h": "Yours, on your PC",
         "priv": [("Your own accounts", "It uses your own AI plan and your own services. No middleman account."),
@@ -69,7 +69,7 @@ T = {
         "priv_mas": "Read the privacy page",
         "close_h": "Don't waste time while you're away.",
         "close_p": "Install NexoControl and give your PC its first task today.",
-        "pie": "NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft.",
+        "pie": "NexoControl · MIT license · An independent project. The brands and logos shown belong to their owners; VS Code is a trademark of Microsoft.",
         "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code from your phone"), ("faq.html", "FAQ"), ("about.html", "About and contact"), ("privacy.html", "Privacy"), ("code-signing.html", "Code signing policy"), ("terms.html", "Terms of use")],
         "skip": "Skip to content", "menu": "Menu",
     },
@@ -77,10 +77,10 @@ T = {
         "title": "NexoControl: controla VS Code desde el móvil",
         "desc": "Controla el VS Code de tu PC con Windows desde el móvil, por voz o escribiendo, y míralo programar en directo. Con agente de IA. Gratis y libre.",
         "nav": [("#escenas", "Qué hace"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
-        "cta": "Instalarlo", "cta2": "Ver el vídeo", "star": "Dale una estrella en GitHub",
+        "cta": "Comprar", "cta2": "Ver el vídeo", "star": "Dale una estrella en GitHub",
         "h1": "Controla VS Code desde el móvil, estés donde estés.",
         "lead": "Dale una tarea al VS Code de tu PC con la voz o escribiendo, y míralo programar en directo desde el móvil mientras estás fuera. NexoControl trae además un agente de IA para todo lo demás, funciona en tu propio ordenador y es de código abierto.",
-        "proof": "Gratis y de código abierto. Windows 10 y 11.",
+        "proof": "Gratis para usarlo en casa. Pro, para llegar desde cualquier sitio: 20 $ al empezar y 5 $ al mes. Windows 10 y 11.",
         "nota": ["Tarea enviada desde el móvil", "VS Code programa en casa", "Hecho: modo oscuro añadido"],
         "nota_t": "Añade el modo oscuro a la web",
         "escenas_h": "Qué hace",
@@ -108,9 +108,9 @@ T = {
         "inst_h": "Se instala en unos minutos",
         "inst_need": "Necesitas",
         "inst_list": ["Windows 10 u 11",
-                      "Claude Code con tu plan de Claude. Hoy NexoControl funciona con Claude.",
+                      "Una cuenta de Claude con Claude Code, el motor con el que funciona Nexo",
                       "Un micrófono, o simplemente escribir"],
-        "inst_p": "Descarga el ZIP y pulsa con el botón derecho en <b>instalar.ps1</b> &gt; Ejecutar con PowerShell. Instala lo que falte y, la primera vez, una página te pide el idioma, tu nombre y tu ciudad.",
+        "inst_p": "Tres pasos, sin saber nada de informática:",
         "inst_guia": "Guía completa",
         "priv_h": "Tuyo, en tu PC",
         "priv": [("Tus propias cuentas", "Usa tu propio plan de IA y tus servicios. Sin cuentas de intermediarios."),
@@ -119,7 +119,7 @@ T = {
         "priv_mas": "Leer la página de privacidad",
         "close_h": "No pierdas tiempo mientras estás fuera de casa.",
         "close_p": "Instala NexoControl y dale hoy la primera tarea a tu PC.",
-        "pie": "NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. Claude es una marca de Anthropic; VS Code es una marca de Microsoft.",
+        "pie": "NexoControl · Licencia MIT · Proyecto independiente. Las marcas y logos que aparecen son de sus dueños; VS Code es una marca de Microsoft.",
         "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code desde el móvil"), ("faq.html", "Preguntas frecuentes"), ("about.html", "Quiénes somos y contacto"), ("privacy.html", "Privacidad"), ("code-signing.html", "Firma de código"), ("terms.html", "Condiciones de uso")],
         "skip": "Ir al contenido", "menu": "Menú",
     },
@@ -127,10 +127,10 @@ T = {
         "title": "NexoControl: controle o VS Code pelo celular",
         "desc": "Controle o VS Code do seu PC com Windows pelo celular, por voz ou digitando, e veja programar ao vivo. Com agente de IA. Grátis e aberto.",
         "nav": [("#escenas", "O que faz"), ("#vscode", "VS Code"), ("#video", "Vídeo"), ("#install", "Instalar")],
-        "cta": "Instalar", "cta2": "Ver o vídeo", "star": "Dê uma estrela no GitHub",
+        "cta": "Comprar", "cta2": "Ver o vídeo", "star": "Dê uma estrela no GitHub",
         "h1": "Controle o VS Code pelo celular, de qualquer lugar.",
         "lead": "Dê uma tarefa ao VS Code do seu PC pela voz ou digitando, e veja ele programar ao vivo pelo celular enquanto você está fora. O NexoControl ainda traz um agente de IA para todo o resto, funciona no seu próprio computador e é de código aberto.",
-        "proof": "Grátis e de código aberto. Windows 10 e 11.",
+        "proof": "Grátis para usar em casa. Pro, para acessar de qualquer lugar: US$ 20 para começar e US$ 5 por mês. Windows 10 e 11.",
         "nota": ["Tarefa enviada do celular", "O VS Code programa em casa", "Pronto: modo escuro adicionado"],
         "nota_t": "Adicione o modo escuro ao site",
         "escenas_h": "O que faz",
@@ -158,9 +158,9 @@ T = {
         "inst_h": "Instala em poucos minutos",
         "inst_need": "Você precisa de",
         "inst_list": ["Windows 10 ou 11",
-                      "Claude Code com o seu plano do Claude. Hoje o NexoControl funciona com o Claude.",
+                      "Uma conta do Claude com o Claude Code, o motor com que o Nexo funciona",
                       "Um microfone, ou simplesmente digitar"],
-        "inst_p": "Baixe o ZIP e clique com o botão direito em <b>instalar.ps1</b> &gt; Executar com o PowerShell. Ele instala o que faltar e, na primeira vez, uma página pede o idioma, seu nome e sua cidade.",
+        "inst_p": "Três passos, sem saber nada de informática:",
         "inst_guia": "Guia completo",
         "priv_h": "Seu, no seu PC",
         "priv": [("Suas próprias contas", "Usa o seu próprio plano de IA e os seus serviços. Sem contas de intermediários."),
@@ -169,7 +169,7 @@ T = {
         "priv_mas": "Ler a página de privacidade",
         "close_h": "Não perca tempo enquanto está fora de casa.",
         "close_p": "Instale o NexoControl e dê hoje a primeira tarefa ao seu PC.",
-        "pie": "NexoControl · Licença MIT · Projeto independente, sem ligação com a Anthropic nem a Microsoft. Claude é uma marca da Anthropic; VS Code é uma marca da Microsoft.",
+        "pie": "NexoControl · Licença MIT · Projeto independente. As marcas e logos que aparecem pertencem aos seus donos; VS Code é uma marca da Microsoft.",
         "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code pelo celular"), ("faq.html", "Perguntas frequentes"), ("about.html", "Quem somos e contato"), ("privacy.html", "Privacidade"), ("code-signing.html", "Assinatura de código"), ("terms.html", "Termos de uso")],
         "skip": "Pular para o conteúdo", "menu": "Menu",
     },
@@ -180,13 +180,16 @@ EXE = f"{DOMINIO}/descargar/InstalarNexoControl.exe"
 CLIPS_REMOTO = ["A1_E01", "A1_E02", "A1_E03", "A1_E04", "A1_E05"]
 CLIPS_CREA = ["A3_E01", "A3_E02", "A3_E03", "A3_E04", "A3_E05", "A3_E06"]
 CLIPS_PERDIDO = ["A2_E03", "A2_E04", "A2_E05"]
+IAS = [("claude", "Claude"), ("openai", "ChatGPT"), ("gemini", "Gemini"), ("grok", "Grok"), ("deepseek", "DeepSeek"),
+       ("mistral", "Mistral"), ("groq", "Groq"), ("cerebras", "Cerebras"), ("openrouter", "OpenRouter"), ("nvidia", "NVIDIA"),
+       ("huggingface", "Hugging Face"), ("cloudflare", "Cloudflare")]
 NUEVO = {
     "en": {
         "remoto_h": "Work from wherever you are.",
         "remoto_p": "Your computer doesn't know you've left. It carries on with the task at home while you check in from the beach, the street or the sofa.",
         "ia_escenas": "Scenes made with AI to show where you might be.",
         "crea_h": "Ask for it out loud. It builds it.",
-        "crea_p": "With Claude Code on your PC, ask for whatever you want and it starts building it. A website for your workshop, a tool for your job or a game for your kids.",
+        "crea_p": "With Nexo on your PC, ask for whatever you want and it starts building it. A website for your workshop, a tool for your job or a game for your kids.",
         "perdido_h": "Lose your phone. Keep control.",
         "perdido_p": "Your computer stays at home, working. What you asked for gets finished anyway, even if your phone dies or goes missing.",
         "avatar_h": "Your avatar, talking for you.",
@@ -202,10 +205,16 @@ NUEVO = {
                       ("An agent for everything else", "Email, WhatsApp, websites, images and video."),
                       ("Away from home", "It reaches your PC over an encrypted connection, wherever you are."),
                       ("Phone alerts", "It lets you know when it finishes or needs you."),
-                      ("Your PC on the TV", "Share the screen and drive it from your phone.")],
+                      ("Your PC on the TV", "Share the screen and drive it from your phone."),
+                      ("Your screen on your phone", "See and drive your computer from your phone, like remote desktop, with nothing else to install."),
+                      ("Your PC's vital signs", "Temperatures, memory and disks live, with an alert if something goes wrong."),
+                      ("Alarms, reminders and lists", "Timers, your shopping list and your to-dos, by voice."),
+                      ("What you spend on AI", "The Spending tab shows what each connected service has cost you."),
+                      ("Several computers", "Each PC gets its own tab on your phone, and you can check your office computers too."),
+                      ("Safe clean-up", "It clears temporary files and empties the bin, and tells you first how much space you will free.")],
         "empezar_h": "Start today.", "empezar_p": "NexoControl. Your computer, in your pocket.",
         "descargar": "Download free for Windows", "ver_pro": "See NexoControl Pro",
-        "empezar_req": "Windows 10 and 11. Works with Claude Code and your Claude plan.",
+        "empezar_req": "Windows 10 and 11. It installs everything it needs by itself.",
         "empezar_aviso": "If Windows shows a warning when you open it, click “More info” and then “Run anyway”. It appears because the installer isn't digitally signed yet.",
         "seg_h": "Your computer. Your rules.",
         "seg_p": "Your phone reaches your PC with its own key over an encrypted connection, so nothing is left open on the internet. Your passwords stay in your browser, and it asks you before paying or sending anything.",
@@ -223,6 +232,22 @@ NUEVO = {
         "trabajo": [("We listen", "We work out what you need and why."),
                     ("We build", "We design and code with the best tools."),
                     ("We stay with you", "We launch with you and keep improving.")],
+        "ahorro_h": "What it saves you.",
+        "ahorro_p": "Less time waiting, fewer separate programs and fewer surprises.",
+        "ahorro": [("Time", "Give it the task and go. Your PC keeps working and lets you know on your phone when it finishes or needs you."),
+                   ("Separate programs", "Remote desktop, alerts, screen on the TV, alarms, lists and an AI assistant, all in one program."),
+                   ("Money on AI", "For everyday jobs it uses the free plans of several AIs, and shows you what you spend so the end of the month holds no surprises."),
+                   ("Setting up servers", "With Pro you reach your PC from outside without touching the router or configuring anything."),
+                   ("Learning to code", "Describe what you want in your own words and Nexo builds it. You don't need to know how to program."),
+                   ("Scares", "It asks you before paying, sending anything or spending credits.")],
+        "ias_h": "It works with the AIs you already know.",
+        "ias_p": "Nexo uses the best AI for each job: Claude to think and code, Gemini to read photos and screens, Groq to understand your voice instantly, and ChatGPT, Grok or DeepSeek when you want a second opinion. Many have a free plan, and the program helps you connect them.",
+        "ias_nota": "The brands and logos belong to their owners. NexoControl is not affiliated with any of these companies.",
+        "inst_pasos": ["<b>Buy Pro</b> with PayPal or a card, or start with the free version.",
+                       "<b>Download the installer</b>, a single file for Windows.",
+                       "<b>Open it</b> and follow the steps. It installs whatever is missing, and the first time it asks for your language, name and city."],
+        "inst_comprar": "Buy Pro", "inst_gratis": "Download the installer",
+        "inst_codigo": "Are you a developer? The source code is on GitHub.",
         "contacto_h": "Got a project?", "contacto_p": "Tell us about it. We'll get back to you soon.", "contacto_btn": "Write to us at",
     },
     "es": {
@@ -230,7 +255,7 @@ NUEVO = {
         "remoto_p": "Tu ordenador no sabe que te has ido. Sigue con la tarea en casa mientras tú lo miras desde la playa, la calle o el sofá.",
         "ia_escenas": "Escenas hechas con IA para mostrar dónde podrías estar.",
         "crea_h": "Pídelo con tu voz. Lo crea.",
-        "crea_p": "Con Claude Code en tu PC, le pides lo que quieras y se pone a construirlo. Una web para tu taller, una herramienta para tu trabajo o un juego para tus hijos.",
+        "crea_p": "Con Nexo en tu PC, le pides lo que quieras y se pone a construirlo. Una web para tu taller, una herramienta para tu trabajo o un juego para tus hijos.",
         "perdido_h": "Pierdes el móvil. No el control.",
         "perdido_p": "Tu ordenador sigue en casa, trabajando. Lo que le pediste se termina igual, aunque el móvil se quede sin batería o se pierda.",
         "avatar_h": "Tu avatar, hablando por ti.",
@@ -246,10 +271,16 @@ NUEVO = {
                       ("Un agente para lo demás", "Correo, WhatsApp, webs, imágenes y vídeos."),
                       ("Desde fuera de casa", "Llega a tu PC por una conexión cifrada, estés donde estés."),
                       ("Avisos al móvil", "Te avisa cuando termina o cuando te necesita."),
-                      ("Tu PC en la tele", "Comparte la pantalla y manéjala desde el móvil.")],
+                      ("Tu PC en la tele", "Comparte la pantalla y manéjala desde el móvil."),
+                      ("Tu pantalla en el móvil", "Ve y maneja el ordenador desde el móvil, como un escritorio remoto, sin instalar nada más."),
+                      ("Las constantes del PC", "Temperaturas, memoria y discos en directo, con un aviso si algo va mal."),
+                      ("Alarmas, recordatorios y listas", "Temporizadores, la lista de la compra y tus tareas, con la voz."),
+                      ("Lo que gastas en IA", "La pestaña Gastos te dice lo que llevas gastado en cada servicio conectado."),
+                      ("Varios ordenadores", "Cada PC tiene su pestaña en el móvil, y también ves los ordenadores de la oficina."),
+                      ("Limpieza segura", "Borra los temporales y vacía la papelera. Antes te dice cuánto espacio vas a liberar.")],
         "empezar_h": "Empieza hoy.", "empezar_p": "NexoControl. Tu ordenador, en tu bolsillo.",
         "descargar": "Descargar gratis para Windows", "ver_pro": "Ver NexoControl Pro",
-        "empezar_req": "Windows 10 y 11. Funciona con Claude Code y tu plan de Claude.",
+        "empezar_req": "Windows 10 y 11. Instala solo todo lo que necesita.",
         "empezar_aviso": "Si Windows te avisa al abrirlo, pulsa «Más información» y luego «Ejecutar de todas formas». Sale porque el instalador todavía no lleva firma digital.",
         "seg_h": "Tu ordenador. Tus reglas.",
         "seg_p": "El móvil entra a tu PC con su propia llave y por una conexión cifrada: nada queda abierto en internet. Tus contraseñas se quedan en tu navegador, y antes de pagar o enviar algo, te pregunta.",
@@ -267,6 +298,22 @@ NUEVO = {
         "trabajo": [("Escuchamos", "Entendemos qué necesitas y por qué."),
                     ("Construimos", "Diseñamos y programamos con las mejores herramientas."),
                     ("Acompañamos", "Lanzamos contigo y seguimos mejorando.")],
+        "ahorro_h": "Lo que te ahorras.",
+        "ahorro_p": "Menos tiempo esperando, menos programas sueltos y menos sustos.",
+        "ahorro": [("Tiempo", "Le dejas la tarea y te vas. Tu PC sigue trabajando y te avisa en el móvil cuando termina o cuando te necesita."),
+                   ("Programas sueltos", "Escritorio remoto, avisos, la pantalla en la tele, alarmas, listas y un asistente de IA, todo en un mismo programa."),
+                   ("Dinero en IA", "Para lo de cada día usa los planes gratis de varias IAs, y te enseña lo que gastas para que a fin de mes no haya sorpresas."),
+                   ("Montar servidores", "Con Pro llegas a tu PC desde fuera de casa sin tocar el router ni configurar nada."),
+                   ("Aprender a programar", "Le explicas lo que quieres con tus palabras y Nexo lo construye. No hace falta saber programar."),
+                   ("Sustos", "Te pregunta antes de pagar, de enviar algo o de gastar créditos.")],
+        "ias_h": "Se conecta con las IAs que ya conoces.",
+        "ias_p": "Nexo usa para cada trabajo la IA que mejor lo hace: Claude para pensar y programar, Gemini para leer fotos y pantallas, Groq para entender tu voz al momento, y ChatGPT, Grok o DeepSeek cuando quieres otra opinión. Muchas tienen plan gratis, y el programa te ayuda a conectarlas.",
+        "ias_nota": "Las marcas y los logos son de sus dueños. NexoControl no está afiliado a ninguna de estas empresas.",
+        "inst_pasos": ["<b>Compra Pro</b> con PayPal o con tarjeta, o empieza con la versión gratis.",
+                       "<b>Descarga el instalador</b>, un único archivo para Windows.",
+                       "<b>Ábrelo</b> y sigue los pasos. Instala lo que falte y, la primera vez, te pide el idioma, tu nombre y tu ciudad."],
+        "inst_comprar": "Comprar Pro", "inst_gratis": "Descargar el instalador",
+        "inst_codigo": "¿Eres programador? El código está en GitHub.",
         "contacto_h": "¿Tienes un proyecto?", "contacto_p": "Cuéntanoslo. Te respondemos pronto.", "contacto_btn": "Escríbenos a",
     },
     "pt": {
@@ -274,7 +321,7 @@ NUEVO = {
         "remoto_p": "Seu computador não sabe que você saiu. Ele segue com a tarefa em casa enquanto você acompanha da praia, da rua ou do sofá.",
         "ia_escenas": "Cenas criadas com IA para mostrar onde você pode estar.",
         "crea_h": "Peça com a sua voz. Ele cria.",
-        "crea_p": "Com o Claude Code no seu PC, você pede o que quiser e ele começa a construir. Um site para o seu ateliê, uma ferramenta para o seu trabalho ou um jogo para os seus filhos.",
+        "crea_p": "Com o Nexo no seu PC, você pede o que quiser e ele começa a construir. Um site para o seu ateliê, uma ferramenta para o seu trabalho ou um jogo para os seus filhos.",
         "perdido_h": "Perdeu o celular. Não o controle.",
         "perdido_p": "Seu computador continua em casa, trabalhando. O que você pediu fica pronto mesmo que o celular descarregue ou se perca.",
         "avatar_h": "Seu avatar, falando por você.",
@@ -290,10 +337,16 @@ NUEVO = {
                       ("Um agente para o resto", "E-mail, WhatsApp, sites, imagens e vídeos."),
                       ("Fora de casa", "Chega ao seu PC por uma conexão criptografada, de onde você estiver."),
                       ("Avisos no celular", "Avisa quando termina ou quando precisa de você."),
-                      ("Seu PC na TV", "Compartilhe a tela e controle pelo celular.")],
+                      ("Seu PC na TV", "Compartilhe a tela e controle pelo celular."),
+                      ("Sua tela no celular", "Veja e controle o computador pelo celular, como uma área de trabalho remota, sem instalar mais nada."),
+                      ("Os sinais vitais do PC", "Temperaturas, memória e discos ao vivo, com um aviso se algo der errado."),
+                      ("Alarmes, lembretes e listas", "Temporizadores, a lista de compras e as suas tarefas, pela voz."),
+                      ("Quanto você gasta com IA", "A aba Gastos mostra quanto você já gastou em cada serviço conectado."),
+                      ("Vários computadores", "Cada PC tem a sua aba no celular, e você também vê os computadores do escritório."),
+                      ("Limpeza segura", "Apaga os temporários e esvazia a lixeira. Antes diz quanto espaço vai liberar.")],
         "empezar_h": "Comece hoje.", "empezar_p": "NexoControl. Seu computador, no seu bolso.",
         "descargar": "Baixar grátis para Windows", "ver_pro": "Ver o NexoControl Pro",
-        "empezar_req": "Windows 10 e 11. Funciona com o Claude Code e o seu plano do Claude.",
+        "empezar_req": "Windows 10 e 11. Instala sozinho tudo o que precisa.",
         "empezar_aviso": "Se o Windows mostrar um aviso ao abrir, clique em “Mais informações” e depois em “Executar assim mesmo”. Ele aparece porque o instalador ainda não tem assinatura digital.",
         "seg_h": "Seu computador. Suas regras.",
         "seg_p": "O celular entra no seu PC com a própria chave e por uma conexão criptografada: nada fica aberto na internet. Suas senhas ficam no seu navegador, e ele pergunta antes de pagar ou enviar algo.",
@@ -311,6 +364,22 @@ NUEVO = {
         "trabajo": [("Ouvimos", "Entendemos o que você precisa e por quê."),
                     ("Construímos", "Projetamos e programamos com as melhores ferramentas."),
                     ("Acompanhamos", "Lançamos com você e seguimos melhorando.")],
+        "ahorro_h": "O que você economiza.",
+        "ahorro_p": "Menos tempo esperando, menos programas soltos e menos sustos.",
+        "ahorro": [("Tempo", "Você deixa a tarefa e sai. O PC continua trabalhando e avisa no celular quando termina ou quando precisa de você."),
+                   ("Programas soltos", "Área de trabalho remota, avisos, a tela na TV, alarmes, listas e um assistente de IA, tudo no mesmo programa."),
+                   ("Dinheiro com IA", "No dia a dia ele usa os planos grátis de várias IAs e mostra quanto você gasta, para não ter surpresa no fim do mês."),
+                   ("Montar servidores", "Com o Pro você acessa o seu PC de fora de casa sem mexer no roteador nem configurar nada."),
+                   ("Aprender a programar", "Você explica o que quer com as suas palavras e o Nexo constrói. Não precisa saber programar."),
+                   ("Sustos", "Ele pergunta antes de pagar, de enviar algo ou de gastar créditos.")],
+        "ias_h": "Conecta com as IAs que você já conhece.",
+        "ias_p": "O Nexo usa para cada trabalho a IA que faz melhor: Claude para pensar e programar, Gemini para ler fotos e telas, Groq para entender a sua voz na hora, e ChatGPT, Grok ou DeepSeek quando você quer outra opinião. Muitas têm plano grátis, e o programa ajuda você a conectar.",
+        "ias_nota": "As marcas e os logos pertencem aos seus donos. O NexoControl não é afiliado a nenhuma dessas empresas.",
+        "inst_pasos": ["<b>Compre o Pro</b> com PayPal ou cartão, ou comece com a versão grátis.",
+                       "<b>Baixe o instalador</b>, um único arquivo para Windows.",
+                       "<b>Abra</b> e siga os passos. Ele instala o que faltar e, na primeira vez, pede o idioma, seu nome e sua cidade."],
+        "inst_comprar": "Comprar o Pro", "inst_gratis": "Baixar o instalador",
+        "inst_codigo": "Você é programador? O código está no GitHub.",
         "contacto_h": "Tem um projeto?", "contacto_p": "Conte para a gente. Respondemos logo.", "contacto_btn": "Escreva para",
     },
 }
@@ -528,10 +597,19 @@ h3.sub { font-size: clamp(26px, 2.6vw, 36px); margin: 0 0 28px; }
 #seguridad .foto { justify-self: center; width: min(100%, 380px); }
 #seguridad .foto img { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85); }
 #contacto { min-height: auto; padding-bottom: 40px; }
+ul.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+ul.logos li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 128px; padding: 20px 10px;
+  border: 1px solid var(--borde); border-radius: 18px; background: rgba(15, 42, 54, .45); color: var(--niebla); font-size: 15px; text-align: center;
+  transition: transform .25s var(--sale), border-color .2s, color .2s; }
+ul.logos li:hover { transform: translateY(-2px); border-color: var(--hielo); color: #fff; }
+ul.logos svg { width: 40px; height: 40px; fill: currentColor; }
+ol.pasos { margin: 0 0 26px; padding-left: 22px; display: grid; gap: 12px; }
+ol.pasos b { color: #fff; font-weight: 600; }
 @media (max-width: 900px) {
   .clips { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; max-width: none; margin: 0 calc(-1 * var(--lado)); padding: 0 var(--lado) 8px; }
   .clip { flex: 0 0 min(62vw, 260px); scroll-snap-align: start; }
   .cuatro { grid-template-columns: 1fr 1fr; gap: 22px; }
+  ul.logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) { .cuatro { grid-template-columns: 1fr; } }
 """
@@ -612,6 +690,15 @@ def e(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+def svg_logo(ruta: Path) -> str:
+    """El SVG de un logo, en línea (así toma el color del texto), sin tamaño fijo, título ni estilos."""
+    import re
+    t = ruta.read_text(encoding="utf-8")
+    t = re.sub(r"<title>.*?</title>", "", t, flags=re.S)
+    t = re.sub(r'\s(width|height|style|role)="[^"]*"', "", t)
+    return t.replace("<svg", '<svg aria-hidden="true" focusable="false"', 1).strip()
+
+
 def _clips(nombres: list, m: str) -> str:
     return "".join(f'<div class="clip"><video data-bucle muted loop playsinline preload="none" poster="{m}{n}-480.webp" aria-hidden="true">'
                    f'<source src="{m}{n}.webm" type="video/webm"><source src="{m}{n}.mp4" type="video/mp4"></video></div>' for n in nombres)
@@ -635,6 +722,28 @@ def secciones_nuevas(idioma: str, raiz: str) -> dict:
       <p class="intro">{e(t[clave + "_p"])}</p>
       <div class="clips" style="--n: {len(clips)}">{_clips(clips, m)}</div>
       <p class="nota-ia">{e(t["ia_escenas"])}</p>
+    </div>
+  </section>
+
+"""
+    aho = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["ahorro"])
+    x["ahorro"] = f"""  <section class="bloque" id="ahorro" aria-labelledby="h-ah">
+    <div class="wrap">
+      <h2 id="h-ah">{e(t["ahorro_h"])}</h2>
+      <p class="intro">{e(t["ahorro_p"])}</p>
+      <div class="tres cajas">{aho}</div>
+    </div>
+  </section>
+
+"""
+    carpeta = Path(__file__).resolve().parent.parent / "docs" / "img" / "ias"
+    logos = "".join(f'<li>{svg_logo(carpeta / (f + ".svg"))}<span>{e(n)}</span></li>' for f, n in IAS)
+    x["ias"] = f"""  <section class="bloque" id="ias" aria-labelledby="h-ia">
+    <div class="wrap">
+      <h2 id="h-ia">{e(t["ias_h"])}</h2>
+      <p class="intro">{e(t["ias_p"])}</p>
+      <ul class="logos">{logos}</ul>
+      <p class="nota-ia">{e(t["ias_nota"])}</p>
     </div>
   </section>
 
@@ -766,7 +875,7 @@ def pagina(idioma: str) -> str:
     <nav class="enlaces" aria-label="{e(t["menu"])}">{nav}</nav>
     <div class="derecha">
       <span class="idiomas">{selector}</span>
-      <a class="btn lleno chico" href="#install">{e(t["cta"])}</a>
+      <a class="btn lleno chico" href="pro.html#pago">{e(t["cta"])}</a>
     </div>
   </div>
 </header>
@@ -777,7 +886,7 @@ def pagina(idioma: str) -> str:
       <div data-entra>
         <h1 id="h1">{e(t["h1"])}</h1>
         <p class="lead">{e(t["lead"])}</p>
-        <div class="acciones"><a class="btn lleno" href="#install">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
+        <div class="acciones"><a class="btn lleno" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
         <p class="prueba">{e(t["proof"])}</p>
       </div>
       <div class="arte" role="img" aria-label="{e(t["vs_alt"])}">
@@ -824,7 +933,7 @@ def pagina(idioma: str) -> str:
     </div>
   </section>
 
-{x["remoto"]}{x["crea"]}{x["avatar"]}{x["perdido"]}{x["funciones"]}  <section class="bloque" id="video" aria-labelledby="h-vid">
+{x["remoto"]}{x["crea"]}{x["avatar"]}{x["perdido"]}{x["funciones"]}{x["ahorro"]}{x["ias"]}  <section class="bloque" id="video" aria-labelledby="h-vid">
     <div class="wrap dos">
       <div>
         <h2 id="h-vid">{e(t["vid_h"])}</h2>
@@ -844,15 +953,13 @@ def pagina(idioma: str) -> str:
         <h2 id="h-in">{e(t["inst_h"])}</h2>
         <p>{e(t["inst_need"])}:</p>
         <ul>{inst}</ul>
-        <p>{t["inst_p"]} <a href="{REPO}/blob/main/docs/INSTALL.md">{e(t["inst_guia"])}</a>.</p>
       </div>
-<pre><code>git clone {REPO}.git
-cd nexo-control
-py -3.12 -m venv .venv
-.venv{BS}Scripts{BS}python -m pip install -r requirements.txt
-<span class="com"># {"speech model" if idioma == "en" else "modelo de voz"}: en, es, pt</span>
-.venv{BS}Scripts{BS}python herramientas{BS}descargar_modelos.py {idioma}
-.venv{BS}Scripts{BS}pythonw iniciar.pyw</code></pre>
+      <div>
+        <p>{e(t["inst_p"])}</p>
+        <ol class="pasos">{"".join(f"<li>{x}</li>" for x in t["inst_pasos"])}</ol>
+        <div class="acciones"><a class="btn lleno" href="pro.html#pago">{e(t["inst_comprar"])}</a><a class="btn" href="{EXE}">{e(t["inst_gratis"])}</a></div>
+        <p class="prueba">{e(t["empezar_aviso"])}</p>
+        <p class="prueba"><a href="{REPO}" rel="noopener">{e(t["inst_codigo"])}</a></p>
     </div>
   </section>
 
@@ -868,7 +975,7 @@ py -3.12 -m venv .venv
     <div class="wrap">
       <h2 id="h-ci">{e(t["close_h"])}</h2>
       <p>{e(t["close_p"])}</p>
-      <div class="acciones"><a class="btn lleno" href="#install">{e(t["cta"])}</a><a class="btn" href="{REPO}" rel="noopener">★ {e(t["star"])}</a></div>
+      <div class="acciones"><a class="btn lleno" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="{EXE}">{e(t["inst_gratis"])}</a></div>
     </div>
   </section>
 </main>
