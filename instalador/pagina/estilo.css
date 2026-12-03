@@ -61,6 +61,11 @@ button:focus-visible { outline: 2px solid var(--hielo); outline-offset: 3px; }
 .logo-grande { width: clamp(56px, 11vh, 84px); height: clamp(56px, 11vh, 84px); margin-bottom: clamp(14px, 3.4vh, 26px); border-radius: 22px; filter: drop-shadow(0 0 22px rgba(127, 231, 242, .35)); }
 h1 { margin: 0 0 clamp(10px, 2vh, 16px); font-size: clamp(27px, 5.2vh, 40px); line-height: 1.12; font-weight: 600; color: #fff; max-width: 15em; letter-spacing: -.01em; }
 .texto { margin: 0 0 clamp(16px, 3.6vh, 28px); font-size: clamp(15px, 2.4vh, 18px); line-height: 1.55; color: var(--niebla); max-width: 32em; }
+.privacidad { margin: -6px 0 clamp(14px, 2.6vh, 22px); padding: 10px 14px; border: 1px solid var(--hielo-suave); border-radius: 10px;
+  font-size: clamp(12px, 1.8vh, 14px); color: var(--niebla); display: grid; gap: 6px; }
+.privacidad p { margin: 0; }
+.privacidad label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.privacidad .enlace { justify-self: start; background: none; border: 0; padding: 0; color: var(--hielo); text-decoration: underline; cursor: pointer; font: inherit; }
 .lista { list-style: none; margin: -4px 0 clamp(18px, 3.8vh, 30px); padding: 0; display: grid; gap: clamp(8px, 1.6vh, 12px); }
 .lista li { display: flex; gap: 12px; align-items: center; font-size: clamp(14px, 2.1vh, 16px); color: var(--niebla); }
 .lista li::before { content: ""; width: 20px; height: 20px; flex: none; border-radius: 50%; border: 1px solid var(--hielo-suave);

@@ -43,3 +43,13 @@ def test_activar_con_clave_mala_devuelve_el_error(monkeypatch):
 
     monkeypatch.setattr(pro, "activar", activar)
     assert principal.licencia_activar({}, "I-MALA") == {"error": "Esa clave no está pagada"}
+
+
+def test_datos_anonimos_se_leen_del_instalador_y_se_cambian_en_config(tmp_path):
+    (tmp_path / "privacidad.json").write_text('{"datos_anonimos": false}', encoding="utf-8")
+    cfg = config.cargar(tmp_path / "config.json")
+    assert cfg["datos_anonimos"] is False
+    assert principal.datos_anonimos(cfg, True, ruta=tmp_path / "config.json") is True
+    assert json.loads((tmp_path / "config.json").read_text(encoding="utf-8"))["datos_anonimos"] is True
+    assert config.cargar(tmp_path / "config.json")["datos_anonimos"] is True  # config.json manda sobre el instalador
+    assert principal.datos_anonimos(cfg) is True

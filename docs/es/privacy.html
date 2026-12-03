@@ -89,7 +89,8 @@ contestarte y no lo compartimos.</li>
 </ul>
 <h2>El programa</h2>
 <p>NexoControl funciona en tu PC. Quienes lo hacemos nunca recibimos tu voz, tus archivos, tus conversaciones ni tus
-claves. No envía estadísticas de uso. Tu configuración y tus claves se guardan en tu carpeta de usuario de Windows.</p>
+claves. Solo manda a nuestro servidor los datos anónimos que se explican abajo, y puedes apagarlos. Tu configuración y
+tus claves se guardan en tu carpeta de usuario de Windows.</p>
 <p>Algunas funciones necesitan un servicio de fuera. Cada una solo actúa si la usas, y va directa de tu PC a ese servicio
 con tu propia cuenta:</p>
 <ul>
@@ -104,13 +105,22 @@ Microsoft.</li>
 servidor de otra persona en medio.</li>
 <li><b>Imágenes y vídeos con IA.</b> Si los usas, lo que pides va al servicio que elijas (por ejemplo KIE, fal.ai, Runway
 o Higgsfield). Siempre te dice antes lo que cuesta y espera a tu sí.</li>
+<li><b>Nuestro servidor (datos anónimos).</b> Cada pocos minutos el programa manda a nuestro servidor un número de
+instalación al azar que no va unido a ti, la versión, la versión de Windows, el idioma y cuántas veces se ha usado cada
+función (solo cuentas). También manda los errores, quitando los datos personales, y una línea de resumen de cada caso que
+atiende el asistente técnico, nunca la conversación. Puedes apagarlo al instalar o después en Servicios &gt; Versión. Con
+Pro se siguen mandando el número de instalación, la versión y tu clave de Pro para comprobar la licencia.</li>
+<li><b>Actualizaciones.</b> Cada pocas horas el programa pregunta a getnexocontrol.com si hay una versión nueva. No se
+manda nada tuyo. Las actualizaciones van firmadas y solo se instalan cuando pulsas Actualizar.</li>
+<li><b>Pro.</b> Con Pro, el móvil llega a tu PC a través de nuestro servidor, por HTTPS.</li>
 <li><b>Descargas.</b> Al instalarlo, los modelos de voz se descargan de Hugging Face.</li>
 </ul>
 <h2>Tus derechos</h2>
-<p>Como no guardamos datos tuyos, no hay nada que exportar ni borrar por nuestra parte. Para quitar todo lo que guardó el
+<p>Solo guardamos el número de instalación al azar con sus cuentas anónimas y, con Pro, tu número de suscripción de
+PayPal. Para que los borremos, escríbenos. Para quitar todo lo que guardó el
 programa, ejecuta <code>desinstalar.ps1</code> y borra la carpeta de NexoControl y <code>%USERPROFILE%\.jarvis</code>.
 Para cualquier duda, escribe a <a href="mailto:hola@getnexocontrol.com">hola@getnexocontrol.com</a>.</p>
-      <p class="fecha">Última actualización: 30 de noviembre de 2026</p>
+      <p class="fecha">Última actualización: 3 de diciembre de 2026</p>
       <a class="volver" href="./">Volver a la portada</a>
     </article>
   </main>
@@ -118,7 +128,7 @@ Para cualquier duda, escribe a <a href="mailto:hola@getnexocontrol.com">hola@get
 <footer>
   <div class="envoltura">
     <span>NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. Claude es una marca de Anthropic; VS Code es una marca de Microsoft.</span>
-    <nav aria-label="Sobre el proyecto y legal"><a href="pro.html">NexoControl Pro</a><a href="guia-vscode-movil.html">VS Code desde el móvil</a><a href="faq.html">Preguntas frecuentes</a><a href="about.html">Quiénes somos y contacto</a><a href="privacy.html" aria-current="page">Privacidad</a><a href="terms.html">Condiciones de uso</a></nav>
+    <nav aria-label="Sobre el proyecto y legal"><a href="pro.html">NexoControl Pro</a><a href="guia-vscode-movil.html">VS Code desde el móvil</a><a href="faq.html">Preguntas frecuentes</a><a href="about.html">Quiénes somos y contacto</a><a href="privacy.html" aria-current="page">Privacidad</a><a href="code-signing.html">Firma de código</a><a href="terms.html">Condiciones de uso</a></nav>
     <nav aria-label="Redes"><a href="https://github.com/nexo-control/nexo-control" rel="me noopener" target="_blank">GitHub</a> <a href="https://www.instagram.com/vsnexocontrol/" rel="me noopener" target="_blank">Instagram</a> <a href="https://www.youtube.com/@getnexocontrol" rel="me noopener" target="_blank">YouTube</a> <a href="https://x.com/getnexocontrol" rel="me noopener" target="_blank">X</a> <a href="https://bsky.app/profile/getnexocontrol.com" rel="me noopener" target="_blank">Bluesky</a> <a href="https://www.facebook.com/people/NexoControl/61597019523471/" rel="me noopener" target="_blank">Facebook</a></nav>
   </div>
 </footer>

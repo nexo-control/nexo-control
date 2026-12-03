@@ -6,6 +6,8 @@ Dos puertas:
 """
 import asyncio
 import logging
+import json
+from pathlib import Path
 import threading
 
 from aiohttp import web
@@ -135,6 +137,7 @@ async def principal() -> None:
             licencia=lambda: licencia_estado(cfg), activar_licencia=lambda clave: licencia_activar(cfg, clave, el_soporte),
             actualizador=__import__("nexo.actualizar", fromlist=["Actualizador"]).Actualizador(
                 cfg, carpeta=config.CARPETA, datos=config.DATOS),
+            privacidad=lambda valor: datos_anonimos(cfg, valor),
             copias=__import__("nexo.copia_seguridad", fromlist=["carpeta_copias"]).carpeta_copias(),
             ia=__import__("nexo.ia", fromlist=["Asistente"]).Asistente(
                 pantalla, __import__("nexo.abrir", fromlist=["abrir"]), config.DATOS / "ia", rapida=app["rapida"],
@@ -165,6 +168,20 @@ async def principal() -> None:
     finally:
         for c in corredores:
             await c.cleanup()
+
+
+def datos_anonimos(cfg: dict, valor: bool | None = None, ruta=None) -> bool:
+    """Lee o cambia si van los datos anónimos al servidor de NexoControl (se guarda en config.json y vale al momento)."""
+    if valor is not None:
+        ruta = Path(ruta or config.CARPETA / "config.json")
+        try:
+            datos = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+        except ValueError:
+            datos = {}
+        datos["datos_anonimos"] = bool(valor)
+        ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+        cfg["datos_anonimos"] = bool(valor)
+    return cfg.get("datos_anonimos", True) is not False
 
 
 def licencia_estado(cfg: dict) -> dict:

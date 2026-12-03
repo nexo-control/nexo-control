@@ -85,9 +85,17 @@ class Api:
         self._claude.mejorar_plan()
 
     # ---- paso 5: el programa NexoControl ----
-    def control_empezar(self, idioma: str) -> dict:
+    PRIVACIDAD = {"en": "https://getnexocontrol.com/privacy.html", "es": "https://getnexocontrol.com/es/privacy.html",
+                  "pt": "https://getnexocontrol.com/pt/privacy.html"}
+
+    def abrir_privacidad(self, idioma: str) -> bool:
+        import webbrowser
+        return bool(webbrowser.open(self.PRIVACIDAD.get(idioma, self.PRIVACIDAD["en"])))
+
+    def control_empezar(self, idioma: str, datos_anonimos: bool = True) -> dict:
         if self._control is None:
-            self._control = control.PasoControl(idioma=idioma if idioma in ("es", "en", "pt") else "en")
+            self._control = control.PasoControl(idioma=idioma if idioma in ("es", "en", "pt") else "en",
+                                                datos_anonimos=datos_anonimos is not False)
         e = self._control.estado()
         if not (e["terminado"] and not e["error"]):
             self._control.empezar()  # si ya está corriendo no hace nada; si falló, vuelve a intentarlo

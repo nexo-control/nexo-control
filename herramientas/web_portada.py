@@ -70,7 +70,7 @@ T = {
         "close_h": "Don't waste time while you're away.",
         "close_p": "Install NexoControl and give your PC its first task today.",
         "pie": "NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft.",
-        "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code from your phone"), ("faq.html", "FAQ"), ("about.html", "About and contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms of use")],
+        "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code from your phone"), ("faq.html", "FAQ"), ("about.html", "About and contact"), ("privacy.html", "Privacy"), ("code-signing.html", "Code signing policy"), ("terms.html", "Terms of use")],
         "skip": "Skip to content", "menu": "Menu",
     },
     "es": {
@@ -120,7 +120,7 @@ T = {
         "close_h": "No pierdas tiempo mientras estás fuera de casa.",
         "close_p": "Instala NexoControl y dale hoy la primera tarea a tu PC.",
         "pie": "NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. Claude es una marca de Anthropic; VS Code es una marca de Microsoft.",
-        "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code desde el móvil"), ("faq.html", "Preguntas frecuentes"), ("about.html", "Quiénes somos y contacto"), ("privacy.html", "Privacidad"), ("terms.html", "Condiciones de uso")],
+        "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code desde el móvil"), ("faq.html", "Preguntas frecuentes"), ("about.html", "Quiénes somos y contacto"), ("privacy.html", "Privacidad"), ("code-signing.html", "Firma de código"), ("terms.html", "Condiciones de uso")],
         "skip": "Ir al contenido", "menu": "Menú",
     },
     "pt": {
@@ -170,7 +170,7 @@ T = {
         "close_h": "Não perca tempo enquanto está fora de casa.",
         "close_p": "Instale o NexoControl e dê hoje a primeira tarefa ao seu PC.",
         "pie": "NexoControl · Licença MIT · Projeto independente, sem ligação com a Anthropic nem a Microsoft. Claude é uma marca da Anthropic; VS Code é uma marca da Microsoft.",
-        "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code pelo celular"), ("faq.html", "Perguntas frequentes"), ("about.html", "Quem somos e contato"), ("privacy.html", "Privacidade"), ("terms.html", "Termos de uso")],
+        "legal": [("pro.html", "NexoControl Pro"), ("guia-vscode-movil.html", "VS Code pelo celular"), ("faq.html", "Perguntas frequentes"), ("about.html", "Quem somos e contato"), ("privacy.html", "Privacidade"), ("code-signing.html", "Assinatura de código"), ("terms.html", "Termos de uso")],
         "skip": "Pular para o conteúdo", "menu": "Menu",
     },
 }

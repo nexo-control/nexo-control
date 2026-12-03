@@ -126,7 +126,7 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
                     enlace: Callable[[], str | None] | None = None,
                     licencia: Callable[[], dict] | None = None,
                     activar_licencia: Callable[[str], dict] | None = None,
-                    actualizador=None) -> web.Application:
+                    actualizador=None, privacidad: Callable[[bool | None], bool] | None = None) -> web.Application:
     carpeta_web = Path(carpeta_web)
     firma = _firma(llave)
     fallos: dict = {}
@@ -379,6 +379,21 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
             raise web.HTTPNotFound()
         forzar = request.query.get("mirar") == "1"
         return web.json_response(await asyncio.get_running_loop().run_in_executor(None, actualizador.comprobar, forzar))
+
+    async def privacidad_(request: web.Request) -> web.Response:
+        """Datos anónimos al servidor de NexoControl: GET dice si van; POST {"datos_anonimos": bool} lo cambia."""
+        solo_este_pc(request)
+        if not privacidad:
+            raise web.HTTPNotFound()
+        if request.method == "POST":
+            try:
+                valor = (await request.json()).get("datos_anonimos")
+            except (ValueError, AttributeError):
+                raise web.HTTPBadRequest()
+            if not isinstance(valor, bool):
+                raise web.HTTPBadRequest()
+            return web.json_response({"datos_anonimos": privacidad(valor)})
+        return web.json_response({"datos_anonimos": privacidad(None)})
 
     async def actualizacion_instalar(request: web.Request) -> web.Response:
         """Instala la versión nueva (firmada) y, si va bien, Nexo se reinicia solo a los pocos segundos."""
@@ -1020,6 +1035,8 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
     app.router.add_post("/licencia/activar", licencia_activar)
     app.router.add_get("/actualizacion", actualizacion)
     app.router.add_post("/actualizacion/instalar", actualizacion_instalar)
+    app.router.add_get("/privacidad", privacidad_)
+    app.router.add_post("/privacidad", privacidad_)
     app.router.add_get("/entrar", entrar)
     app.router.add_post("/vincular", vincular)
     app.router.add_get("/", pagina)

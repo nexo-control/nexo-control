@@ -89,7 +89,8 @@ and do not share it.</li>
 </ul>
 <h2>The program</h2>
 <p>NexoControl runs on your PC. We, the people who make it, never receive your voice, your files, your conversations or
-your keys. It has no telemetry. Your settings and keys are stored in your Windows user folder.</p>
+your keys. It only sends our server the anonymous data explained below, and you can turn that off. Your settings and keys
+are stored in your Windows user folder.</p>
 <p>Some features need an outside service. Each one only works if you use it, and it goes straight from your PC to that
 service, with your own account:</p>
 <ul>
@@ -104,13 +105,22 @@ service.</li>
 the middle.</li>
 <li><b>AI images and videos.</b> If you use them, your prompt goes to the service you chose (for example KIE, fal.ai,
 Runway or Higgsfield). It always tells you the cost and waits for your yes.</li>
+<li><b>Our server (anonymous data).</b> Every few minutes the program sends our server a random installation number
+that is not linked to you, the version, your Windows version, the language and how many times each feature was used (only
+counts). It also sends error messages with personal data removed, and a one-line summary of each case handled by the
+support assistant, never the conversation. You can turn this off when installing or later in Services &gt; Version. With
+Pro, the installation number, the version and your Pro key are still sent to check your licence.</li>
+<li><b>Updates.</b> Every few hours the program asks getnexocontrol.com whether there is a new version. Nothing about you
+is sent. Updates are signed and are only installed when you press Update.</li>
+<li><b>Pro.</b> With Pro, your phone reaches your PC through our server, over HTTPS.</li>
 <li><b>Downloads.</b> During installation, speech and voice models are downloaded from Hugging Face.</li>
 </ul>
 <h2>Your rights</h2>
-<p>Because we hold no data about you, there is nothing for us to export or delete. To remove everything the program
+<p>We only hold the random installation number with its anonymous counts and, with Pro, your PayPal subscription
+number. To have them deleted, write to us. To remove everything the program
 stored, run <code>desinstalar.ps1</code> and delete the NexoControl folder and <code>%USERPROFILE%\.jarvis</code>. For
 any question, write to <a href="mailto:hola@getnexocontrol.com">hola@getnexocontrol.com</a>.</p>
-      <p class="fecha">Last updated: 30 November 2026</p>
+      <p class="fecha">Last updated: 3 December 2026</p>
       <a class="volver" href="./">Back to the home page</a>
     </article>
   </main>
@@ -118,7 +128,7 @@ any question, write to <a href="mailto:hola@getnexocontrol.com">hola@getnexocont
 <footer>
   <div class="envoltura">
     <span>NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft.</span>
-    <nav aria-label="About and legal"><a href="pro.html">NexoControl Pro</a><a href="guia-vscode-movil.html">VS Code from your phone</a><a href="faq.html">FAQ</a><a href="about.html">About and contact</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms of use</a></nav>
+    <nav aria-label="About and legal"><a href="pro.html">NexoControl Pro</a><a href="guia-vscode-movil.html">VS Code from your phone</a><a href="faq.html">FAQ</a><a href="about.html">About and contact</a><a href="privacy.html" aria-current="page">Privacy</a><a href="code-signing.html">Code signing policy</a><a href="terms.html">Terms of use</a></nav>
     <nav aria-label="Redes"><a href="https://github.com/nexo-control/nexo-control" rel="me noopener" target="_blank">GitHub</a> <a href="https://www.instagram.com/vsnexocontrol/" rel="me noopener" target="_blank">Instagram</a> <a href="https://www.youtube.com/@getnexocontrol" rel="me noopener" target="_blank">YouTube</a> <a href="https://x.com/getnexocontrol" rel="me noopener" target="_blank">X</a> <a href="https://bsky.app/profile/getnexocontrol.com" rel="me noopener" target="_blank">Bluesky</a> <a href="https://www.facebook.com/people/NexoControl/61597019523471/" rel="me noopener" target="_blank">Facebook</a></nav>
   </div>
 </footer>

@@ -7,6 +7,7 @@
 3. Deja Nexo en marcha, escondido junto al reloj (iniciar.pyw --oculto).
 """
 import os
+import json
 import subprocess
 import sys
 import threading
@@ -35,7 +36,9 @@ def _lanzar(orden):
 
 
 class PasoControl:
-    def __init__(self, destino=None, zip_programa=None, idioma="en", leer_lineas=_leer_lineas, lanzar=_lanzar):
+    def __init__(self, destino=None, zip_programa=None, idioma="en", leer_lineas=_leer_lineas, lanzar=_lanzar,
+                 datos_anonimos: bool = True):
+        self.datos_anonimos = bool(datos_anonimos)
         self.destino = Path(destino or destino_por_defecto())
         self._zip = Path(zip_programa or BASE / "programa.zip")
         self.idioma, self._leer_lineas, self._lanzar = idioma, leer_lineas, lanzar
@@ -69,6 +72,7 @@ class PasoControl:
         try:
             self._poner("copiar", "instalando")
             self._copiar()
+            (self.destino / "privacidad.json").write_text(json.dumps({"datos_anonimos": self.datos_anonimos}), encoding="utf-8")
             self._poner("copiar", "hecho")
         except (OSError, ValueError, zipfile.BadZipFile) as e:
             self._fin("copiar", str(e))

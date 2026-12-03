@@ -78,6 +78,7 @@
     permiso(t) {
       return [el("h1", { text: t.titulo }), el("p", { class: "texto", text: t.texto }),
         el("ul", { class: "lista" }, ...t.lista.map((x) => el("li", { text: x }))),
+        privacidad(t),
         el("div", { class: "acciones" },
           el("button", { class: "boton principal", type: "button", text: t.boton, onclick: () => ir("analisis") }),
           el("button", { class: "boton", type: "button", text: t.no, onclick: () => ir("bienvenida") })),
@@ -183,7 +184,7 @@
     const a = api();
     if (!a || ctlVigilando) return;
     ctlVigilando = true;
-    ctl = await a.control_empezar(idioma);
+    ctl = await a.control_empezar(idioma, datosAnonimos);
     if (pantalla === "control") ir("control", true);
     let antes = null;
     while (true) {
@@ -263,6 +264,15 @@
       r.normas ? chip(R.normas, "tiene") : null,
       p.ya_tiene.length ? chip(formato(R.ya, { n: p.ya_tiene.length }), "tiene") : null,
       chip(total ? formato(R.anado, { n: total }) : R.nada, total ? "anade" : "tiene"));
+  }
+  let datosAnonimos = true;  // datos anónimos al servidor de NexoControl (se pueden apagar aquí o luego en Servicios)
+  function privacidad(t) {
+    const c = el("input", { type: "checkbox", id: "cb-anonimos" });
+    c.checked = datosAnonimos; c.onchange = () => { datosAnonimos = c.checked; };
+    const enlace = el("button", { class: "enlace", type: "button", text: t.privacidad_enlace,
+      onclick: () => { try { if (a) a.abrir_privacidad(idioma); } catch (e) { /* nada */ } } });
+    return el("div", { class: "privacidad" }, el("p", { text: t.privacidad }),
+      el("label", { for: "cb-anonimos" }, c, el("span", { text: t.privacidad_casilla })), enlace);
   }
   function casilla(id, nombre, para, chapa, marcada, cambiar) {
     const c = el("input", { type: "checkbox", id: `cb-${id}`, disabled: chapa ? "" : null });

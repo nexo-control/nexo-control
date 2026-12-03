@@ -81,3 +81,13 @@ def test_el_zip_no_se_sale_de_la_carpeta(tmp_path):
     p = control.PasoControl(destino=tmp_path / "NC", zip_programa=z, idioma="es", leer_lineas=Lineas([]), lanzar=lambda o: None)
     p.hacer()
     assert not (tmp_path / "fuera.txt").exists() and p.estado()["fases"]["copiar"] == "fallo"
+
+
+def test_deja_la_eleccion_de_los_datos_anonimos_para_el_programa(tmp_path):
+    import json
+    for elegido in (True, False):
+        destino = tmp_path / f"NC-{elegido}"
+        p = control.PasoControl(destino=destino, zip_programa=zip_programa(tmp_path), idioma="es",
+                                leer_lineas=Lineas(["@@terminado"]), lanzar=lambda o: None, datos_anonimos=elegido)
+        p.hacer()
+        assert json.loads((destino / "privacidad.json").read_text(encoding="utf-8")) == {"datos_anonimos": elegido}

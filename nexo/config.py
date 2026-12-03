@@ -53,6 +53,8 @@ POR_DEFECTO = {
     # Lo que cuesta Pro (se enseña en la pantalla de licencia; lo que se cobra lo decide el plan de PayPal)
     "pro_precio": {"alta": 20, "mes": 5, "moneda": "USD"},
     "pro_web": "https://getnexocontrol.com",
+    # Estadísticas de uso anónimas, errores y reportes del asistente al servidor de NexoControl (se pueden apagar)
+    "datos_anonimos": True,
     # Actualizaciones firmadas: dónde mira y la llave pública que tiene que firmarlas (herramientas/publicar_version.py)
     "actualizaciones_url": "https://getnexocontrol.com/actualizaciones/ultima.json",
     "actualizaciones_clave": "5+PtIq5Z2NoVGz/Eji9pJa7dcF2V5/XZ4Xdjhbytt9I=",
@@ -115,6 +117,10 @@ def cargar(ruta: Path | None = None) -> dict:
     ruta = Path(ruta) if ruta else CARPETA / "config.json"
     cfg = copy.deepcopy(POR_DEFECTO)
     cfg["idioma"] = idioma_instalacion(ruta.parent) or cfg["idioma"]
+    try:  # lo que eligió en el instalador sobre los datos anónimos (config.json manda si lo cambia después)
+        cfg["datos_anonimos"] = json.loads((ruta.parent / "privacidad.json").read_text(encoding="utf-8"))["datos_anonimos"] is not False
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
     try:
         texto = ruta.read_text(encoding="utf-8")
     except OSError:

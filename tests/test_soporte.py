@@ -133,3 +133,25 @@ def test_estado_guardado_es_json_legible(tmp_path):
     _soporte(tmp_path, Servidor({"licencia": "active"})).latido()
     d = json.loads((tmp_path / "soporte.json").read_text(encoding="utf-8"))
     assert d["licencia"] == "active" and d["momento"] > 0
+
+
+def test_sin_datos_anonimos_y_sin_pro_no_sale_nada(tmp_path):
+    srv = Servidor({"licencia": "active"})
+    s = _soporte(tmp_path, srv, licencia="", datos_anonimos=False)
+    s.contar("voz")
+    assert s.latido() == {}
+    s.error("algo falló")
+    s.reportar({"caso": "c1", "tema": "voz", "tipo": "duda", "resuelto": True, "resumen": "x"})
+    assert srv.pedidas == []
+
+
+def test_sin_datos_anonimos_con_pro_solo_lo_justo_para_la_licencia(tmp_path):
+    srv = Servidor({"licencia": "active"})
+    s = _soporte(tmp_path, srv, datos_anonimos=False)
+    s.contar("voz")
+    s.latido()
+    s.error("algo falló")
+    assert len(srv.pedidas) == 1
+    _, url, d = srv.pedidas[0]
+    assert url.endswith("/latido") and set(d) == {"instalacion", "clave", "version"}
+    assert s.licencia() == "active"

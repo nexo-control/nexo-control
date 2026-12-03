@@ -76,6 +76,22 @@ and your folders. Everything can be changed later.
 
 ![First-run setup](docs/img/setup.png)
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Status: the application to the SignPath Foundation programme is under review. Until it is accepted, the installer is not
+signed yet and Windows SmartScreen may show a warning.
+
+- Only the installer built from this repository by GitHub Actions, from a tagged release, is sent for signing.
+- Committers and reviewers: [members of the nexo-control organisation](https://github.com/orgs/nexo-control/people).
+- Approvers: [owners of the nexo-control organisation](https://github.com/orgs/nexo-control/people). Every signing request is approved by hand.
+- Everyone with access to the repository or to signing uses multi-factor authentication.
+
+Privacy: apart from what it needs to do what you ask, the program sends our server an anonymous status message and
+error reports, never your conversations, files or voice. Both can be turned off while installing and in the program. Details: [privacy policy](https://getnexocontrol.com/privacy.html). Full page:
+[getnexocontrol.com/code-signing.html](https://getnexocontrol.com/code-signing.html).
+
 ## Privacy
 
 - It runs on your PC. Your voice is transcribed locally.

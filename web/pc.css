@@ -256,6 +256,7 @@ body.modo-pc { font-size: 12.5px; padding-bottom: 0; }
 .licencia .lic-dominio { font-family: monospace; word-break: break-all; }
 .licencia .lic-suscribirse { display: inline-block; text-decoration: none; color: inherit; }
 .licencia .lic-fila { display: flex; gap: 8px; }
+.ver-privacidad { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: .9em; cursor: pointer; }
 .licencia .lic-fila input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; background: transparent; color: inherit;
   border: 1px solid var(--hielo-suave, #2a5b63); border-radius: 3px 12px 3px 12px; }
 .modo-pc .g-caja .pc-lista { margin: 0; }

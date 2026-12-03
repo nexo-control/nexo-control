@@ -16,21 +16,21 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 DOMINIO = "https://getnexocontrol.com"
 CORREO = "hola@getnexocontrol.com"
 REPO = "https://github.com/nexo-control/nexo-control"
-FECHA = {"en": "30 November 2026", "es": "30 de noviembre de 2026", "pt": "30 de novembro de 2026"}
+FECHA = {"en": "3 December 2026", "es": "3 de diciembre de 2026", "pt": "3 de dezembro de 2026"}
 CARPETA = {"en": "", "es": "es/", "pt": "pt/"}
 HTML_LANG = {"en": "en", "es": "es", "pt": "pt-BR"}
 
 COMUN = {
     "en": {"volver": "Back to the home page", "actualizado": "Last updated", "nav": "About and legal", "pro": "NexoControl Pro", "faq": "FAQ", "guia-vscode-movil": "VS Code from your phone",
-           "about": "About and contact", "privacy": "Privacy", "terms": "Terms of use",
+           "about": "About and contact", "privacy": "Privacy", "code-signing": "Code signing policy", "terms": "Terms of use",
            "pie": "NexoControl · MIT license · An independent project, not affiliated with Anthropic or Microsoft. "
                   "Claude is a trademark of Anthropic; VS Code is a trademark of Microsoft."},
     "es": {"volver": "Volver a la portada", "actualizado": "Última actualización", "nav": "Sobre el proyecto y legal", "pro": "NexoControl Pro", "faq": "Preguntas frecuentes", "guia-vscode-movil": "VS Code desde el móvil",
-           "about": "Quiénes somos y contacto", "privacy": "Privacidad", "terms": "Condiciones de uso",
+           "about": "Quiénes somos y contacto", "privacy": "Privacidad", "code-signing": "Firma de código", "terms": "Condiciones de uso",
            "pie": "NexoControl · Licencia MIT · Proyecto independiente, sin relación con Anthropic ni Microsoft. "
                   "Claude es una marca de Anthropic; VS Code es una marca de Microsoft."},
     "pt": {"volver": "Voltar à página inicial", "actualizado": "Última atualização", "nav": "Sobre o projeto e legal", "pro": "NexoControl Pro", "faq": "Perguntas frequentes", "guia-vscode-movil": "VS Code pelo celular",
-           "about": "Quem somos e contato", "privacy": "Privacidade", "terms": "Termos de uso",
+           "about": "Quem somos e contato", "privacy": "Privacidade", "code-signing": "Assinatura de código", "terms": "Termos de uso",
            "pie": "NexoControl · Licença MIT · Projeto independente, sem ligação com a Anthropic nem a Microsoft. "
                   "Claude é uma marca da Anthropic; VS Code é uma marca da Microsoft."},
 }
@@ -104,7 +104,8 @@ and do not share it.</li>
 </ul>
 <h2>The program</h2>
 <p>NexoControl runs on your PC. We, the people who make it, never receive your voice, your files, your conversations or
-your keys. It has no telemetry. Your settings and keys are stored in your Windows user folder.</p>
+your keys. It only sends our server the anonymous data explained below, and you can turn that off. Your settings and keys
+are stored in your Windows user folder.</p>
 <p>Some features need an outside service. Each one only works if you use it, and it goes straight from your PC to that
 service, with your own account:</p>
 <ul>
@@ -119,10 +120,19 @@ service.</li>
 the middle.</li>
 <li><b>AI images and videos.</b> If you use them, your prompt goes to the service you chose (for example KIE, fal.ai,
 Runway or Higgsfield). It always tells you the cost and waits for your yes.</li>
+<li><b>Our server (anonymous data).</b> Every few minutes the program sends our server a random installation number
+that is not linked to you, the version, your Windows version, the language and how many times each feature was used (only
+counts). It also sends error messages with personal data removed, and a one-line summary of each case handled by the
+support assistant, never the conversation. You can turn this off when installing or later in Services &gt; Version. With
+Pro, the installation number, the version and your Pro key are still sent to check your licence.</li>
+<li><b>Updates.</b> Every few hours the program asks getnexocontrol.com whether there is a new version. Nothing about you
+is sent. Updates are signed and are only installed when you press Update.</li>
+<li><b>Pro.</b> With Pro, your phone reaches your PC through our server, over HTTPS.</li>
 <li><b>Downloads.</b> During installation, speech and voice models are downloaded from Hugging Face.</li>
 </ul>
 <h2>Your rights</h2>
-<p>Because we hold no data about you, there is nothing for us to export or delete. To remove everything the program
+<p>We only hold the random installation number with its anonymous counts and, with Pro, your PayPal subscription
+number. To have them deleted, write to us. To remove everything the program
 stored, run <code>desinstalar.ps1</code> and delete the NexoControl folder and <code>%USERPROFILE%\\.jarvis</code>. For
 any question, write to <a href="mailto:{CORREO}">{CORREO}</a>.</p>
 """),
@@ -139,7 +149,8 @@ contestarte y no lo compartimos.</li>
 </ul>
 <h2>El programa</h2>
 <p>NexoControl funciona en tu PC. Quienes lo hacemos nunca recibimos tu voz, tus archivos, tus conversaciones ni tus
-claves. No envía estadísticas de uso. Tu configuración y tus claves se guardan en tu carpeta de usuario de Windows.</p>
+claves. Solo manda a nuestro servidor los datos anónimos que se explican abajo, y puedes apagarlos. Tu configuración y
+tus claves se guardan en tu carpeta de usuario de Windows.</p>
 <p>Algunas funciones necesitan un servicio de fuera. Cada una solo actúa si la usas, y va directa de tu PC a ese servicio
 con tu propia cuenta:</p>
 <ul>
@@ -154,10 +165,19 @@ Microsoft.</li>
 servidor de otra persona en medio.</li>
 <li><b>Imágenes y vídeos con IA.</b> Si los usas, lo que pides va al servicio que elijas (por ejemplo KIE, fal.ai, Runway
 o Higgsfield). Siempre te dice antes lo que cuesta y espera a tu sí.</li>
+<li><b>Nuestro servidor (datos anónimos).</b> Cada pocos minutos el programa manda a nuestro servidor un número de
+instalación al azar que no va unido a ti, la versión, la versión de Windows, el idioma y cuántas veces se ha usado cada
+función (solo cuentas). También manda los errores, quitando los datos personales, y una línea de resumen de cada caso que
+atiende el asistente técnico, nunca la conversación. Puedes apagarlo al instalar o después en Servicios &gt; Versión. Con
+Pro se siguen mandando el número de instalación, la versión y tu clave de Pro para comprobar la licencia.</li>
+<li><b>Actualizaciones.</b> Cada pocas horas el programa pregunta a getnexocontrol.com si hay una versión nueva. No se
+manda nada tuyo. Las actualizaciones van firmadas y solo se instalan cuando pulsas Actualizar.</li>
+<li><b>Pro.</b> Con Pro, el móvil llega a tu PC a través de nuestro servidor, por HTTPS.</li>
 <li><b>Descargas.</b> Al instalarlo, los modelos de voz se descargan de Hugging Face.</li>
 </ul>
 <h2>Tus derechos</h2>
-<p>Como no guardamos datos tuyos, no hay nada que exportar ni borrar por nuestra parte. Para quitar todo lo que guardó el
+<p>Solo guardamos el número de instalación al azar con sus cuentas anónimas y, con Pro, tu número de suscripción de
+PayPal. Para que los borremos, escríbenos. Para quitar todo lo que guardó el
 programa, ejecuta <code>desinstalar.ps1</code> y borra la carpeta de NexoControl y <code>%USERPROFILE%\\.jarvis</code>.
 Para cualquier duda, escribe a <a href="mailto:{CORREO}">{CORREO}</a>.</p>
 """),
@@ -174,7 +194,8 @@ e não a compartilhamos.</li>
 </ul>
 <h2>O programa</h2>
 <p>O NexoControl funciona no seu PC. Quem o faz nunca recebe a sua voz, os seus arquivos, as suas conversas nem as suas
-chaves. Ele não envia estatísticas de uso. A sua configuração e as suas chaves ficam na sua pasta de usuário do Windows.</p>
+chaves. Ele só envia ao nosso servidor os dados anônimos explicados abaixo, e você pode desligar isso. A sua configuração
+e as suas chaves ficam na sua pasta de usuário do Windows.</p>
 <p>Algumas funções precisam de um serviço externo. Cada uma só age se você a usar, e vai direto do seu PC para esse
 serviço com a sua própria conta:</p>
 <ul>
@@ -189,10 +210,19 @@ Microsoft.</li>
 pessoa no meio.</li>
 <li><b>Imagens e vídeos com IA.</b> Se você usar, o pedido vai ao serviço que escolher (por exemplo KIE, fal.ai, Runway ou
 Higgsfield). Ele sempre informa o custo antes e espera o seu sim.</li>
+<li><b>Nosso servidor (dados anônimos).</b> A cada poucos minutos o programa envia ao nosso servidor um número de
+instalação aleatório que não está ligado a você, a versão, a versão do Windows, o idioma e quantas vezes cada função foi
+usada (só contagens). Também envia os erros, sem dados pessoais, e uma linha de resumo de cada caso atendido pelo
+assistente técnico, nunca a conversa. Você pode desligar isso ao instalar ou depois em Serviços &gt; Versão. Com o Pro,
+continuam indo o número de instalação, a versão e a sua chave do Pro para conferir a licença.</li>
+<li><b>Atualizações.</b> A cada poucas horas o programa pergunta ao getnexocontrol.com se há uma versão nova. Nada seu é
+enviado. As atualizações são assinadas e só são instaladas quando você toca em Atualizar.</li>
+<li><b>Pro.</b> Com o Pro, o celular chega ao seu PC pelo nosso servidor, por HTTPS.</li>
 <li><b>Downloads.</b> Na instalação, os modelos de voz são baixados do Hugging Face.</li>
 </ul>
 <h2>Seus direitos</h2>
-<p>Como não guardamos dados seus, não há nada para exportar ou apagar da nossa parte. Para remover tudo o que o programa
+<p>Só guardamos o número de instalação aleatório com suas contagens anônimas e, com o Pro, o seu número de assinatura
+do PayPal. Para apagá-los, escreva para nós. Para remover tudo o que o programa
 guardou, rode <code>desinstalar.ps1</code> e apague a pasta do NexoControl e <code>%USERPROFILE%\\.jarvis</code>. Para
 qualquer dúvida, escreva para <a href="mailto:{CORREO}">{CORREO}</a>.</p>
 """),
@@ -290,6 +320,84 @@ patrocinado por elas. Claude é uma marca da Anthropic. VS Code e Windows são m
 <a href="mailto:{CORREO}">{CORREO}</a>.</p>
 """),
     },
+    "code-signing": {
+        "en": ("Code signing policy", "How NexoControl's Windows installer is built and signed, and who approves each release.", f"""
+<p class="entrada">The Windows installer of NexoControl is meant to be signed, so Windows can check that it really comes
+from this project and that nobody changed it on the way.</p>
+<p><b>Free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by
+<a href="https://signpath.org">SignPath Foundation</a>.</b></p>
+<p>Status: our application to the SignPath Foundation programme is under review. Until it is accepted, the installer you
+download is not signed yet and Windows SmartScreen may show a warning. This page will say so when signing starts.</p>
+<h2>What gets signed</h2>
+<p>Only the installer built from the public source code in <a href="{REPO}">{REPO}</a>, by an automated build on
+GitHub, from a tagged release. Nothing built on a personal computer is sent for signing.</p>
+<h2>Team roles</h2>
+<ul>
+<li><b>Committers and reviewers:</b> <a href="https://github.com/orgs/nexo-control/people">members of the nexo-control
+organisation on GitHub</a>.</li>
+<li><b>Approvers:</b> <a href="https://github.com/orgs/nexo-control/people">owners of the nexo-control organisation</a>.
+Every signing request is approved by hand.</li>
+</ul>
+<p>Everyone with access to the repository or to signing uses multi-factor authentication.</p>
+<h2>Privacy</h2>
+<p>Apart from what it needs to do what you ask, the program sends our server an anonymous status message and error
+reports, never your conversations, files or voice. Both can be turned off while installing and later in the program. All the details are in the <a href="privacy.html">privacy policy</a>.</p>
+<h2>Contact</h2>
+<p>Questions about a signed file or a possible problem: <a href="mailto:{CORREO}">{CORREO}</a>.</p>
+"""),
+        "es": ("Política de firma de código", "Cómo se construye y se firma el instalador de NexoControl para Windows y quién aprueba cada versión.", f"""
+<p class="entrada">El instalador de NexoControl para Windows se firma para que Windows pueda comprobar que de verdad viene
+de este proyecto y que nadie lo ha cambiado por el camino.</p>
+<p><b>Free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by
+<a href="https://signpath.org">SignPath Foundation</a>.</b> (Firma de código gratuita de SignPath.io, con certificado de
+SignPath Foundation.)</p>
+<p>Estado: la solicitud al programa de SignPath Foundation está en revisión. Hasta que la acepten, el instalador que
+descargas aún no va firmado y Windows SmartScreen puede enseñar un aviso. Esta página lo dirá cuando empiece la firma.</p>
+<h2>Qué se firma</h2>
+<p>Solo el instalador hecho a partir del código público de <a href="{REPO}">{REPO}</a>, construido de forma automática en
+GitHub a partir de una versión etiquetada. Nada construido en un ordenador personal se manda a firmar.</p>
+<h2>Quién hace qué</h2>
+<ul>
+<li><b>Quienes escriben y revisan el código:</b> <a href="https://github.com/orgs/nexo-control/people">los miembros de la
+organización nexo-control en GitHub</a>.</li>
+<li><b>Quienes aprueban:</b> <a href="https://github.com/orgs/nexo-control/people">los dueños de la organización
+nexo-control</a>. Cada firma se aprueba a mano.</li>
+</ul>
+<p>Todas las personas con acceso al repositorio o a la firma usan verificación en dos pasos.</p>
+<h2>Privacidad</h2>
+<p>Aparte de lo que necesita para hacer lo que le pides, el programa manda a nuestro servidor un mensaje de estado
+anónimo y avisos de fallos, nunca tus conversaciones, archivos ni tu voz. Las dos cosas se pueden apagar al instalar y
+luego en el programa. Todo el detalle está en la <a href="privacy.html">política de privacidad</a>.</p>
+<h2>Contacto</h2>
+<p>Dudas sobre un archivo firmado o un posible problema: <a href="mailto:{CORREO}">{CORREO}</a>.</p>
+"""),
+        "pt": ("Política de assinatura de código", "Como o instalador do NexoControl para Windows é construído e assinado e quem aprova cada versão.", f"""
+<p class="entrada">O instalador do NexoControl para Windows é assinado para que o Windows possa confirmar que ele vem
+mesmo deste projeto e que ninguém o alterou no caminho.</p>
+<p><b>Free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by
+<a href="https://signpath.org">SignPath Foundation</a>.</b> (Assinatura de código gratuita da SignPath.io, com
+certificado da SignPath Foundation.)</p>
+<p>Situação: o pedido ao programa da SignPath Foundation está em análise. Até ser aceito, o instalador que você baixa
+ainda não é assinado e o Windows SmartScreen pode mostrar um aviso. Esta página vai avisar quando a assinatura começar.</p>
+<h2>O que é assinado</h2>
+<p>Só o instalador feito a partir do código público em <a href="{REPO}">{REPO}</a>, construído automaticamente no GitHub
+a partir de uma versão marcada. Nada construído num computador pessoal é enviado para assinatura.</p>
+<h2>Quem faz o quê</h2>
+<ul>
+<li><b>Quem escreve e revisa o código:</b> <a href="https://github.com/orgs/nexo-control/people">os membros da
+organização nexo-control no GitHub</a>.</li>
+<li><b>Quem aprova:</b> <a href="https://github.com/orgs/nexo-control/people">os donos da organização nexo-control</a>.
+Cada assinatura é aprovada manualmente.</li>
+</ul>
+<p>Todas as pessoas com acesso ao repositório ou à assinatura usam verificação em duas etapas.</p>
+<h2>Privacidade</h2>
+<p>Além do que precisa para fazer o que você pede, o programa envia ao nosso servidor uma mensagem de estado anônima e
+relatórios de erro, nunca as suas conversas, arquivos nem a sua voz. Os dois podem ser desligados na instalação e
+depois no programa. Todos os detalhes estão na <a href="privacy.html">política de privacidade</a>.</p>
+<h2>Contato</h2>
+<p>Dúvidas sobre um arquivo assinado ou um possível problema: <a href="mailto:{CORREO}">{CORREO}</a>.</p>
+"""),
+    },
 }
 
 CSS = """
@@ -341,7 +449,7 @@ def pagina(nombre: str, idioma: str) -> str:
                          for i in ("en", "es", "pt"))
     actual = ' aria-current="page"'
     enlaces = "".join(f'<a href="{n}.html"{actual if n == nombre else ""}>{c[n]}</a>'
-                      for n in ("pro", "guia-vscode-movil", "faq", "about", "privacy", "terms"))
+                      for n in ("pro", "guia-vscode-movil", "faq", "about", "privacy", "code-signing", "terms"))
     return f"""<!doctype html>
 <html lang="{HTML_LANG[idioma]}">
 <head>

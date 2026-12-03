@@ -113,8 +113,14 @@ class Soporte:
             return {}
         with self.cerrojo:
             usos = dict(self.usos)
-        datos = {"instalacion": self.id, "clave": str(self.cfg.get("licencia") or ""), "version": VERSION,
-                 "so": sistema(), "idioma": str(self.cfg.get("idioma") or ""), "usos": usos}
+        clave = str(self.cfg.get("licencia") or "")
+        if self.anonimos():
+            datos = {"instalacion": self.id, "clave": clave, "version": VERSION,
+                     "so": sistema(), "idioma": str(self.cfg.get("idioma") or ""), "usos": usos}
+        elif clave:  # con los datos anónimos apagados, solo lo justo para comprobar la licencia de Pro
+            datos, usos = {"instalacion": self.id, "clave": clave, "version": VERSION}, {}
+        else:
+            return {}
         try:
             r = self.pedir("POST", f"{self.servidor}/latido", datos)
         except OSError:
@@ -130,6 +136,10 @@ class Soporte:
             logging.warning("No se pudo guardar el estado del soporte")
         return r
 
+    def anonimos(self) -> bool:
+        """Estadísticas de uso, errores y reportes al servidor de NexoControl: se pueden apagar («datos_anonimos»)."""
+        return self.cfg.get("datos_anonimos", True) is not False
+
     def licencia(self) -> str:
         """active / expired / none / limite, o «sin_comprobar» si nunca se ha podido preguntar o hace más de 7 días."""
         lic, cuando = self.estado.get("licencia"), float(self.estado.get("momento") or 0)
@@ -139,7 +149,7 @@ class Soporte:
 
     # --- errores --------------------------------------------------------------------------------------------------
     def error(self, texto: str) -> None:
-        if not self.servidor:
+        if not self.servidor or not self.anonimos():
             return
         texto = limpiar(str(texto or "").strip())[:8000]
         if not texto:
@@ -161,7 +171,7 @@ class Soporte:
     # --- reportes del servicio técnico ----------------------------------------------------------------------------
     def reportar(self, caso: dict) -> None:
         """Un caso del asistente: {caso, tema, tipo, resuelto, resumen}. Sin internet, se guarda y sale después."""
-        if not self.servidor:
+        if not self.servidor or not self.anonimos():
             return
         datos = {"instalacion": self.id, "version": VERSION, "idioma": str(self.cfg.get("idioma") or ""), **caso}
         with self.cerrojo:

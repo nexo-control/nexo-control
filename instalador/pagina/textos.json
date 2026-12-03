@@ -35,7 +35,10 @@
       ],
       "boton": "Sí, analízalo",
       "no": "Ahora no",
-      "voz": "Antes de instalar nada, necesito tu permiso para analizar el ordenador. Miraré qué programas tienes, cuánta memoria y espacio libre hay, y cómo va la conexión. Así solo instalo lo que te falta y lo dejo todo ajustado a tu equipo. No cambio nada sin preguntarte, y nada de lo que vea sale de tu ordenador."
+      "voz": "Antes de instalar nada, necesito tu permiso para analizar el ordenador. Miraré qué programas tienes, cuánta memoria y espacio libre hay, y cómo va la conexión. Así solo instalo lo que te falta y lo dejo todo ajustado a tu equipo. No cambio nada sin preguntarte, y nada de lo que vea sale de tu ordenador.",
+      "privacidad": "Para mejorar NexoControl, el programa manda a nuestro servidor datos anónimos: un número de instalación al azar, la versión, el sistema, el idioma, cuántas veces usas cada función y los errores. Nunca tus archivos, conversaciones ni claves.",
+      "privacidad_casilla": "Mandar datos anónimos (puedes cambiarlo luego en Servicios)",
+      "privacidad_enlace": "Política de privacidad"
     },
     "analisis": {
       "titulo": "Analizando tu ordenador",
@@ -560,7 +563,10 @@
       ],
       "boton": "Yes, check it",
       "no": "Not now",
-      "voz": "Before I install anything, I need your permission to check your computer. I'll look at which programs you have, how much memory and free space there is, and how your connection is doing. That way I only install what's missing and tune everything to your machine. I won't change anything without asking, and nothing I see leaves your computer."
+      "voz": "Before I install anything, I need your permission to check your computer. I'll look at which programs you have, how much memory and free space there is, and how your connection is doing. That way I only install what's missing and tune everything to your machine. I won't change anything without asking, and nothing I see leaves your computer.",
+      "privacidad": "To improve NexoControl, the program sends our server anonymous data: a random installation number, the version, your Windows version, the language, how many times you use each feature and errors. Never your files, conversations or keys.",
+      "privacidad_casilla": "Send anonymous data (you can change this later in Services)",
+      "privacidad_enlace": "Privacy policy"
     },
     "analisis": {
       "titulo": "Analyzing your computer",
@@ -1085,7 +1091,10 @@
       ],
       "boton": "Sim, pode analisar",
       "no": "Agora não",
-      "voz": "Antes de instalar qualquer coisa, preciso da sua permissão para analisar o computador. Vou ver quais programas você tem, quanta memória e espaço livre existem e como está a conexão. Assim só instalo o que falta e deixo tudo ajustado ao seu computador. Não mudo nada sem perguntar, e nada do que eu vejo sai do seu computador."
+      "voz": "Antes de instalar qualquer coisa, preciso da sua permissão para analisar o computador. Vou ver quais programas você tem, quanta memória e espaço livre existem e como está a conexão. Assim só instalo o que falta e deixo tudo ajustado ao seu computador. Não mudo nada sem perguntar, e nada do que eu vejo sai do seu computador.",
+      "privacidad": "Para melhorar o NexoControl, o programa envia ao nosso servidor dados anônimos: um número de instalação aleatório, a versão, o sistema, o idioma, quantas vezes você usa cada função e os erros. Nunca seus arquivos, conversas nem chaves.",
+      "privacidad_casilla": "Enviar dados anônimos (você pode mudar depois em Serviços)",
+      "privacidad_enlace": "Política de privacidade"
     },
     "analisis": {
       "titulo": "Analisando o seu computador",

@@ -1010,3 +1010,29 @@ async def test_actualizacion_solo_desde_este_pc_y_reinicia_si_va_bien(aiohttp_cl
     assert reinicios == []
     r = await c.post("/actualizacion/instalar", headers={"Origin": f"http://{c.host}:{c.port}"})
     assert r.status == 200 and reinicios == [1]
+
+
+async def test_privacidad_se_ve_y_se_cambia_solo_desde_este_pc(aiohttp_client, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+
+    async def preguntar(t):
+        return "no"
+    estado = {"v": True}
+
+    def privacidad(valor):
+        if valor is not None:
+            estado["v"] = valor
+        return estado["v"]
+
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, privacidad=privacidad)
+    c = await aiohttp_client(a)
+    await entrar(c)
+    o = {"Origin": f"http://{c.host}:{c.port}"}
+    assert (await (await c.get("/privacidad")).json()) == {"datos_anonimos": True}
+    assert (await (await c.post("/privacidad", json={"datos_anonimos": False}, headers=o)).json()) == {"datos_anonimos": False}
+    assert (await c.post("/privacidad", json={"datos_anonimos": "no"}, headers=o)).status == 400
+    fuera = {**o, "X-Forwarded-For": "203.0.113.9"}
+    assert (await c.post("/privacidad", json={"datos_anonimos": True}, headers=fuera)).status == 403
+    assert estado["v"] is False

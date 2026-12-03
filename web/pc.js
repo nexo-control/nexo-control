@@ -212,6 +212,22 @@
         + `<p><button class="boton" type="button" id="ver-mirar">${esc(T("ver_mirar", "Buscar actualizaciones"))}</button></p>`;
     }
     caja.innerHTML = html + `<p class="nota" id="ver-aviso" role="status"></p>`;
+    try {  // datos anónimos al servidor de NexoControl: se pueden apagar aquí
+      const r = await fetch("privacidad", { credentials: "same-origin", cache: "no-store" });
+      if (r.ok) {
+        const p = await r.json();
+        const fila = document.createElement("label"); fila.className = "ver-privacidad";
+        const c = document.createElement("input"); c.type = "checkbox"; c.id = "ver-anonimos"; c.checked = !!p.datos_anonimos;
+        const s = document.createElement("span"); s.textContent = T("ver_anonimos", "Mandar datos anónimos para mejorar NexoControl (nunca tus archivos, conversaciones ni claves)");
+        fila.append(c, s);
+        c.onchange = async () => {
+          c.disabled = true;
+          try { await fetch("privacidad", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ datos_anonimos: c.checked }) }); } catch (e) { c.checked = !c.checked; }
+          c.disabled = false;
+        };
+        caja.append(fila);
+      }
+    } catch (e) { /* sin el interruptor */ }
     const aviso = caja.querySelector("#ver-aviso");
     const mirarB = caja.querySelector("#ver-mirar");
     if (mirarB) mirarB.onclick = () => { mirarB.disabled = true; pintarVersion(caja, true); };

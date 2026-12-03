@@ -103,8 +103,8 @@ ES = [
     ("The Nexo tab: your PC's temperatures, status and Claude usage, live.", "La pestaña Nexo: temperaturas, estado del PC y uso de Claude, en directo."),
     ("Ask Nexo for something else while VS Code keeps working.", "Le pides otra cosa a Nexo mientras VS Code sigue trabajando."),
     ("Your PC on any TV, with the phone as a trackpad and keyboard.", "Tu PC en cualquier tele, con el móvil como trackpad y teclado."),
-    ('aria-label="About and legal"><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a>',
-     'aria-label="Sobre el proyecto y legal"><a href="about.html">Quiénes somos y contacto</a><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones de uso</a>'),
+    ('aria-label="About and legal"><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="code-signing.html">Code signing policy</a><a href="terms.html">Terms of use</a>',
+     'aria-label="Sobre el proyecto y legal"><a href="about.html">Quiénes somos y contacto</a><a href="privacy.html">Privacidad</a><a href="code-signing.html">Firma de código</a><a href="terms.html">Condiciones de uso</a>'),
 ]
 
 PT = [
@@ -194,8 +194,8 @@ PT = [
     ("The Nexo tab: your PC's temperatures, status and Claude usage, live.", "A aba Nexo: temperaturas, estado do PC e uso do Claude, ao vivo."),
     ("Ask Nexo for something else while VS Code keeps working.", "Você pede outra coisa ao Nexo enquanto o VS Code continua trabalhando."),
     ("Your PC on any TV, with the phone as a trackpad and keyboard.", "Seu PC em qualquer TV, com o celular como trackpad e teclado."),
-    ('aria-label="About and legal"><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a>',
-     'aria-label="Sobre o projeto e legal"><a href="about.html">Quem somos e contato</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos de uso</a>'),
+    ('aria-label="About and legal"><a href="about.html">About and contact</a><a href="privacy.html">Privacy</a><a href="code-signing.html">Code signing policy</a><a href="terms.html">Terms of use</a>',
+     'aria-label="Sobre o projeto e legal"><a href="about.html">Quem somos e contato</a><a href="privacy.html">Privacidade</a><a href="code-signing.html">Assinatura de código</a><a href="terms.html">Termos de uso</a>'),
 ]
 
 IDIOMAS = {"es": ES, "pt": PT}
