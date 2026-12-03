@@ -1,6 +1,7 @@
 """Acceso directo de Nexo.
 
     pythonw iniciar.pyw          arranca Nexo (si no está ya) y abre su ventana
+    pythonw iniciar.pyw --oculto arranca Nexo sin abrir ventana (lo usa el acceso de Inicio de Windows)
     pythonw iniciar.pyw --apagar apaga Nexo (servidor y cerebro)
 """
 import os
@@ -60,6 +61,8 @@ def main() -> None:
             time.sleep(0.5)
             if responde(url):
                 break
+    if "--oculto" in sys.argv:
+        return  # al encender Windows: solo el icono en los iconos ocultos; la pantalla se abre desde allí
     nav = navegador()
     if nav:
         subprocess.Popen([nav, f"--app={url}", "--start-maximized"], creationflags=SIN_VENTANA)

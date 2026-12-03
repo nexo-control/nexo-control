@@ -24,7 +24,8 @@ MAX_CUERPO = 6000
 def cargar_cuentas(ruta: Path | None = None) -> dict:
     cuentas = {}
     try:
-        lineas = Path(ruta or FICHERO).read_text(encoding="utf-8").splitlines()
+        from . import secreto
+        lineas = secreto.leer_texto(Path(ruta or FICHERO)).splitlines()
     except OSError:
         return {}
     for linea in lineas:
@@ -36,6 +37,21 @@ def cargar_cuentas(ruta: Path | None = None) -> dict:
         if "@" in direccion and clave:
             cuentas[direccion.lower()] = clave
     return cuentas
+
+
+def anadir_cuenta(direccion: str, clave: str, ruta: Path | None = None) -> None:
+    """Añade (o cambia) una cuenta; el fichero queda cifrado con la cuenta de Windows."""
+    from . import secreto
+    f = Path(ruta or FICHERO)
+    direccion, clave = direccion.strip(), clave.replace(" ", "").strip()
+    if "@" not in direccion or not clave or "\n" in direccion + clave or "=" in direccion:
+        raise ValueError("Cuenta de correo no válida")
+    try:
+        previo = secreto.leer_texto(f)
+    except OSError:
+        previo = ""
+    lineas = [l for l in previo.splitlines() if l.split("=", 1)[0].strip().lower() != direccion.lower()]
+    secreto.escribir_texto(f, "\n".join(lineas + [f"{direccion} = {clave}"]) + "\n")
 
 
 def servidores(direccion: str) -> tuple[str, str] | None:

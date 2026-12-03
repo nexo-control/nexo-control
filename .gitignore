@@ -15,6 +15,7 @@ __pycache__/
 modelos/
 datos/
 config.json
+instalacion.json
 nexo.log
 sesion.json
 
@@ -69,3 +70,8 @@ demo/anuncio/comp3_*/
 docs/video/
 web2/.taste-skill/
 web2/shots/
+
+# instalador nuevo: lo que se construye
+instalador/build/
+instalador/dist/
+instalador/*.spec

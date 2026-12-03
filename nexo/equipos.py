@@ -27,7 +27,8 @@ def _id(nombre: str) -> str:
 
 def cargar(ruta: Path = FICHERO) -> list:
     try:
-        datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
+        from . import secreto
+        datos = json.loads(secreto.leer_texto(Path(ruta)))
     except (OSError, ValueError):
         return []
     return [e for e in datos if isinstance(e, dict) and {"id", "nombre", "url"} <= e.keys()
@@ -35,9 +36,8 @@ def cargar(ruta: Path = FICHERO) -> list:
 
 
 def _guardar(lista: list, ruta: Path) -> None:
-    ruta = Path(ruta)
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    from . import secreto
+    secreto.escribir_texto(Path(ruta), json.dumps(lista, ensure_ascii=False, indent=1))
 
 
 def anadir(nombre: str, enlace: str, ruta: Path = FICHERO) -> dict:

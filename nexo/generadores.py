@@ -244,7 +244,8 @@ SERVICIOS = [Higgsfield, Kie, Runway, Fal]
 def cargar_claves(ruta: Path | None = None) -> dict:
     claves = {}
     try:
-        for linea in Path(ruta or FICHERO).read_text(encoding="utf-8").splitlines():
+        from . import secreto
+        for linea in secreto.leer_texto(Path(ruta or FICHERO)).splitlines():
             linea = linea.strip()
             if linea and not linea.startswith("#") and "=" in linea:
                 k, v = (x.strip() for x in linea.split("=", 1))

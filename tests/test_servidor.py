@@ -338,7 +338,7 @@ async def test_orden_a_vscode_desde_el_movil_calla_al_lector_y_desde_el_pc_no(ai
     c = await aiohttp_client(app_vs)
     p = app_vs["puente"]
     p.callados = []
-    assert await app_vs["vscode_externo"]("arregla la web") == "Se lo he mandado a VS Code."
+    assert await app_vs["vscode_externo"]("arregla la web") == "Hecho, me pongo a ello."
     assert p.callados == ["arregla la web"] and p.enviados == ["arregla la web"]
     ws = await conectar(c)
     await ws.send_json({"tipo": "vista", "valor": "vscode"})
@@ -369,6 +369,23 @@ async def test_al_terminar_una_orden_del_movil_avisa_al_movil(aiohttp_client, ap
             break
         await asyncio.sleep(0.1)
     assert app_vs["avisos_push"] == [("VS Code ha terminado", "Ya está arreglada.")]
+
+
+async def test_el_movil_lee_todos_los_mensajes_de_claude_no_solo_el_final(aiohttp_client, app_vs):
+    c = await aiohttp_client(app_vs)
+    ws = await conectar(c)
+    p = app_vs["puente"]
+    await app_vs["vscode_externo"]("arregla la web")
+    await recibir_hasta(ws, lambda m: m["tipo"] == "vscode" and m["trabajando"])
+    # el texto y el paso siguiente llegan en la misma lectura, como pasa de verdad
+    juntos = [{"tipo": "claude", "texto": "Buenas noticias: ya va."}, {"tipo": "herramienta", "texto": "Pruebas"}]
+    p.historia += juntos; p.pendientes += juntos
+    await recibir_hasta(ws, lambda m: m["tipo"] == "vscode" and m["eventos"] == juntos)
+    fin = {"tipo": "claude", "texto": "Ya está arreglada."}
+    p.historia.append(fin); p.pendientes.append(fin)
+    await recibir_hasta(ws, lambda m: m["tipo"] == "vscode" and m["eventos"] == [fin])
+    textos = [x["texto"] for x in app_vs["vscode_respuestas"]()]
+    assert textos == ["Buenas noticias: ya va.", "Ya está arreglada."]
 
 
 async def test_si_la_orden_es_del_pc_no_avisa_al_movil(aiohttp_client, app_vs):
@@ -498,7 +515,9 @@ async def test_primera_vez_va_al_asistente_y_guarda_la_configuracion(aiohttp_cli
     guardada = _json.loads((tmp_path / "config.json").read_text(encoding="utf-8"))
     assert guardada["idioma"] == "es" and guardada["palabra"] == "jarvis" and guardada["ciudad"]["nombre"] == "Sevilla"
     assert "correo" not in guardada and "clave" not in (tmp_path / "config.json").read_text(encoding="utf-8")
-    assert "ana@gmail.com = abcdefghijklmnop" in (tmp_path / "correo.env").read_text(encoding="utf-8")
+    from nexo import secreto
+    assert b"abcdefghijklmnop" not in (tmp_path / "correo.env").read_bytes()  # cifrada en el disco
+    assert "ana@gmail.com = abcdefghijklmnop" in secreto.leer_texto(tmp_path / "correo.env")
     r = await c.get("/", allow_redirects=False)
     assert r.status == 200  # ya configurado: la pantalla normal
 
@@ -524,3 +543,56 @@ async def test_activar_pro_desde_la_pantalla_de_configuracion(aiohttp_client, tm
     r = await c.post("/api/pro/activar", json={"clave": " I-BUENA123 "}, headers=o)
     assert r.status == 200 and (await r.json())["dominio"] == "abc123defg.r.ejemplo.com"
     assert llamadas[-1][0] == "I-BUENA123" and llamadas[-1][2] == str(tmp_path / "config.json")
+
+
+async def test_la_portada_no_contesta_a_otro_nombre_de_web(aiohttp_client, app):
+    """DNS rebinding: una web de fuera que apunta a 127.0.0.1 no puede leer la portada (redirige con la llave)."""
+    c = await aiohttp_client(app)
+    for ruta in ("/", "/clasico"):
+        r = await c.get(ruta, headers={"Host": "malo.example:47400"})
+        assert r.status == 403
+
+
+async def test_host_ajeno_no_lee_nada(aiohttp_client, app):
+    """DNS rebinding: ninguna ruta (tampoco las de leer) contesta a un nombre que no sea 127.0.0.1 o localhost."""
+    c = await aiohttp_client(app)
+    for ruta in ("/configurar", "/api/configuracion", "/api/ciudades?q=Madrid", "/api/pro"):
+        r = await c.get(ruta, headers={"Host": "malo.example:47400"})
+        assert r.status == 403, ruta
+    r = await c.get("/api/pro")
+    assert r.status == 200  # desde el propio ordenador sí
+
+
+def test_cada_respuesta_de_vscode_dice_quien_la_lee():
+    """Un solo sitio: lo que llega con el móvil abierto lo lee el móvil; si no, el ordenador."""
+    ev = [{"tipo": "claude", "texto": "hola"}, {"tipo": "usuario", "texto": "x"}, {"tipo": "claude", "texto": "adios"}]
+    assert servidor.marcar_respuestas(ev, True, 5.0) == [{"momento": 5.0, "texto": "hola", "movil": True},
+                                                         {"momento": 5.0, "texto": "adios", "movil": True}]
+    assert all(not x["movil"] for x in servidor.marcar_respuestas(ev, False, 5.0))
+
+
+async def test_la_marca_del_lector_dura_lo_mismo_que_la_presencia(aiohttp_client, tmp_path):
+    """La marca que calla al Lector caduca justo cuando el móvil deja de contar como abierto (misma cuenta)."""
+    import json as _json
+    import time as _time
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "index.html").write_text("<title>Nexo</title>", encoding="utf-8")
+    cfg = config.cargar(tmp_path / "no.json")
+    cfg["vigilante_estado"] = str(tmp_path / "no.json")
+    marca = tmp_path / "silencio_movil.json"
+    cfg["lector_silencio_movil"] = str(marca)
+
+    async def decir(texto, cfg):
+        return True
+
+    a = servidor.crear_app(cfg, CerebroFalso(), oido=None, decir=decir, carpeta_web=web, segundos_presencia=0.1)
+    await aiohttp_client(a)
+    antes = _time.time()
+    a["movil_presente"]()
+    for _ in range(30):
+        if marca.exists():
+            break
+        await asyncio.sleep(0.1)
+    hasta = _json.loads(marca.read_text(encoding="utf-8"))["hasta"]
+    assert antes + servidor.VENTANA_MOVIL - 1 < hasta <= _time.time() + servidor.VENTANA_MOVIL

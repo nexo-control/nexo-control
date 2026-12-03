@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06141B">
+<title>NexoControl · Panel</title>
+<style>
+  :root { --fondo: #06141B; --cristal: rgba(23, 64, 79, .35); --borde: rgba(127, 231, 242, .16); --hielo: #7FE7F2;
+    --hielo-suave: rgba(127, 231, 242, .45); --niebla: #DCEEF2; --niebla-baja: #8FB3BC; --ambar: #F5B65C; --coral: #FF6B5A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #0E2E3A, var(--fondo)); color: var(--niebla);
+    font: 14px/1.45 "Segoe UI", system-ui, sans-serif; min-height: 100vh; }
+  [hidden] { display: none !important; }
+  header { display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-bottom: 1px solid var(--borde);
+    position: sticky; top: 0; background: rgba(6, 20, 27, .92); backdrop-filter: blur(8px); z-index: 5; }
+  .marca { font-weight: 700; letter-spacing: .14em; color: #00E5FF; text-shadow: 0 0 12px rgba(0, 229, 255, .6); }
+  nav { display: flex; gap: 4px; }
+  nav button { background: none; border: 0; color: var(--niebla-baja); padding: 8px 14px; border-radius: 8px; font: inherit; cursor: pointer;
+    position: relative; }
+  nav button[aria-pressed="true"] { color: var(--hielo); background: rgba(127, 231, 242, .08); }
+  nav button .num { margin-left: 6px; background: var(--coral); color: #fff; border-radius: 999px; padding: 0 6px; font-size: .78em; }
+  .estado { margin-left: auto; color: var(--niebla-baja); font-size: .85em; }
+  main { padding: 20px 22px 40px; max-width: 1500px; margin: 0 auto; }
+  h2 { font-size: .8em; letter-spacing: .1em; text-transform: uppercase; color: var(--hielo-suave); margin: 0 0 10px; font-weight: 600; }
+  .caja { border: 1px solid var(--borde); border-radius: 4px 14px 4px 14px; background: linear-gradient(160deg, rgba(23, 64, 79, .42), rgba(6, 20, 27, .82));
+    padding: 14px 16px; min-width: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi b { display: block; font-size: 2em; font-weight: 300; color: var(--hielo); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .kpi span { color: var(--niebla-baja); font-size: .9em; }
+  .kpi.aviso b { color: var(--ambar); } .kpi.mal b { color: var(--coral); }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .ancha { grid-column: 1 / -1; }
+  svg.graf { width: 100%; height: 150px; display: block; }
+  .ejes { display: flex; justify-content: space-between; color: var(--niebla-baja); font-size: .8em; }
+  .leyenda i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 5px 0 10px; }
+  .fila { display: grid; grid-template-columns: minmax(0, 9em) 1fr 3em; gap: 10px; align-items: center; margin: 6px 0; }
+  .fila span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fila i { height: 7px; background: var(--borde); border-radius: 4px; overflow: hidden; }
+  .fila i b { display: block; height: 100%; background: var(--hielo); border-radius: 4px; }
+  .fila em { font-style: normal; text-align: right; color: var(--niebla-baja); font-variant-numeric: tabular-nums; }
+  .vacio { color: var(--niebla-baja); margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; color: var(--niebla-baja); font-size: .8em; letter-spacing: .06em; text-transform: uppercase;
+    padding: 8px 10px; border-bottom: 1px solid var(--borde); }
+  td { padding: 9px 10px; border-bottom: 1px solid rgba(127, 231, 242, .07); white-space: nowrap; }
+  tr.clic { cursor: pointer; } tr.clic:hover td { background: rgba(127, 231, 242, .05); }
+  .punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--niebla-baja); opacity: .5; }
+  .punto.si { background: var(--hielo); opacity: 1; box-shadow: 0 0 8px var(--hielo); }
+  .chapa { padding: 2px 9px; border-radius: 999px; font-size: .8em; border: 1px solid var(--borde); }
+  .chapa.active { color: var(--hielo); border-color: var(--hielo-suave); }
+  .chapa.expired, .chapa.limite { color: var(--coral); border-color: var(--coral); }
+  .chapa.none, .chapa.desconocida { color: var(--niebla-baja); }
+  .id { font-family: Consolas, monospace; color: var(--niebla-baja); }
+  .error { margin-bottom: 10px; }
+  .error header { all: unset; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  .error pre { margin: 10px 0 0; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; background: rgba(0, 0, 0, .3);
+    border-radius: 8px; padding: 10px; font: 12px/1.45 Consolas, monospace; color: var(--niebla); }
+  .error.visto { opacity: .55; }
+  .boton { background: transparent; border: 1px solid var(--hielo-suave); color: var(--niebla); padding: 7px 14px; border-radius: 3px 10px 3px 10px;
+    font: inherit; cursor: pointer; }
+  .boton:hover { border-color: var(--hielo); color: var(--hielo); }
+  .periodo { display: flex; gap: 6px; margin-bottom: 14px; align-items: center; flex-wrap: wrap; }
+  .periodo button[aria-pressed="true"] { border-color: var(--hielo); color: var(--hielo); }
+  .periodo label { display: flex; gap: 6px; align-items: center; color: var(--niebla-baja); margin-left: 10px; }
+  .periodo select { background: rgba(0, 0, 0, .3); border: 1px solid var(--borde); border-radius: 8px; color: var(--niebla); font: inherit; padding: 6px 8px; }
+  .temas td:first-child { font-weight: 600; } .temas td { white-space: normal; }
+  .casos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .casos li { display: grid; grid-template-columns: 120px auto 1fr auto; gap: 10px; align-items: baseline; padding: 9px 10px;
+    border-bottom: 1px solid rgba(127, 231, 242, .07); }
+  .casos time, .casos .meta { color: var(--niebla-baja); font-size: .85em; font-variant-numeric: tabular-nums; }
+  .casos .chapas { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chapa.si { color: var(--hielo); border-color: var(--hielo-suave); }
+  .chapa.no { color: var(--coral); border-color: var(--coral); }
+  .chapa.queja { color: var(--ambar, #F5B65C); border-color: var(--ambar, #F5B65C); }
+  textarea, input { flex: 1; background: rgba(0, 0, 0, .3); border: 1px solid var(--borde); border-radius: 10px; color: var(--niebla);
+    font: inherit; padding: 10px; resize: none; }
+  textarea:focus, input:focus { outline: 1px solid var(--hielo-suave); }
+  .entrar { position: fixed; inset: 0; display: grid; place-items: center; background: var(--fondo); z-index: 10; }
+  .entrar form { width: min(420px, 92vw); display: grid; gap: 12px; }
+  .entrar p { color: var(--niebla-baja); margin: 0; }
+  @media (max-width: 800px) { header { flex-wrap: wrap; } .casos li { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="entrar" id="entrar" hidden>
+  <form class="caja" id="f-entrar">
+    <span class="marca">NEXOCONTROL</span>
+    <p>Panel del dueño. Pega tu llave del panel (solo se guarda en este navegador).</p>
+    <input id="llave" type="password" autocomplete="off" placeholder="Llave del panel" aria-label="Llave del panel" autofocus>
+    <p id="entrar-error" role="alert"></p>
+    <button class="boton" type="submit">Entrar</button>
+  </form>
+</div>
+
+<header>
+  <span class="marca">NEXOCONTROL</span>
+  <nav aria-label="Secciones">
+    <button type="button" data-v="resumen" aria-pressed="true">Resumen</button>
+    <button type="button" data-v="instalaciones" aria-pressed="false">Instalaciones</button>
+    <button type="button" data-v="errores" aria-pressed="false">Errores<span class="num" id="n-errores" hidden></span></button>
+    <button type="button" data-v="reportes" aria-pressed="false">Reportes<span class="num" id="n-reportes" hidden></span></button>
+  </nav>
+  <span class="estado" id="estado" role="status">Cargando…</span>
+  <button class="boton" type="button" id="salir">Salir</button>
+</header>
+
+<main>
+  <section data-vista="resumen">
+    <div class="kpis" id="kpis"></div>
+    <div class="rejilla">
+      <div class="caja ancha"><h2>Últimos 30 días</h2><div id="g-dias"></div></div>
+      <div class="caja"><h2>Versiones en uso</h2><div id="g-versiones"></div></div>
+      <div class="caja"><h2>Idiomas</h2><div id="g-idiomas"></div></div>
+      <div class="caja"><h2>Sistemas</h2><div id="g-sistemas"></div></div>
+      <div class="caja"><h2>Países</h2><div id="g-paises"></div></div>
+      <div class="caja"><h2>Licencias</h2><div id="g-licencias"></div></div>
+      <div class="caja"><h2>Qué usan (desde siempre)</h2><div id="g-usos"></div></div>
+    </div>
+  </section>
+
+  <section data-vista="instalaciones" hidden>
+    <div class="caja" style="overflow:auto">
+      <table>
+        <thead><tr><th></th><th>Instalación</th><th>Versión</th><th>Sistema</th><th>Idioma</th><th>País</th><th>Licencia</th><th>Clave (PayPal)</th>
+          <th>Instalado</th><th>Último aviso</th><th>Errores</th><th>Casos</th></tr></thead>
+        <tbody id="t-inst"></tbody>
+      </table>
+      <p class="vacio" id="t-vacio" hidden>Todavía no hay ningún programa instalado que haya avisado.</p>
+    </div>
+  </section>
+
+  <section data-vista="errores" hidden>
+    <div id="l-errores"></div>
+  </section>
+
+  <section data-vista="reportes" hidden>
+    <div class="periodo" role="group" aria-label="Periodo">
+      <button class="boton" type="button" data-dias="7" aria-pressed="false">7 días</button>
+      <button class="boton" type="button" data-dias="30" aria-pressed="true">30 días</button>
+      <button class="boton" type="button" data-dias="90" aria-pressed="false">90 días</button>
+      <label>Tema <select id="r-tema"><option value="">Todos</option></select></label>
+      <label><input type="checkbox" id="r-abiertos"> Solo sin resolver</label>
+    </div>
+    <div class="kpis" id="r-kpis"></div>
+    <div class="rejilla">
+      <div class="caja ancha"><h2>Casos por día</h2><div id="r-dias"></div></div>
+      <div class="caja ancha" style="overflow:auto"><h2>Por tema</h2>
+        <table class="temas"><thead><tr><th>Tema</th><th>Casos</th><th>Preguntas</th><th>Quejas</th><th>Fallos</th><th>Resueltos</th></tr></thead>
+        <tbody id="r-temas"></tbody></table></div>
+      <div class="caja ancha"><h2>Casos (lo último primero)</h2><ul class="casos" id="r-casos"></ul></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const CLAVE = "nexocontrol-panel-llave";
+  let llave = localStorage.getItem(CLAVE) || "";
+  let vista = "resumen", datos = null, diasRep = 30;
+
+  // todo lo que viene de los clientes se pone como texto, nunca como HTML
+  const el = (tag, attrs = {}, ...hijos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e[k] = v; else e.setAttribute(k, v);
+    }
+    for (const h of hijos) if (h != null) e.append(h);
+    return e;
+  };
+  const fecha = (s) => new Date(s * 1000).toLocaleString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  const hace = (s) => {
+    const m = Math.round((Date.now() / 1000 - s) / 60);
+    if (m < 1) return "ahora"; if (m < 60) return `hace ${m} min`;
+    const h = Math.round(m / 60); if (h < 48) return `hace ${h} h`;
+    return `hace ${Math.round(h / 24)} días`;
+  };
+  const corto = (id) => id.slice(0, 8);
+  const LICENCIA = { active: "pagada", expired: "caducada", none: "sin licencia", limite: "más de 3 PC", desconocida: "sin comprobar" };
+
+  async function pedir(ruta, cuerpo) {
+    const r = await fetch(ruta, { method: cuerpo ? "POST" : "GET", headers: { Authorization: `Bearer ${llave}`, ...(cuerpo ? { "Content-Type": "application/json" } : {}) },
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined, cache: "no-store" });
+    if (r.status === 401 || r.status === 404) { pedirLlave(r.status === 404 ? "El panel no está activado en el servidor." : "Esa llave no vale."); throw new Error("llave"); }
+    if (!r.ok) throw new Error(`El servidor ha contestado ${r.status}`);
+    return r.json();
+  }
+  function pedirLlave(msg) {
+    localStorage.removeItem(CLAVE); llave = "";
+    $("entrar").hidden = false; $("entrar-error").textContent = msg || ""; $("llave").focus();
+  }
+  $("f-entrar").onsubmit = (e) => {
+    e.preventDefault();
+    llave = $("llave").value.trim(); $("llave").value = "";
+    if (!llave) return;
+    localStorage.setItem(CLAVE, llave); $("entrar").hidden = true; cargar();
+  };
+  $("salir").onclick = () => pedirLlave("");
+
+  for (const b of document.querySelectorAll("nav button")) b.onclick = () => ver(b.dataset.v);
+  function ver(v) {
+    vista = v;
+    for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-pressed", String(b.dataset.v === v));
+    for (const s of document.querySelectorAll("main > section")) s.hidden = s.dataset.vista !== v;
+    cargar();
+  }
+
+  // ---- gráficos ----
+  function dias(e) {
+    const W = 600, H = 150, n = e.fechas.length, tope = Math.max(1, ...e.activos_por_dia, ...e.altas_por_dia);
+    const x = (i) => (i / Math.max(n - 1, 1)) * W, y = (v) => H - 6 - (v / tope) * (H - 16);
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "graf");
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Programas usados y altas por día");
+    const a = W / n;
+    e.altas_por_dia.forEach((v, i) => {
+      if (!v) return;
+      const r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", i * a + a * .25); r.setAttribute("width", a * .5); r.setAttribute("y", y(v)); r.setAttribute("height", H - 6 - y(v));
+      r.setAttribute("fill", "#F5B65C"); r.setAttribute("rx", 2); svg.append(r);
+    });
+    const pts = e.activos_por_dia.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+    const area = document.createElementNS(ns, "polygon"); area.setAttribute("points", `0,${H - 6} ${pts} ${W},${H - 6}`);
+    area.setAttribute("fill", "#7FE7F2"); area.setAttribute("opacity", ".12");
+    const lin = document.createElementNS(ns, "polyline"); lin.setAttribute("points", pts); lin.setAttribute("fill", "none");
+    lin.setAttribute("stroke", "#7FE7F2"); lin.setAttribute("stroke-width", "2"); lin.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.append(area, lin);
+    const f = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    return [svg, el("div", { class: "ejes" }, el("span", { text: f(e.fechas[0]) }),
+      el("span", { class: "leyenda" }, el("i", { style: "background:#7FE7F2" }), "programas usados", el("i", { style: "background:#F5B65C" }), "altas nuevas"),
+      el("span", { text: f(e.fechas[n - 1]) }))];
+  }
+  function barras(caja, obj, nombres) {
+    const lista = Object.entries(obj || {});
+    caja.replaceChildren();
+    if (!lista.length) { caja.append(el("p", { class: "vacio", text: "Sin datos todavía." })); return; }
+    const tope = Math.max(...lista.map(([, v]) => v), 1);
+    for (const [k, v] of lista.slice(0, 10)) {
+      caja.append(el("div", { class: "fila" }, el("span", { text: (nombres && nombres[k]) || k, title: k }),
+        el("i", {}, el("b", { style: `width:${(v / tope) * 100}%` })), el("em", { text: String(v) })));
+    }
+  }
+  const USOS = { voz: "Hablar con Nexo", vscode: "Mensajes a VS Code", ia: "Pestaña IA", movil: "Desde el móvil", pantalla: "Ver la pantalla", manos: "Órdenes al PC" };
+
+  function pintarResumen() {
+    const e = datos.estadisticas;
+    const kpi = (v, t, clase) => el("div", { class: `caja kpi ${clase || ""}` }, el("b", { text: String(v) }), el("span", { text: t }));
+    const dinero = (n) => `${n.toLocaleString("es-ES", { maximumFractionDigits: 2 })} $`;
+    $("kpis").replaceChildren(
+      kpi(e.total, "instalados"), kpi(e.conectadas, "conectados ahora"), kpi(e.activas_hoy, "usados hoy"), kpi(e.activas_7d, "usados esta semana"),
+      kpi(e.pagando, "pagando"), kpi(dinero(e.ingreso_mes), "al mes (cuotas)"), kpi(dinero(e.ingreso_altas), "en altas, desde siempre"),
+      kpi(e.bajas, "bajas", e.bajas ? "aviso" : ""), kpi(e.errores_nuevos, "errores nuevos", e.errores_nuevos ? "mal" : ""),
+      kpi(e.casos_sin_resolver, "casos sin resolver", e.casos_sin_resolver ? "aviso" : ""));
+    $("g-dias").replaceChildren(...dias(e));
+    barras($("g-versiones"), e.versiones); barras($("g-idiomas"), e.idiomas, { es: "Español", en: "Inglés", pt: "Portugués" });
+    barras($("g-sistemas"), e.sistemas); barras($("g-paises"), e.paises);
+    barras($("g-licencias"), { pagadas: e.pagando, "sin licencia": e.sin_licencia, caducadas: e.caducadas });
+    barras($("g-usos"), e.usos, USOS);
+  }
+  function pintarInstalaciones() {
+    const t = $("t-inst"); t.replaceChildren();
+    $("t-vacio").hidden = datos.instalaciones.length > 0;
+    for (const i of datos.instalaciones) {
+      const tr = el("tr", {},
+        el("td", {}, el("span", { class: `punto ${i.conectada ? "si" : ""}`, title: i.conectada ? "Conectado" : "Desconectado" })),
+        el("td", { class: "id", text: corto(i.id), title: i.id }), el("td", { text: i.version }), el("td", { text: i.so || "—" }),
+        el("td", { text: i.idioma || "—" }), el("td", { text: i.pais || "—" }),
+        el("td", {}, el("span", { class: `chapa ${i.licencia}`, text: LICENCIA[i.licencia] || i.licencia })),
+        el("td", { class: "id", text: i.clave || "—" }),
+        el("td", { text: fecha(i.primera) }), el("td", { text: hace(i.ultima) }),
+        el("td", { text: i.errores ? String(i.errores) : "—" }), el("td", { text: i.casos ? String(i.casos) : "—" }));
+      t.append(tr);
+    }
+  }
+  async function pintarErrores() {
+    const { errores } = await pedir("panel/errores");
+    const l = $("l-errores"); l.replaceChildren();
+    if (!errores.length) { l.append(el("div", { class: "caja" }, el("p", { class: "vacio", text: "Ningún error recibido. Cuando a un cliente le falle algo, sale aquí solo." }))); return; }
+    for (const x of errores) {
+      const visto = el("button", { class: "boton", type: "button", text: "Ya está visto", onclick: async () => { await pedir("panel/error_visto", { id: x.id }); cargar(); } });
+      l.append(el("article", { class: `caja error ${x.visto ? "visto" : ""}` },
+        el("header", {}, el("b", { text: `${x.veces} ${x.veces === 1 ? "vez" : "veces"}` }), el("span", { text: `versión ${x.version}` }),
+          el("span", { class: "id", text: corto(x.instalacion), title: x.instalacion }), el("span", { text: `última: ${hace(x.ultimo)}` }),
+          x.visto ? null : visto),
+        el("pre", { text: x.texto })));
+    }
+  }
+  // ---- reportes del asistente del servicio técnico (sin conversaciones: tema, tipo, resuelto y resumen) ----
+  const TEMAS = { voz: "Voz y micrófono", vscode: "VS Code", claude: "Claude", movil: "Móvil", pantalla: "Pantalla en el móvil",
+    tele: "Tele", arranque: "Arranque", instalacion: "Instalación", servicios: "Servicios y saldos", licencia_pago: "Licencia y pagos",
+    whatsapp_gmail: "WhatsApp y Gmail", ia: "IA, imágenes y vídeos", otro: "Otros" };
+  const TIPOS = { pregunta: "pregunta", queja: "queja", fallo: "fallo", otro: "otro" };
+  for (const b of document.querySelectorAll(".periodo button")) b.onclick = () => {
+    diasRep = Number(b.dataset.dias);
+    for (const x of document.querySelectorAll(".periodo button")) x.setAttribute("aria-pressed", String(x === b));
+    cargar();
+  };
+  $("r-tema").onchange = () => cargar(); $("r-abiertos").onchange = () => cargar();
+  function columnas(valores) {
+    const W = 600, H = 120, n = valores.length, tope = Math.max(1, ...valores), a = W / n;
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "graf");
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Casos por día");
+    valores.forEach((v, i) => {
+      if (!v) return;
+      const r = document.createElementNS(ns, "rect"), h = (v / tope) * (H - 10);
+      r.setAttribute("x", i * a + a * .15); r.setAttribute("width", a * .7); r.setAttribute("y", H - h); r.setAttribute("height", h);
+      r.setAttribute("fill", "#7FE7F2"); r.setAttribute("rx", 2);
+      const tt = document.createElementNS(ns, "title"); tt.textContent = `${v} ${v === 1 ? "caso" : "casos"}`; r.append(tt);
+      svg.append(r);
+    });
+    return svg;
+  }
+  async function pintarReportes() {
+    const r = await pedir(`panel/reportes?dias=${diasRep}`);
+    const kpi = (v, t, clase) => el("div", { class: `caja kpi ${clase || ""}` }, el("b", { text: String(v) }), el("span", { text: t }));
+    const tipo = r.por_tipo || {};
+    $("r-kpis").replaceChildren(kpi(r.total, `casos en ${r.dias} días`), kpi(r.resueltos, "resueltos por el asistente"),
+      kpi(r.sin_resolver, "sin resolver", r.sin_resolver ? "aviso" : ""), kpi(tipo.pregunta || 0, "preguntas"),
+      kpi(tipo.queja || 0, "quejas", tipo.queja ? "aviso" : ""), kpi(tipo.fallo || 0, "fallos", tipo.fallo ? "mal" : ""));
+    $("r-dias").replaceChildren(columnas(r.por_dia));
+    const sel = $("r-tema"), elegido = sel.value;
+    sel.replaceChildren(el("option", { value: "", text: "Todos" }),
+      ...Object.keys(r.por_tema).map((k) => el("option", { value: k, text: TEMAS[k] || k })));
+    sel.value = r.por_tema[elegido] ? elegido : "";
+    const tb = $("r-temas"); tb.replaceChildren();
+    for (const [k, v] of Object.entries(r.por_tema)) {
+      tb.append(el("tr", {}, el("td", { text: TEMAS[k] || k }), el("td", { text: String(v.total) }), el("td", { text: String(v.preguntas) }),
+        el("td", { text: String(v.quejas) }), el("td", { text: String(v.fallos) }),
+        el("td", { text: `${v.resueltos} (${Math.round((v.resueltos / v.total) * 100)} %)` })));
+    }
+    if (!tb.children.length) tb.append(el("tr", {}, el("td", { colspan: "6", class: "vacio", text: "Ningún caso todavía. Cuando un cliente escriba al servicio técnico, sale aquí." })));
+    const casos = r.casos.filter((c) => (!sel.value || c.tema === sel.value) && (!$("r-abiertos").checked || !c.resuelto));
+    $("r-casos").replaceChildren(...casos.map((c) => el("li", {},
+      el("time", { text: fecha(c.actualizado) }),
+      el("span", { class: "chapas" }, el("span", { class: "chapa", text: TEMAS[c.tema] || c.tema }),
+        el("span", { class: `chapa ${c.tipo}`, text: TIPOS[c.tipo] || c.tipo }),
+        el("span", { class: `chapa ${c.resuelto ? "si" : "no"}`, text: c.resuelto ? "resuelto" : "sin resolver" })),
+      el("span", { text: c.resumen }),
+      el("span", { class: "meta", text: `v${c.version} · ${c.idioma || "?"}` }))));
+    if (!casos.length) $("r-casos").append(el("li", { class: "vacio", text: "Nada con ese filtro." }));
+  }
+
+  let cargando = false;
+  async function cargar() {
+    if (!llave || cargando) return;
+    cargando = true;
+    try {
+      datos = await pedir("panel/datos");
+      const e = datos.estadisticas;
+      $("n-errores").hidden = !e.errores_nuevos; $("n-errores").textContent = e.errores_nuevos;
+      $("n-reportes").hidden = !e.casos_sin_resolver; $("n-reportes").textContent = e.casos_sin_resolver;
+      if (vista === "resumen") pintarResumen();
+      if (vista === "instalaciones") pintarInstalaciones();
+      if (vista === "errores") await pintarErrores();
+      if (vista === "reportes") await pintarReportes();
+      $("estado").textContent = `Actualizado ${new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+    } catch (er) {
+      if (er.message !== "llave") $("estado").textContent = "Sin conexión con el servidor: se reintenta solo";
+    } finally { cargando = false; }
+  }
+  if (!llave) pedirLlave(""); else cargar();
+  setInterval(() => { if (!document.hidden) cargar(); }, 15000);
+})();
+</script>
+<p style="text-align:center;font-size:11px;opacity:.5;margin:24px 0">Países por IP: <a href="https://db-ip.com" style="color:inherit">IP Geolocation by DB-IP</a></p>
+</body>
+</html>

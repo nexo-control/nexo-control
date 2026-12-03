@@ -22,9 +22,12 @@ POR_DEFECTO = {
     "navegador": None,         # se detecta solo
     "carpetas": {},            # Escritorio, Documentos… se detectan solas (carpetas de Windows)
     "puerto": 47400,
+    "bandeja": True,  # icono en los iconos ocultos; la pantalla del PC solo se abre al pulsar «Abrir Nexo»
+    "vscode_escondido": True,  # al arrancar, abrir VS Code y dejarlo escondido (Nexo le escribe igual)
     "palabra": "nexo",
     "tecla_hablar": "ctrl+f12",
     "modelo_whisper": "base",
+    "beam_whisper": 1,  # 5 acierta más con voz del móvil y tarda ~3 veces más
     "transcripcion": "local",   # «groq»: Whisper grande en la nube de Groq (gratis, más preciso; el audio sale del PC)
     "claude": {
         "ejecutable": "claude",
@@ -47,6 +50,12 @@ POR_DEFECTO = {
     "ciudad": {"nombre": "", "lat": None, "lon": None},
     # Plan Pro: servidor de NexoControl donde se activa la clave de licencia (se puede cambiar en config.json)
     "pro_servidor": "https://pro.getnexocontrol.com",
+    # Lo que cuesta Pro (se enseña en la pantalla de licencia; lo que se cobra lo decide el plan de PayPal)
+    "pro_precio": {"alta": 20, "mes": 5, "moneda": "USD"},
+    "pro_web": "https://getnexocontrol.com",
+    # Actualizaciones firmadas: dónde mira y la llave pública que tiene que firmarlas (herramientas/publicar_version.py)
+    "actualizaciones_url": "https://getnexocontrol.com/actualizaciones/ultima.json",
+    "actualizaciones_clave": "5+PtIq5Z2NoVGz/Eji9pJa7dcF2V5/XZ4Xdjhbytt9I=",
     # Móvil como micrófono a distancia. Los datos del VPS van en config.json (dependen de cada instalación).
     "movil": {
         "activo": False,
@@ -90,18 +99,48 @@ def _mezclar(base: dict, extra: dict) -> dict:
     return base
 
 
+IDIOMAS = ("en", "es", "pt")
+
+
+def idioma_instalacion(carpeta: Path) -> str | None:
+    """El idioma que eligió el cliente en el instalador (instalacion.json). Es el de partida hasta que configure Nexo."""
+    try:
+        i = json.loads((Path(carpeta) / "instalacion.json").read_text(encoding="utf-8")).get("idioma")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return i if i in IDIOMAS else None
+
+
 def cargar(ruta: Path | None = None) -> dict:
     ruta = Path(ruta) if ruta else CARPETA / "config.json"
     cfg = copy.deepcopy(POR_DEFECTO)
+    cfg["idioma"] = idioma_instalacion(ruta.parent) or cfg["idioma"]
     try:
         texto = ruta.read_text(encoding="utf-8")
     except OSError:
         return completar(cfg)  # sin config.json: valores por defecto
     try:
-        _mezclar(cfg, json.loads(texto))
+        datos = json.loads(texto)
+        _mezclar(cfg, datos)
     except ValueError as e:
         logging.error("config.json no se puede leer (%s): se usan los valores por defecto", e)
+        datos = {}
+    _licencia(cfg, datos, ruta)
     return completar(cfg)
+
+
+def _licencia(cfg: dict, datos: dict, ruta: Path) -> None:
+    """La clave de licencia va en la caja cifrada, no en config.json (las versiones viejas la tenían ahí: se mueve)."""
+    from . import secreto
+    try:
+        vieja = str(datos.get("licencia") or "") if isinstance(datos, dict) else ""
+        if vieja:
+            secreto.guardar("licencia", vieja)
+            datos.pop("licencia")
+            ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+        cfg["licencia"] = secreto.leer("licencia") or vieja
+    except (OSError, ValueError):
+        logging.warning("La licencia no se ha podido leer de la caja cifrada")
 
 
 def completar(cfg: dict) -> dict:

@@ -4,7 +4,7 @@ La clave de licencia es el número de la suscripción de PayPal (empieza por «I
 sale en su recibo. El servidor pregunta a PayPal si sigue activa. Si el cliente la cancela, conserva el servicio hasta
 que acaba el mes que ya pagó.
 
-Variables: PAYPAL_CLIENT_ID, PAYPAL_SECRET (la app de developer.paypal.com), PAYPAL_PLAN (P-…, el plan de 9 €/mes)
+Variables: PAYPAL_CLIENT_ID, PAYPAL_SECRET (la app de developer.paypal.com), PAYPAL_PLAN (P-…, el plan de 20 $ de alta y 5 $/mes)
 y PAYPAL_API (https://api-m.sandbox.paypal.com para pruebas; por defecto la real).
 
     python -m pro.paypal crear-plan      (una vez: crea el producto y el plan mensual y dice su número)

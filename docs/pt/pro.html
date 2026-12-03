@@ -31,7 +31,7 @@
 <meta name="twitter:title" content="NexoControl Pro · NexoControl">
 <meta name="twitter:description" content="Use o NexoControl pelo celular, de qualquer lugar, sem montar servidor.">
 <meta name="twitter:image" content="https://getnexocontrol.com/img/compartir_pt.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getnexocontrol.com/#org", "name": "NexoControl", "url": "https://getnexocontrol.com/", "logo": "https://getnexocontrol.com/icon-512.png", "email": "hola@getnexocontrol.com", "sameAs": ["https://github.com/nexo-control/nexo-control", "https://x.com/getnexocontrol", "https://www.facebook.com/people/NexoControl/61597019523471/", "https://alternativeto.net/software/nexocontrol/"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getnexocontrol.com/#org", "name": "NexoControl", "url": "https://getnexocontrol.com/", "logo": "https://getnexocontrol.com/icon-512.png", "email": "hola@getnexocontrol.com", "sameAs": ["https://github.com/nexo-control/nexo-control", "https://x.com/getnexocontrol", "https://www.instagram.com/vsnexocontrol/", "https://www.youtube.com/@getnexocontrol", "https://bsky.app/profile/getnexocontrol.com", "https://www.facebook.com/people/NexoControl/61597019523471/", "https://alternativeto.net/software/nexocontrol/"]}]}</script>
 <link rel="stylesheet" href="../fuentes/fuentes.css">
 <style>
   :root { --abisal: #06141B; --hondo: #0A1F29; --borde: #1B4252; --hielo: #7FE7F2; --niebla: #D3E6EA; --baja: #8FAEB6;
@@ -88,18 +88,18 @@
     <article>
       <h1>NexoControl Pro</h1>
 <p class="entrada">O NexoControl é grátis e vai continuar grátis. O Pro acrescenta uma coisa difícil de fazer sozinho: acessar o seu PC pelo celular quando você está fora de casa, pelo nosso servidor, sem configurar nada.</p>
-<p class="precio">€ 9 para começar e € 9 por mês</p>
-<p>Um pagamento de € 9 ao assinar e depois € 9 por mês. Cancele quando quiser.</p>
+<p class="precio">US$ 20 para começar e US$ 5 por mês</p>
+<p>Um pagamento de US$ 20 ao assinar e depois US$ 5 por mês. Cancele quando quiser.</p>
 <h2>O que inclui</h2>
 <ul><li>O seu próprio endereço privado para abrir o PC pelo celular, de qualquer lugar, com HTTPS.</li><li>Sem mexer no roteador, nas portas nem em servidor: cole a sua chave e pronto.</li><li>Até 3 computadores por assinatura.</li><li>Ajuda por e-mail em hola@getnexocontrol.com.</li></ul>
 <div class="pago" id="pago"><div id="boton-paypal"></div>
 <div id="hecho" hidden><p>Obrigado! A sua chave é:</p><div class="clave"><code id="clave"></code>
 <button type="button" id="copiar">Copiar</button></div><p>Guarde-a. Agora execute o comando do passo 3 com esta chave.</p></div></div>
-<script src="https://www.paypal.com/sdk/js?client-id=BAABuClh6C26GKJKKfPbHk3FJKDMWsUO6Uezy6z-6TbGOLbW7ez9A4--ugRyPyLPQQOMKWjKr-P5ZYA9Tg&vault=true&intent=subscription&currency=EUR&locale=pt_BR"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAABuClh6C26GKJKKfPbHk3FJKDMWsUO6Uezy6z-6TbGOLbW7ez9A4--ugRyPyLPQQOMKWjKr-P5ZYA9Tg&vault=true&intent=subscription&currency=USD&locale=pt_BR"></script>
 <script>
 paypal.Buttons({
   style: { shape: "pill", color: "blue", label: "subscribe" },
-  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-7XG08819PW7131335NMGQX3A" }),
+  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-4F60144604773592DNMI4H7Q" }),
   onApprove: (datos) => {
     document.getElementById("boton-paypal").hidden = true;
     document.getElementById("clave").textContent = datos.subscriptionID;
@@ -111,7 +111,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {
 });
 </script>
 <h2>Como funciona</h2>
-<ol><li>Assine com o PayPal aqui embaixo: € 9 agora e depois € 9 por mês.</li><li>O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele também aparece no recibo do PayPal.</li><li>No seu PC, na pasta do NexoControl, execute: <code>.venv\Scripts\python nexo_cli.py pro activar SUA-CHAVE</code> e reinicie o NexoControl.</li></ol>
+<ol><li>Assine com o PayPal aqui embaixo: US$ 20 agora e depois US$ 5 por mês.</li><li>O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele também aparece no recibo do PayPal.</li><li>No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. Toque em Ativar e depois feche o NexoControl e abra de novo.</li></ol>
 <h2>Cancele quando quiser</h2>
 <p>Cancele pela sua conta do PayPal (Configurações → Pagamentos → Pagamentos automáticos). Você continua com o Pro até o fim do mês já pago. O resto não muda: a versão grátis continua funcionando na sua rede de casa.</p>
       <p class="fecha">Última atualização: 30 de novembro de 2026</p>
@@ -123,7 +123,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {
   <div class="envoltura">
     <span>NexoControl · Licença MIT · Projeto independente, sem ligação com a Anthropic nem a Microsoft. Claude é uma marca da Anthropic; VS Code é uma marca da Microsoft.</span>
     <nav aria-label="Sobre o projeto e legal"><a href="pro.html" aria-current="page">NexoControl Pro</a><a href="guia-vscode-movil.html">VS Code pelo celular</a><a href="faq.html">Perguntas frequentes</a><a href="about.html">Quem somos e contato</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos de uso</a></nav>
-    <nav aria-label="Redes"><a href="https://github.com/nexo-control/nexo-control" rel="me noopener" target="_blank">GitHub</a> <a href="https://x.com/getnexocontrol" rel="me noopener" target="_blank">X</a> <a href="https://www.facebook.com/people/NexoControl/61597019523471/" rel="me noopener" target="_blank">Facebook</a></nav>
+    <nav aria-label="Redes"><a href="https://github.com/nexo-control/nexo-control" rel="me noopener" target="_blank">GitHub</a> <a href="https://www.instagram.com/vsnexocontrol/" rel="me noopener" target="_blank">Instagram</a> <a href="https://www.youtube.com/@getnexocontrol" rel="me noopener" target="_blank">YouTube</a> <a href="https://x.com/getnexocontrol" rel="me noopener" target="_blank">X</a> <a href="https://bsky.app/profile/getnexocontrol.com" rel="me noopener" target="_blank">Bluesky</a> <a href="https://www.facebook.com/people/NexoControl/61597019523471/" rel="me noopener" target="_blank">Facebook</a></nav>
   </div>
 </footer>
 </body>

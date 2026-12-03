@@ -15,10 +15,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paginas_legales as pl  # noqa: E402
 
-PRECIO = {"en": "€9 to start, then €9 a month", "es": "9 € al empezar y 9 € al mes", "pt": "€ 9 para começar e € 9 por mês"}
-DETALLE = {"en": "One payment of €9 when you subscribe, then €9 every month. Cancel any time.",
-           "es": "Un pago de 9 € al suscribirte y después 9 € cada mes. Cancela cuando quieras.",
-           "pt": "Um pagamento de € 9 ao assinar e depois € 9 por mês. Cancele quando quiser."}
+PRECIO = {"en": "$20 to start, then $5 a month", "es": "20 $ al empezar y 5 $ al mes", "pt": "US$ 20 para começar e US$ 5 por mês"}
+DETALLE = {"en": "One payment of $20 when you subscribe, then $5 every month. Cancel any time.",
+           "es": "Un pago de 20 $ al suscribirte y después 5 $ cada mes. Cancela cuando quieras.",
+           "pt": "Um pagamento de US$ 20 ao assinar e depois US$ 5 por mês. Cancele quando quiser."}
 
 TEXTO = {
     "en": {
@@ -31,11 +31,11 @@ TEXTO = {
                   "Up to 3 computers per subscription.",
                   "Email help at hola@getnexocontrol.com."],
         "como": "How it works",
-        "pasos": ["Subscribe with PayPal below: €9 now, then €9 a month.",
+        "pasos": ["Subscribe with PayPal below: $20 now, then $5 a month.",
                   "PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also "
                   "appears in your PayPal receipt.",
-                  "On your PC, in the NexoControl folder, run: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
-                  "YOUR-KEY</code> and restart NexoControl."],
+                  "On your PC, open NexoControl, go to the Services tab and paste the key in the License box. "
+                  "Press Activate, then close NexoControl and open it again."],
         "boton": "Subscribe", "pronto": "Subscriptions open very soon. Write to hola@getnexocontrol.com and we will "
                                         "tell you when they do.",
         "gracias": "Thank you! Your key is:", "copiar": "Copy", "copiado": "Copied",
@@ -55,11 +55,11 @@ TEXTO = {
                   "Hasta 3 ordenadores por suscripción.",
                   "Ayuda por correo en hola@getnexocontrol.com."],
         "como": "Cómo funciona",
-        "pasos": ["Suscríbete con PayPal aquí abajo: 9 € ahora y después 9 € al mes.",
+        "pasos": ["Suscríbete con PayPal aquí abajo: 20 $ ahora y después 5 $ al mes.",
                   "PayPal te da un número de suscripción que empieza por <code>I-</code>. Esa es tu clave. También sale "
                   "en el recibo de PayPal.",
-                  "En tu PC, en la carpeta de NexoControl, ejecuta: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
-                  "TU-CLAVE</code> y reinicia NexoControl."],
+                  "En tu PC, abre NexoControl, ve a la pestaña Servicios y pega la clave en el recuadro Licencia. "
+                  "Pulsa Activar y después cierra NexoControl y vuelve a abrirlo."],
         "boton": "Suscribirme", "pronto": "Las suscripciones se abren muy pronto. Escríbenos a hola@getnexocontrol.com y "
                                           "te avisamos.",
         "gracias": "¡Gracias! Tu clave es:", "copiar": "Copiar", "copiado": "Copiada",
@@ -79,11 +79,11 @@ TEXTO = {
                   "Até 3 computadores por assinatura.",
                   "Ajuda por e-mail em hola@getnexocontrol.com."],
         "como": "Como funciona",
-        "pasos": ["Assine com o PayPal aqui embaixo: € 9 agora e depois € 9 por mês.",
+        "pasos": ["Assine com o PayPal aqui embaixo: US$ 20 agora e depois US$ 5 por mês.",
                   "O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele "
                   "também aparece no recibo do PayPal.",
-                  "No seu PC, na pasta do NexoControl, execute: <code>.venv\\Scripts\\python nexo_cli.py pro activar "
-                  "SUA-CHAVE</code> e reinicie o NexoControl."],
+                  "No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. "
+                  "Toque em Ativar e depois feche o NexoControl e abra de novo."],
         "boton": "Assinar", "pronto": "As assinaturas abrem muito em breve. Escreva para hola@getnexocontrol.com e "
                                       "avisamos você.",
         "gracias": "Obrigado! A sua chave é:", "copiar": "Copiar", "copiado": "Copiada",
@@ -125,7 +125,7 @@ def cuerpo(idioma: str, cliente: str, plan: str) -> str:
         pago = f"""<div class="pago" id="pago"><div id="boton-paypal"></div>
 <div id="hecho" hidden><p>{t["gracias"]}</p><div class="clave"><code id="clave"></code>
 <button type="button" id="copiar">{t["copiar"]}</button></div><p>{t["tras"]}</p></div></div>
-<script src="https://www.paypal.com/sdk/js?client-id={escape(cliente)}&vault=true&intent=subscription&currency=EUR&locale={ {"en": "en_US", "es": "es_ES", "pt": "pt_BR"}[idioma] }"></script>
+<script src="https://www.paypal.com/sdk/js?client-id={escape(cliente)}&vault=true&intent=subscription&currency=USD&locale={ {"en": "en_US", "es": "es_ES", "pt": "pt_BR"}[idioma] }"></script>
 <script>
 paypal.Buttons({{
   style: {{ shape: "pill", color: "blue", label: "subscribe" }},

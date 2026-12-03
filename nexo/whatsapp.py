@@ -74,3 +74,56 @@ def enviar(texto: str, destino: str = "yo") -> dict:
     if delante and delante != v["hwnd"]:
         ventanas._primer_plano(delante)
     return resultado
+
+def _portapapeles_archivo(ruta: str) -> bool:
+    """Pone un archivo en el portapapeles (como «Copiar» en el Explorador) para pegarlo en WhatsApp como adjunto."""
+    import subprocess
+    orden = ("Add-Type -AssemblyName System.Windows.Forms; $c = New-Object System.Collections.Specialized.StringCollection; "
+             "$c.Add($env:NEXO_ARCHIVO) | Out-Null; [System.Windows.Forms.Clipboard]::SetFileDropList($c)")
+    import os
+    r = subprocess.run(["powershell", "-NoProfile", "-STA", "-Command", orden], capture_output=True, timeout=20,
+                       env={**os.environ, "NEXO_ARCHIVO": str(Path(ruta).resolve())})
+    return r.returncode == 0
+
+
+def enviar_archivo(ruta: str, destino: str = "yo", pie: str = "") -> dict:
+    """Manda una foto o un PDF como archivo (no como enlace): abre el chat, pega el archivo y pulsa Intro."""
+    import os
+
+    import keyboard
+
+    from . import ventanas, vista
+    if not Path(ruta).is_file():
+        return {"error": "no encuentro el archivo"}
+    n = numero(destino)
+    if not n:
+        return {"error": "Para un contacto por su nombre: abre WhatsApp, búscalo y adjúntalo a mano."}
+    delante = ventanas.user32.GetForegroundWindow()
+    antes = vista.miniatura()
+    os.startfile(enlace(n))
+    fin = time.time() + 10
+    v = None
+    while time.time() < fin:
+        v = next((x for x in ventanas.listar() if x["proceso"].lower().startswith("whatsapp")), None)
+        if v:
+            break
+        time.sleep(0.2)
+    if not v:
+        return {"error": "WhatsApp no se abrió."}
+    ventanas._primer_plano(v["hwnd"])
+    vista.esperar_cambio(antes, maximo=0.8 if delante == v["hwnd"] else 2)
+    if not _portapapeles_archivo(ruta):
+        return {"error": "no pude copiar el archivo"}
+    base = vista.miniatura()
+    keyboard.send("ctrl+v")
+    vista.esperar_cambio(base, maximo=3)  # sale la vista previa del adjunto
+    time.sleep(0.6)
+    if pie:
+        keyboard.write(pie[:200], delay=0.002)
+        time.sleep(0.2)
+    base = vista.miniatura()
+    keyboard.send("enter")
+    r = vista.esperar_cambio(base, maximo=4)
+    if delante and delante != v["hwnd"]:
+        ventanas._primer_plano(delante)
+    return {"hecho": f"archivo enviado a {destino}", "segundos_espera": r["segundos"]}

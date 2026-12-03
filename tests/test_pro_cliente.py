@@ -28,6 +28,9 @@ def test_activar_deja_el_pc_listo(tmp_path):
                  "puerto_vps": 48003, "pro": True}
     assert r["dominio"] == "a1b2c3d4e5.r.ejemplo.com"
     assert json.loads(cfg.read_text(encoding="utf-8"))["idioma"] == "es"  # no toca lo demás
+    from nexo import secreto
+    assert "CLAVE-1" not in cfg.read_text(encoding="utf-8")  # la licencia no queda en claro
+    assert secreto.leer("licencia") == "CLAVE-1"  # cifrada; la manda el latido
 
 
 def test_clave_mala_explica_por_que_y_no_toca_nada(tmp_path):

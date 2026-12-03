@@ -1,0 +1,1577 @@
+{
+  "es": {
+    "nombre": "Español",
+    "paso": "Paso {n} de {total}",
+    "pasos": [
+      "Bienvenida",
+      "Análisis",
+      "Programas",
+      "Claude",
+      "Control",
+      "Cerebro",
+      "Tus datos",
+      "Altas",
+      "Herramientas",
+      "Listo"
+    ],
+    "voz_on": "Voz activada",
+    "voz_off": "Voz desactivada",
+    "cerrar": "Cerrar",
+    "minimizar": "Minimizar",
+    "bienvenida": {
+      "titulo": "Vamos a dejar tu ordenador listo para Nexo",
+      "texto": "Te guío paso a paso y con mi voz. Yo hago el trabajo y tú solo decides.",
+      "detalle": "Primero analizaré las prestaciones de tu equipo para instalar NexoControl con la configuración que le dé el mejor rendimiento.",
+      "boton": "Empezar",
+      "voz": "Hola, soy Nexo. Voy a dejar tu ordenador listo para que puedas manejarlo con la voz y desde el móvil, estés donde estés. Yo me encargo de todo y te voy contando lo que hago. Cuando quieras, pulsa Empezar."
+    },
+    "permiso": {
+      "titulo": "¿Me dejas analizar tu ordenador?",
+      "texto": "Miraré qué programas tienes ya instalados, cuánta memoria y espacio libre hay y cómo está la conexión. Así solo instalo lo que falta y lo dejo todo ajustado a tu equipo.",
+      "lista": [
+        "Solo miro, no cambio nada sin preguntarte",
+        "Nada de lo que vea sale de tu ordenador",
+        "Tarda menos de un minuto"
+      ],
+      "boton": "Sí, analízalo",
+      "no": "Ahora no",
+      "voz": "Antes de instalar nada, necesito tu permiso para analizar el ordenador. Miraré qué programas tienes, cuánta memoria y espacio libre hay, y cómo va la conexión. Así solo instalo lo que te falta y lo dejo todo ajustado a tu equipo. No cambio nada sin preguntarte, y nada de lo que vea sale de tu ordenador."
+    },
+    "analisis": {
+      "titulo": "Analizando tu ordenador",
+      "texto": "Estoy mirando tu equipo, tus programas y las inteligencias artificiales que ya usas.",
+      "voz": "Perfecto. Estoy analizando tu ordenador: el equipo, los programas que tienes y las inteligencias artificiales que ya usas. Es solo un momento."
+    },
+    "informe": {
+      "titulo": "Esto es lo que tiene tu ordenador",
+      "texto_falta": "Instalaré lo que falta: {lista}. Lo que ya tienes no lo toco.",
+      "texto_todo": "Tienes todo lo necesario. No hace falta instalar ningún programa.",
+      "boton": "Seguir con la instalación",
+      "estados": {
+        "bien": "Listo",
+        "aviso": "Justo",
+        "falta": "Lo instalo"
+      },
+      "grupos": {
+        "equipo": "Tu equipo",
+        "programas": "Programas",
+        "ia": "Inteligencia artificial"
+      },
+      "items": {
+        "sistema": {
+          "nombre": "Sistema",
+          "bien": "{nombre}",
+          "aviso": "{nombre} · antiguo",
+          "falta": "—"
+        },
+        "procesador": {
+          "nombre": "Procesador",
+          "bien": "{nombre} · {hilos} hilos",
+          "aviso": "{nombre} · {hilos} hilos",
+          "falta": "—"
+        },
+        "memoria": {
+          "nombre": "Memoria",
+          "bien": "{gb} GB",
+          "aviso": "{gb} GB · algo justa",
+          "falta": "—"
+        },
+        "disco": {
+          "nombre": "Espacio libre",
+          "bien": "{gb} GB libres",
+          "aviso": "{gb} GB libres · poco espacio",
+          "falta": "—"
+        },
+        "grafica": {
+          "nombre": "Gráfica",
+          "bien": "{nombre}",
+          "aviso": "No la he podido leer",
+          "falta": "—"
+        },
+        "internet": {
+          "nombre": "Conexión",
+          "bien": "Conectado a internet",
+          "aviso": "Sin conexión",
+          "falta": "—"
+        },
+        "vscode": {
+          "nombre": "VS Code",
+          "bien": "Versión {version}",
+          "aviso": "No lo he podido comprobar",
+          "falta": "No está"
+        },
+        "claude": {
+          "nombre": "Claude",
+          "bien": "Versión {version}",
+          "aviso": "No lo he podido comprobar",
+          "falta": "No está",
+          "chapa_falta": "Te ayudo"
+        },
+        "python": {
+          "nombre": "Python",
+          "bien": "Versión {version}",
+          "aviso": "No lo he podido comprobar",
+          "falta": "No está"
+        },
+        "git": {
+          "nombre": "Git",
+          "bien": "Versión {version}",
+          "aviso": "No lo he podido comprobar",
+          "falta": "No está"
+        },
+        "node": {
+          "nombre": "Node.js",
+          "bien": "Versión {version}",
+          "aviso": "No lo he podido comprobar",
+          "falta": "No está"
+        },
+        "ffmpeg": {
+          "nombre": "FFmpeg",
+          "bien": "Versión {version}",
+          "aviso": "No lo he podido comprobar",
+          "falta": "No está"
+        },
+        "ias": {
+          "nombre": "IA que ya tienes",
+          "bien": "{lista}",
+          "vacio": "Ninguna instalada todavía",
+          "aviso": "No las he podido mirar",
+          "falta": "—"
+        },
+        "cerebro": {
+          "nombre": "Cerebro de Claude",
+          "bien": "{habilidades} habilidades · no lo toco, lo completo",
+          "aviso": "No lo he podido mirar",
+          "falta": "No tienes todavía"
+        }
+      },
+      "voz": "Ya está. En pantalla tienes el informe de tu ordenador. En verde, lo que ya tienes y no voy a tocar. En ámbar, lo que te falta, que lo instalo yo. Cuando lo hayas visto, pulsa Seguir con la instalación."
+    },
+    "informe_todo": {
+      "voz": "Ya está. En pantalla tienes el informe de tu ordenador. Tienes todo lo necesario, así que no hace falta instalar ningún programa. Cuando lo hayas visto, pulsa Seguir con la instalación."
+    },
+    "programas": {
+      "titulo": "Preparando tu ordenador",
+      "texto": "Antes de tocar nada guardo una copia de seguridad de lo que ya tienes. Después instalo lo que falta. Si Windows te pide permiso, pulsa Sí.",
+      "texto_listo": "Listo. Ya tienes todos los programas que hacen falta.",
+      "texto_pagina": "Te he abierto la página de lo que no he podido instalar solo. Descárgalo desde ahí y pulsa Seguir.",
+      "boton": "Seguir",
+      "sin_programas": "Ya tienes todos los programas",
+      "copia": {
+        "nombre": "Copia de seguridad",
+        "pendiente": "En espera",
+        "haciendo": "Guardando tu VS Code y tu cerebro…",
+        "hecha": "Guardada",
+        "nada": "No hacía falta: no había nada tuyo",
+        "fallo": "No se ha podido hacer: no tocaré nada tuyo"
+      },
+      "estados": {
+        "pendiente": "En espera",
+        "instalando": "Instalando…",
+        "hecho": "Instalado",
+        "pagina": "Página abierta para descargarlo"
+      },
+      "voz": "Ahora preparo tu ordenador. Antes de tocar nada, guardo una copia de seguridad de lo que ya tienes, para que puedas dejarlo todo como estaba si algún día quieres. Después instalo lo que falta. Si Windows te pide permiso, pulsa Sí.",
+      "para": {
+        "copia": "Para dejarlo todo como estaba si no te convence",
+        "vscode": "El programa donde vive Claude, el cerebro de Nexo",
+        "python": "Hace funcionar a Nexo y sus herramientas",
+        "git": "Guarda versiones de tu trabajo y descarga herramientas",
+        "node": "Lo usan muchas de las herramientas que te pongo",
+        "ffmpeg": "Para que Nexo trabaje con audio y vídeo"
+      },
+      "texto_sin_copia": "No he podido hacer la copia de seguridad, así que no tocaré nada de tu VS Code ni de tu cerebro. Los programas ya están."
+    },
+    "programas_listo": {
+      "voz": "Listo. Ya tienes todos los programas que hacen falta. Pulsa Seguir y vamos con Claude."
+    },
+    "voz_vscode": {
+      "voz": "Instalando VS Code. Es el programa donde vive Claude, el cerebro de Nexo."
+    },
+    "voz_python": {
+      "voz": "Instalando Python. Con él funcionan Nexo y sus herramientas."
+    },
+    "voz_git": {
+      "voz": "Instalando Git. Sirve para guardar versiones de tu trabajo y descargar herramientas."
+    },
+    "voz_node": {
+      "voz": "Instalando Node.js. Lo usan muchas de las herramientas que te voy a poner."
+    },
+    "voz_ffmpeg": {
+      "voz": "Instalando FFmpeg. Es lo que permite a Nexo trabajar con audio y vídeo."
+    },
+    "programas_sin_copia": {
+      "voz": "No he podido hacer la copia de seguridad, así que no voy a tocar nada de tu VS Code ni de tu cerebro. Los programas ya están. Pulsa Seguir y vamos con Claude."
+    },
+    "claude": {
+      "titulo": "Conectando a Claude",
+      "texto": "Claude es el cerebro de Nexo. Nexo usa tu suscripción de Claude (Pro o superior), así no pagas nada aparte por lo que le pidas.",
+      "texto_entrando": "Te he abierto la página de Claude en el navegador. Entra con tu cuenta, o créala si no tienes, y vuelve aquí: lo detecto solo.",
+      "texto_gratis": "Tu cuenta de Claude es gratuita y Nexo necesita el plan Pro o superior. Mejóralo en la página de planes y vuelve aquí: lo detecto solo.",
+      "texto_listo": "Listo. Claude ya está conectado.",
+      "abrir_otra": "Abrir otra vez la página de Claude",
+      "mejorar": "Ver los planes de Claude",
+      "boton": "Seguir",
+      "extension": {
+        "nombre": "Extensión de Claude",
+        "para": "Para hablar con Claude desde VS Code",
+        "pendiente": "En espera",
+        "instalando": "Instalando…",
+        "hecho": "Instalada",
+        "pagina": "Página abierta para instalarla"
+      },
+      "cuenta": {
+        "nombre": "Tu cuenta de Claude",
+        "para": "Con ella piensa Nexo",
+        "comprobando": "Comprobando…",
+        "esperando": "Esperando a que entres…",
+        "gratis": "Cuenta gratuita: hace falta Pro",
+        "lista": "Sesión iniciada · plan {plan}"
+      },
+      "voz": "Ahora conecto a Claude, el cerebro de Nexo. Si ya tienes la sesión iniciada, no tienes que hacer nada. Si no, te abro la página de Claude: entra con tu cuenta, o créala, y vuelve aquí. Hace falta el plan Pro o superior."
+    },
+    "claude_gratis": {
+      "voz": "Tu cuenta de Claude es gratuita, y Nexo necesita el plan Pro o superior. Pulsa Ver los planes de Claude, mejóralo y vuelve aquí. Lo detecto solo."
+    },
+    "claude_listo": {
+      "voz": "Listo. Claude ya está conectado. Pulsa Seguir."
+    },
+    "control": {
+      "titulo": "Instalando NexoControl",
+      "texto": "Ahora pongo el programa con el que Nexo maneja tu ordenador: abre programas, mira la pantalla, escribe y habla contigo. Tarda unos minutos.",
+      "texto_listo": "Listo. Nexo ya está en marcha, escondido junto al reloj.",
+      "texto_fallo": "Algo no ha salido bien: {error}",
+      "reintentar": "Volver a intentarlo",
+      "boton": "Seguir",
+      "estados": {
+        "pendiente": "En espera",
+        "instalando": "Instalando…",
+        "hecho": "Hecho",
+        "fallo": "No ha salido bien"
+      },
+      "fases": {
+        "copiar": {
+          "nombre": "Programa NexoControl",
+          "para": "Los ficheros de Nexo, en tu carpeta de programas"
+        },
+        "paquetes": {
+          "nombre": "Piezas de Nexo",
+          "para": "Para oírte, hablarte y ver tu pantalla"
+        },
+        "voz": {
+          "nombre": "Reconocimiento de voz",
+          "para": "Entiende lo que dices aquí mismo, en tu ordenador"
+        },
+        "accesos": {
+          "nombre": "Arranque con Windows",
+          "para": "Nexo se enciende solo, escondido junto al reloj"
+        },
+        "arranque": {
+          "nombre": "Nexo en marcha",
+          "para": "Listo para que le pidas cosas"
+        }
+      },
+      "voz": "Ahora instalo NexoControl, el programa con el que Nexo maneja tu ordenador: abre programas, mira la pantalla, escribe y habla contigo. Tarda unos minutos. Te voy contando."
+    },
+    "control_listo": {
+      "voz": "Listo. Nexo ya está en marcha, escondido junto al reloj. Pulsa Seguir."
+    },
+    "control_fallo": {
+      "voz": "Algo no ha salido bien. Tienes el motivo en pantalla. Pulsa Volver a intentarlo."
+    },
+    "voz_paquetes": {
+      "voz": "Ahora pongo las piezas con las que Nexo te oye, te habla y ve tu pantalla."
+    },
+    "voz_voz": {
+      "voz": "Ahora descargo el reconocimiento de voz. Así Nexo entiende lo que dices aquí mismo, en tu ordenador."
+    },
+    "voz_accesos": {
+      "voz": "Ahora hago que Nexo arranque con Windows, escondido junto al reloj."
+    },
+    "cerebro": {
+      "titulo": "Tu cerebro de Claude",
+      "texto_nuevo": "Todavía no tienes cerebro: te pongo el de Nexo, con sus normas de trabajo y {n} habilidades. Quita lo que no quieras.",
+      "texto_tiene": "He revisado tu cerebro. Lo tuyo se queda igual: no cambio ni sobrescribo nada, solo te añado lo que te falta.",
+      "copia": "Antes de empezar guardé una copia de seguridad de tu VS Code y de tu cerebro. Si después no te convence, Nexo lo deja todo como estaba.",
+      "suyas": "Tus habilidades ({n}) se quedan como están",
+      "ya_la_tienes": "Ya la tienes",
+      "normas": {
+        "nombre": "Normas de trabajo",
+        "para": "Claude te habla en tu idioma y cuida tus claves",
+        "para_anadir": "Tus normas se quedan; solo les sumo una línea al final que enlaza estas"
+      },
+      "normas_ya": "Ya están puestas",
+      "aviso_normas": "Sin las normas, Claude no sabrá que tiene que hablarte en tu idioma ni cuidar tus claves.",
+      "aviso_dependen": "Las normas usan {lista}: si las quitas, esa parte no funcionará.",
+      "boton": "Instalar lo marcado ({n})",
+      "titulo_instalando": "Completando tu cerebro",
+      "texto_instalando": "Voy poniendo cada habilidad. Debajo de cada una tienes para qué sirve.",
+      "texto_listo": "Listo. Tu cerebro tiene {n} cosas nuevas.",
+      "texto_fallos": "Listo, aunque {n} no se pudieron poner (necesitan internet). Puedes seguir igual.",
+      "seguir": "Seguir",
+      "estados": {
+        "pendiente": "En espera",
+        "instalando": "Poniendo…",
+        "hecho": "Puesta",
+        "fallo": "No se pudo"
+      },
+      "voz": "Ahora el cerebro de Claude: sus normas de trabajo y sus habilidades, que son las cosas que sabe hacer. Te enseño todas, con para qué sirve cada una. Quita lo que no quieras y pulsa Instalar.",
+      "texto_fallos_uno": "Listo, aunque una no se pudo poner (necesita internet). Puedes seguir igual.",
+      "preparando": "Revisando lo que ya tiene tu cerebro para no repetir ni pisar nada…",
+      "texto_error": "No he podido preparar la lista de habilidades. Puedes volver a intentarlo o seguir sin ellas y ponerlas más tarde.",
+      "reintentar": "Volver a intentarlo",
+      "saltar": "Seguir sin ellas",
+      "revisado": {
+        "titulo": "Lo que he visto en tu cerebro",
+        "habilidades": "{n} habilidades tuyas",
+        "complementos": "{n} más en tus complementos",
+        "normas": "Tus normas de trabajo",
+        "ya": "{n} de Nexo ya las tienes",
+        "anado": "Te añado {n}",
+        "nada": "No te falta ninguna"
+      }
+    },
+    "cerebro_tiene": {
+      "voz": "He revisado tu cerebro antes de tocar nada. Lo que ya tienes se queda igual: no cambio ni sobrescribo nada tuyo, solo te añado lo que te falta, y arriba ves qué. Además guardé una copia de seguridad, así que si algo no te convence, vuelves a como estaba. Cuando quieras, pulsa el botón de abajo."
+    },
+    "cerebro_instalando": {
+      "voz": "Voy poniendo cada habilidad. En pantalla tienes para qué sirve cada una."
+    },
+    "cerebro_listo": {
+      "voz": "Listo. Tu cerebro ya está completo. Pulsa Seguir."
+    },
+    "datos": {
+      "titulo": "Tus datos",
+      "texto": "Con estos datos Nexo rellena por ti altas y formularios. Rellena solo lo que quieras.",
+      "seguro": "Se quedan en tu ordenador, cifrados con tu cuenta de Windows, y no se mandan a ningún sitio. Nunca te pido una tarjeta: si algún día algo la necesita, te lo pregunto antes.",
+      "campos": {
+        "nombre": "Nombre",
+        "apellidos": "Apellidos",
+        "correo": "Gmail",
+        "telefono": "Teléfono",
+        "nacimiento": "Fecha de nacimiento",
+        "documento": "DNI, NIE o pasaporte",
+        "direccion": "Dirección",
+        "ciudad": "Ciudad",
+        "codigo_postal": "Código postal",
+        "provincia": "Provincia",
+        "pais": "País",
+        "empresa": "Empresa (si tienes)"
+      },
+      "boton": "Guardar y seguir",
+      "saltar": "Ahora no",
+      "guardado": "Guardado.",
+      "voz": "Ahora tus datos: nombre, Gmail, teléfono y dirección. Sirven para que Nexo rellene por ti las altas y los formularios. Se quedan en tu ordenador, cifrados, y nunca te pido una tarjeta. Rellena lo que quieras y pulsa Guardar."
+    },
+    "altas": {
+      "titulo": "Altas en las IA gratis",
+      "texto": "¿Te doy de alta en estas IA gratuitas? Así Nexo usa las gratis para casi todo y solo pagas lo que de verdad necesites.",
+      "como": "Elige tu cuenta y entra en ella en el navegador. Nexo hará las altas solo al terminar. Aquí no se guarda ninguna contraseña.",
+      "cuenta": "Cuenta",
+      "ya": "Ya hecha",
+      "boton": "Sí, dame de alta ({n})",
+      "saltar": "Ahora no",
+      "listo": "Apuntado. Cuando termine la instalación, Nexo hará estas {n} altas él solo.",
+      "voz": "Ahora lo más importante para gastar poco. Con tu permiso, Nexo te da de alta en las inteligencias artificiales gratuitas, y así solo pagas las suscripciones que necesites. Pulsa Google o Microsoft, entra en tu cuenta, y Nexo hará las altas él solo al terminar la instalación.",
+      "google": "Continuar con Google",
+      "microsoft": "Continuar con Microsoft",
+      "microsoft_detalle": "Hotmail, Outlook o Live",
+      "sin_cuenta": "Elige con qué cuenta quieres darte de alta.",
+      "abierto_google": "Se ha abierto Google en tu navegador: entra en tu cuenta y vuelve aquí. Si ya estabas dentro, no hace falta nada.",
+      "abierto_microsoft": "Se ha abierto Microsoft en tu navegador: entra y vuelve aquí. Las IA que no tengan botón de Microsoft se saltan."
+    },
+    "herramientas": {
+      "titulo": "Herramientas de Claude",
+      "texto": "Complementos que hacen a Claude experto en más cosas. Y puede ser cualquier cosa que te imagines: solo pídela. Si no la tengo, la busco, la descargo, me la instalo y creo lo que me hayas pedido.",
+      "tipos": {
+        "plugin": "Complemento",
+        "mcp": "Conexión"
+      },
+      "boton": "Instalar lo marcado ({n})",
+      "saltar": "Ahora no",
+      "titulo_instalando": "Instalando herramientas",
+      "texto_instalando": "Voy poniendo cada una. Debajo tienes para qué sirve.",
+      "texto_listo": "Listo. Claude tiene {n} herramientas nuevas.",
+      "texto_fallos": "Listo, aunque {n} no se pudieron poner. Puedes pedírselas a Nexo cuando quieras.",
+      "seguir": "Seguir",
+      "estados": {
+        "pendiente": "En espera",
+        "instalando": "Instalando…",
+        "hecho": "Instalada",
+        "fallo": "No se pudo"
+      },
+      "voz": "Casi está. Ahora las herramientas de Claude, como manejar el navegador o el posicionamiento en Google. Con lo que ya te he puesto, también lleva tus redes, maneja los aparatos de casa, sigue tu trabajo en el ordenador y crea música, vídeos, documentos y diseños 3D. Y esto es lo más importante: puede ser cualquier cosa que te imagines. Solo tienes que pedirla. Si no la tengo instalada, la busco, la descargo, me la instalo y creo lo que me hayas pedido. Pulsa Instalar.",
+      "texto_fallos_uno": "Listo, aunque una no se pudo poner. Puedes pedírsela a Nexo cuando quieras.",
+      "sabe_titulo": "Y además ya sabe…",
+      "sabe": [
+        {
+          "nombre": "Redes sociales",
+          "para": "Escribe, programa y publica tus posts y vídeos, y mira qué funciona"
+        },
+        {
+          "nombre": "Los aparatos de tu casa",
+          "para": "Aprende a manejar teles, luces y enchufes que vayan por wifi"
+        },
+        {
+          "nombre": "Tu trabajo en el ordenador",
+          "para": "Ve lo que estás haciendo y lo sigue o lo controla desde el móvil"
+        },
+        {
+          "nombre": "Música",
+          "para": "Crea canciones y música de fondo para tus vídeos"
+        },
+        {
+          "nombre": "Vídeo",
+          "para": "Monta reels y vídeos animados, y vídeos con IA"
+        },
+        {
+          "nombre": "Imágenes y diseño",
+          "para": "Fotos, carteles, logotipos y el diseño de tus webs"
+        },
+        {
+          "nombre": "Documentos",
+          "para": "Informes, presentaciones, hojas de cálculo y PDF"
+        },
+        {
+          "nombre": "Diseños 3D",
+          "para": "Piezas listas para tu impresora 3D"
+        }
+      ]
+    },
+    "herramientas_listo": {
+      "voz": "Herramientas listas. Pulsa Seguir."
+    },
+    "listo": {
+      "titulo": "Ya está todo",
+      "texto": "NexoControl ya funciona. Lo tienes junto al reloj de Windows y en tu móvil.",
+      "diapos": [
+        {
+          "titulo": "Tu VS Code en el móvil",
+          "texto": "Nexo está hecho sobre todo para manejar VS Code desde el móvil: ves cómo va tu trabajo y le das órdenes a Claude aunque no estés en casa."
+        },
+        {
+          "titulo": "Programador, asistente y administrador",
+          "texto": "Nexo es tu programador, tu asistente personal y tu administrador. Crea lo que te imagines: webs, vídeos, informes o diseños para impresoras 3D. Solo tienes que pedírselo; si le falta algo, lo busca, se lo instala y te lo hace él solo."
+        },
+        {
+          "titulo": "Webs, vídeos e imágenes",
+          "texto": "Te hace páginas web y tiendas online completas, y crea vídeos e imágenes con IA: anuncios, reels o carteles."
+        },
+        {
+          "titulo": "Correos, mensajes y redes",
+          "texto": "Manda correos y mensajes de WhatsApp por ti. Te abre una red social y la lleva: prepara las publicaciones y hace los vídeos en automático."
+        },
+        {
+          "titulo": "Que te encuentren",
+          "texto": "Trabaja el SEO de tus páginas para que salgan mejor en Google y te ayuda a mover tu Instagram para que llegue a más gente."
+        },
+        {
+          "titulo": "Tu ordenador y tu casa",
+          "texto": "Desde el móvil ves y manejas el ordenador estés donde estés. Y si tus luces, teles o aspiradoras van por wifi, puede aprender a manejarlas."
+        },
+        {
+          "titulo": "Aprende de ti",
+          "texto": "Apunta lo que vais haciendo y cómo te gustan las cosas. Cuanto más lo usas, mejor te entiende."
+        },
+        {
+          "titulo": "Gasta lo mínimo",
+          "texto": "Usa las IA gratis para casi todo y solo tira de Claude para lo difícil. Si algo no te convence, en Servicios puedes dejarlo todo como estaba."
+        },
+        {
+          "titulo": "Enlaza tu móvil",
+          "texto": "Al acabar, Nexo se abre solo y te enseña el código para enlazar el móvil. Abre la cámara del móvil, apunta al código y toca el enlace que aparece: Nexo quedará enlazado a tu móvil."
+        }
+      ],
+      "siguiente": "Siguiente",
+      "saltar": "Saltar la explicación",
+      "boton": "Abrir Nexo",
+      "abriendo": "Abriendo Nexo…",
+      "voz": "Ya está todo. Ahora te cuento bien todo lo que puede hacer Nexo."
+    },
+    "restablecer": {
+      "boton": "Dejarlo como estaba",
+      "texto": "Ya instalaste NexoControl en este ordenador. Si no te convence, devuelvo tu VS Code y tu cerebro de Claude a como estaban el {fecha}.",
+      "seguro": "¿Seguro? Pulsa otra vez",
+      "haciendo": "Devolviendo tus ajustes…",
+      "hecho": "Hecho: VS Code y tu cerebro están como antes. Cierra VS Code y ábrelo otra vez.",
+      "fallo": "No se ha podido. Prueba otra vez o escríbele al asistente desde Servicios."
+    },
+    "listo_1": {
+      "voz": "Nexo está hecho sobre todo para manejar VS Code desde el móvil. Ves tu trabajo y le das órdenes a Claude desde fuera de casa."
+    },
+    "listo_2": {
+      "voz": "Nexo es tu programador, tu asistente personal y tu administrador. Crea lo que te imagines: webs, vídeos, informes o diseños para impresoras 3D. Solo tienes que pedírselo. Si le falta algo, lo busca, se lo instala y te lo hace todo él solo."
+    },
+    "listo_3": {
+      "voz": "Te hace páginas web y tiendas online, y crea vídeos e imágenes con inteligencia artificial."
+    },
+    "listo_4": {
+      "voz": "Manda correos y mensajes por ti, y lleva tus redes sociales: prepara las publicaciones y hace los vídeos solo."
+    },
+    "listo_5": {
+      "voz": "Trabaja el SEO de tus páginas para que salgan en Google, y mueve tu Instagram para que llegue a más gente."
+    },
+    "listo_6": {
+      "voz": "Desde el móvil manejas el ordenador estés donde estés, y también los aparatos de casa que vayan por wifi."
+    },
+    "listo_7": {
+      "voz": "Aprende de ti: cuanto más lo usas, mejor te entiende."
+    },
+    "listo_8": {
+      "voz": "Y usa las inteligencias artificiales gratis para casi todo."
+    },
+    "listo_9": {
+      "voz": "Por último, enlaza tu móvil. Ahora Nexo se abre solo y te enseña el código. Abre la cámara del móvil, apunta al código y toca el enlace que aparece. Y listo, ya lo tienes en el móvil."
+    }
+  },
+  "en": {
+    "nombre": "English",
+    "paso": "Step {n} of {total}",
+    "pasos": [
+      "Welcome",
+      "Check",
+      "Programs",
+      "Claude",
+      "Control",
+      "Brain",
+      "Your details",
+      "Sign-ups",
+      "Tools",
+      "Done"
+    ],
+    "voz_on": "Voice on",
+    "voz_off": "Voice off",
+    "cerrar": "Close",
+    "minimizar": "Minimize",
+    "bienvenida": {
+      "titulo": "Let's get your computer ready for Nexo",
+      "texto": "I'll guide you step by step, out loud. I do the work, you just decide.",
+      "detalle": "First, I'll analyze your computer's specs so NexoControl is installed with the settings that give it the best performance.",
+      "boton": "Start",
+      "voz": "Hi, I'm Nexo. I'm going to get your computer ready so you can run it with your voice and from your phone, wherever you are. I'll take care of everything and tell you what I'm doing as I go. Whenever you're ready, press Start."
+    },
+    "permiso": {
+      "titulo": "Can I check your computer?",
+      "texto": "I'll look at which programs you already have, how much memory and free space there is, and how your connection is doing. That way I only install what's missing and tune everything to your machine.",
+      "lista": [
+        "I only look, I won't change anything without asking",
+        "Nothing I see leaves your computer",
+        "It takes less than a minute"
+      ],
+      "boton": "Yes, check it",
+      "no": "Not now",
+      "voz": "Before I install anything, I need your permission to check your computer. I'll look at which programs you have, how much memory and free space there is, and how your connection is doing. That way I only install what's missing and tune everything to your machine. I won't change anything without asking, and nothing I see leaves your computer."
+    },
+    "analisis": {
+      "titulo": "Analyzing your computer",
+      "texto": "I'm checking your hardware, your programs and the AI tools you already use.",
+      "voz": "Great. I'm analyzing your computer: the hardware, the programs you have and the AI tools you already use. It only takes a moment."
+    },
+    "informe": {
+      "titulo": "Here's what your computer has",
+      "texto_falta": "I'll install what's missing: {lista}. I won't touch what you already have.",
+      "texto_todo": "You have everything you need. No programs need to be installed.",
+      "boton": "Continue installation",
+      "estados": {
+        "bien": "Ready",
+        "aviso": "Tight",
+        "falta": "I'll install it"
+      },
+      "grupos": {
+        "equipo": "Your computer",
+        "programas": "Programs",
+        "ia": "Artificial intelligence"
+      },
+      "items": {
+        "sistema": {
+          "nombre": "System",
+          "bien": "{nombre}",
+          "aviso": "{nombre} · old",
+          "falta": "—"
+        },
+        "procesador": {
+          "nombre": "Processor",
+          "bien": "{nombre} · {hilos} threads",
+          "aviso": "{nombre} · {hilos} threads",
+          "falta": "—"
+        },
+        "memoria": {
+          "nombre": "Memory",
+          "bien": "{gb} GB",
+          "aviso": "{gb} GB · a bit tight",
+          "falta": "—"
+        },
+        "disco": {
+          "nombre": "Free space",
+          "bien": "{gb} GB free",
+          "aviso": "{gb} GB free · low space",
+          "falta": "—"
+        },
+        "grafica": {
+          "nombre": "Graphics",
+          "bien": "{nombre}",
+          "aviso": "I couldn't read it",
+          "falta": "—"
+        },
+        "internet": {
+          "nombre": "Connection",
+          "bien": "Connected to the internet",
+          "aviso": "Offline",
+          "falta": "—"
+        },
+        "vscode": {
+          "nombre": "VS Code",
+          "bien": "Version {version}",
+          "aviso": "I couldn't check it",
+          "falta": "Not installed"
+        },
+        "claude": {
+          "nombre": "Claude",
+          "bien": "Version {version}",
+          "aviso": "I couldn't check it",
+          "falta": "Not installed",
+          "chapa_falta": "I'll help"
+        },
+        "python": {
+          "nombre": "Python",
+          "bien": "Version {version}",
+          "aviso": "I couldn't check it",
+          "falta": "Not installed"
+        },
+        "git": {
+          "nombre": "Git",
+          "bien": "Version {version}",
+          "aviso": "I couldn't check it",
+          "falta": "Not installed"
+        },
+        "node": {
+          "nombre": "Node.js",
+          "bien": "Version {version}",
+          "aviso": "I couldn't check it",
+          "falta": "Not installed"
+        },
+        "ffmpeg": {
+          "nombre": "FFmpeg",
+          "bien": "Version {version}",
+          "aviso": "I couldn't check it",
+          "falta": "Not installed"
+        },
+        "ias": {
+          "nombre": "AI you already have",
+          "bien": "{lista}",
+          "vacio": "None installed yet",
+          "aviso": "I couldn't check them",
+          "falta": "—"
+        },
+        "cerebro": {
+          "nombre": "Claude's brain",
+          "bien": "{habilidades} skills · I'll add to it, not change it",
+          "aviso": "I couldn't check it",
+          "falta": "None yet"
+        }
+      },
+      "voz": "Done. On screen you have your computer's report. In green, what you already have, which I won't touch. In amber, what's missing, which I'll install for you. When you've had a look, press Continue installation."
+    },
+    "informe_todo": {
+      "voz": "Done. On screen you have your computer's report. You have everything you need, so no programs need to be installed. When you've had a look, press Continue installation."
+    },
+    "programas": {
+      "titulo": "Getting your computer ready",
+      "texto": "Before changing anything, I'll save a backup of what you already have. Then I'll install what's missing. If Windows asks for permission, click Yes.",
+      "texto_listo": "All set. You have every program you need.",
+      "texto_pagina": "I've opened the page for anything I couldn't install myself. Download it from there and click Continue.",
+      "boton": "Continue",
+      "sin_programas": "You already have every program",
+      "copia": {
+        "nombre": "Backup",
+        "pendiente": "Waiting",
+        "haciendo": "Saving your VS Code and your brain…",
+        "hecha": "Saved",
+        "nada": "Not needed: nothing of yours to change",
+        "fallo": "It couldn't be done: I won't touch anything of yours"
+      },
+      "estados": {
+        "pendiente": "Waiting",
+        "instalando": "Installing…",
+        "hecho": "Installed",
+        "pagina": "Download page opened"
+      },
+      "voz": "Now I'll get your computer ready. Before changing anything, I'll save a backup of what you already have, so you can put everything back the way it was if you ever want to. Then I'll install what's missing. If Windows asks for permission, click Yes.",
+      "para": {
+        "copia": "So you can put everything back if you're not convinced",
+        "vscode": "The program where Claude, Nexo's brain, lives",
+        "python": "Runs Nexo and its tools",
+        "git": "Keeps versions of your work and downloads tools",
+        "node": "Used by many of the tools I'm setting up",
+        "ffmpeg": "Lets Nexo work with audio and video"
+      },
+      "texto_sin_copia": "I couldn't make the backup, so I won't touch anything in your VS Code or your brain. The programs are ready."
+    },
+    "programas_listo": {
+      "voz": "All set. You have every program you need. Click Continue and let's set up Claude."
+    },
+    "voz_vscode": {
+      "voz": "Installing VS Code. It's the program where Claude, Nexo's brain, lives."
+    },
+    "voz_python": {
+      "voz": "Installing Python. Nexo and its tools run on it."
+    },
+    "voz_git": {
+      "voz": "Installing Git. It keeps versions of your work and downloads tools."
+    },
+    "voz_node": {
+      "voz": "Installing Node.js. Many of the tools I'm going to set up use it."
+    },
+    "voz_ffmpeg": {
+      "voz": "Installing FFmpeg. It lets Nexo work with audio and video."
+    },
+    "programas_sin_copia": {
+      "voz": "I couldn't make the backup, so I won't touch anything in your VS Code or your brain. The programs are ready. Click Continue and let's set up Claude."
+    },
+    "claude": {
+      "titulo": "Connecting Claude",
+      "texto": "Claude is Nexo's brain. Nexo uses your Claude subscription (Pro or higher), so you don't pay anything extra for what you ask.",
+      "texto_entrando": "I've opened the Claude page in your browser. Sign in, or create an account if you don't have one, and come back here: I'll notice on my own.",
+      "texto_gratis": "Your Claude account is free and Nexo needs the Pro plan or higher. Upgrade on the plans page and come back here: I'll notice on my own.",
+      "texto_listo": "All set. Claude is connected.",
+      "abrir_otra": "Open the Claude page again",
+      "mejorar": "See Claude plans",
+      "boton": "Continue",
+      "extension": {
+        "nombre": "Claude extension",
+        "para": "To talk to Claude from VS Code",
+        "pendiente": "Waiting",
+        "instalando": "Installing…",
+        "hecho": "Installed",
+        "pagina": "Page opened to install it"
+      },
+      "cuenta": {
+        "nombre": "Your Claude account",
+        "para": "Nexo thinks with it",
+        "comprobando": "Checking…",
+        "esperando": "Waiting for you to sign in…",
+        "gratis": "Free account: Pro is needed",
+        "lista": "Signed in · {plan} plan"
+      },
+      "voz": "Now I'll connect Claude, Nexo's brain. If you're already signed in, there's nothing to do. If not, I'll open the Claude page: sign in, or create an account, and come back here. You need the Pro plan or higher."
+    },
+    "claude_gratis": {
+      "voz": "Your Claude account is free, and Nexo needs the Pro plan or higher. Click See Claude plans, upgrade, and come back here. I'll notice on my own."
+    },
+    "claude_listo": {
+      "voz": "All set. Claude is connected. Click Continue."
+    },
+    "control": {
+      "titulo": "Installing NexoControl",
+      "texto": "Now I'm setting up the program Nexo uses to run your computer: it opens programs, looks at the screen, types and talks to you. It takes a few minutes.",
+      "texto_listo": "All set. Nexo is running, tucked away next to the clock.",
+      "texto_fallo": "Something went wrong: {error}",
+      "reintentar": "Try again",
+      "boton": "Continue",
+      "estados": {
+        "pendiente": "Waiting",
+        "instalando": "Installing…",
+        "hecho": "Done",
+        "fallo": "It didn't work"
+      },
+      "fases": {
+        "copiar": {
+          "nombre": "NexoControl program",
+          "para": "Nexo's files, in your programs folder"
+        },
+        "paquetes": {
+          "nombre": "Nexo's components",
+          "para": "To hear you, talk to you and see your screen"
+        },
+        "voz": {
+          "nombre": "Speech recognition",
+          "para": "Understands what you say right here, on your computer"
+        },
+        "accesos": {
+          "nombre": "Start with Windows",
+          "para": "Nexo turns on by itself, next to the clock"
+        },
+        "arranque": {
+          "nombre": "Nexo running",
+          "para": "Ready for you to ask it things"
+        }
+      },
+      "voz": "Now I'm installing NexoControl, the program Nexo uses to run your computer: it opens programs, looks at the screen, types and talks to you. It takes a few minutes. I'll keep you posted."
+    },
+    "control_listo": {
+      "voz": "All set. Nexo is running, tucked away next to the clock. Click Continue."
+    },
+    "control_fallo": {
+      "voz": "Something went wrong. The reason is on screen. Click Try again."
+    },
+    "voz_paquetes": {
+      "voz": "Now I'm adding the components Nexo uses to hear you, talk to you and see your screen."
+    },
+    "voz_voz": {
+      "voz": "Now I'm downloading speech recognition, so Nexo understands what you say right here, on your computer."
+    },
+    "voz_accesos": {
+      "voz": "Now I'm making Nexo start with Windows, tucked away next to the clock."
+    },
+    "cerebro": {
+      "titulo": "Your Claude brain",
+      "texto_nuevo": "You don't have a brain yet: I'll set up Nexo's, with its working rules and {n} skills. Untick anything you don't want.",
+      "texto_tiene": "I've checked your brain. Your stuff stays as it is: I don't change or overwrite anything, I only add what's missing.",
+      "copia": "Before starting I saved a backup of your VS Code and your brain. If you're not convinced later, Nexo puts everything back the way it was.",
+      "suyas": "Your skills ({n}) stay as they are",
+      "ya_la_tienes": "Already installed",
+      "normas": {
+        "nombre": "Working rules",
+        "para": "Claude talks to you in your language and keeps your keys safe",
+        "para_anadir": "Your rules stay; I only add one line at the end that links these"
+      },
+      "normas_ya": "Already set",
+      "aviso_normas": "Without the rules, Claude won't know to talk to you in your language or keep your keys safe.",
+      "aviso_dependen": "The rules use {lista}: if you remove them, that part won't work.",
+      "boton": "Install what's ticked ({n})",
+      "titulo_instalando": "Completing your brain",
+      "texto_instalando": "I'm adding each skill. Under each one you can see what it's for.",
+      "texto_listo": "All set. Your brain has {n} new things.",
+      "texto_fallos": "All set, although {n} couldn't be added (they need internet). You can carry on.",
+      "seguir": "Continue",
+      "estados": {
+        "pendiente": "Waiting",
+        "instalando": "Adding…",
+        "hecho": "Added",
+        "fallo": "Couldn't add"
+      },
+      "voz": "Now Claude's brain: its working rules and its skills, which are the things it knows how to do. I'll show you all of them, with what each one is for. Untick anything you don't want and click Install.",
+      "texto_fallos_uno": "All set, although one couldn't be added (it needs internet). You can carry on.",
+      "preparando": "Checking what your brain already has, so nothing gets repeated or overwritten…",
+      "texto_error": "I couldn't get the list of skills ready. You can try again, or carry on without them and add them later.",
+      "reintentar": "Try again",
+      "saltar": "Carry on without them",
+      "revisado": {
+        "titulo": "What I found in your brain",
+        "habilidades": "{n} skills of your own",
+        "complementos": "{n} more from your plugins",
+        "normas": "Your work rules",
+        "ya": "{n} from Nexo you already have",
+        "anado": "Adding {n}",
+        "nada": "Nothing missing"
+      }
+    },
+    "cerebro_tiene": {
+      "voz": "I checked your brain before touching anything. What you already have stays the same: I don't change or overwrite anything of yours, I only add what's missing, and you can see what at the top. I also saved a backup, so if something doesn't convince you, you can go back to how it was. When you're ready, press the button below."
+    },
+    "cerebro_instalando": {
+      "voz": "I'm adding each skill. On screen you can see what each one is for."
+    },
+    "cerebro_listo": {
+      "voz": "All set. Your brain is complete. Click Continue."
+    },
+    "datos": {
+      "titulo": "Your details",
+      "texto": "Nexo uses these to fill in sign-ups and forms for you. Fill in only what you want.",
+      "seguro": "They stay on your computer, encrypted with your Windows account, and aren't sent anywhere. I never ask for a card: if something ever needs one, I'll ask you first.",
+      "campos": {
+        "nombre": "First name",
+        "apellidos": "Last name",
+        "correo": "Gmail",
+        "telefono": "Phone",
+        "nacimiento": "Date of birth",
+        "documento": "ID or passport number",
+        "direccion": "Address",
+        "ciudad": "City",
+        "codigo_postal": "Postcode / ZIP",
+        "provincia": "State / county",
+        "pais": "Country",
+        "empresa": "Company (if any)"
+      },
+      "boton": "Save and continue",
+      "saltar": "Not now",
+      "guardado": "Saved.",
+      "voz": "Now your details: name, Gmail, phone and address. Nexo uses them to fill in sign-ups and forms for you. They stay on your computer, encrypted, and I never ask for a card. Fill in what you like and click Save."
+    },
+    "altas": {
+      "titulo": "Free AI sign-ups",
+      "texto": "Shall I sign you up for these free AI services? Nexo then uses the free ones for almost everything and you only pay for what you really need.",
+      "como": "Choose your account and sign in to it in the browser. Nexo does the sign-ups on its own at the end. No password is saved here.",
+      "cuenta": "Account",
+      "ya": "Done",
+      "boton": "Yes, sign me up ({n})",
+      "saltar": "Not now",
+      "listo": "Noted. When the installation is finished, Nexo will do these {n} sign-ups on its own.",
+      "voz": "Now the most important part for spending little. With your permission, Nexo signs you up for the free AI services, so you only pay for the subscriptions you need. Press Google or Microsoft, sign in to your account, and Nexo will do the sign-ups on its own when the installation finishes.",
+      "google": "Continue with Google",
+      "microsoft": "Continue with Microsoft",
+      "microsoft_detalle": "Hotmail, Outlook or Live",
+      "sin_cuenta": "Choose which account you want to sign up with.",
+      "abierto_google": "Google is open in your browser: sign in and come back here. If you're already signed in, there's nothing to do.",
+      "abierto_microsoft": "Microsoft is open in your browser: sign in and come back here. AI services without a Microsoft button are skipped."
+    },
+    "herramientas": {
+      "titulo": "Claude tools",
+      "texto": "Plugins that make Claude an expert in more things. And it can be anything you imagine: just ask. If I don't have it, I find it, download it, install it and create what you asked for.",
+      "tipos": {
+        "plugin": "Plugin",
+        "mcp": "Connection"
+      },
+      "boton": "Install what's ticked ({n})",
+      "saltar": "Not now",
+      "titulo_instalando": "Installing tools",
+      "texto_instalando": "I'm adding each one. Below each you can see what it's for.",
+      "texto_listo": "All set. Claude has {n} new tools.",
+      "texto_fallos": "All set, although {n} couldn't be added. You can ask Nexo for them whenever you like.",
+      "seguir": "Continue",
+      "estados": {
+        "pendiente": "Waiting",
+        "instalando": "Installing…",
+        "hecho": "Installed",
+        "fallo": "Couldn't add"
+      },
+      "voz": "Almost there. Now Claude's tools, like driving the browser or ranking on Google. With what I've already set up, it also runs your social media, controls devices at home, follows your work on the computer and creates music, videos, documents and 3D designs. And this is the most important part: it can be anything you imagine. You just have to ask. If I don't have it installed, I find it, download it, install it and create what you asked for. Press Install.",
+      "texto_fallos_uno": "All set, although one couldn't be added. You can ask Nexo for it whenever you like.",
+      "sabe_titulo": "And it already knows how to…",
+      "sabe": [
+        {
+          "nombre": "Social media",
+          "para": "Write, schedule and publish your posts and videos, and see what works"
+        },
+        {
+          "nombre": "Devices at home",
+          "para": "Learns to control TVs, lights and plugs on wifi"
+        },
+        {
+          "nombre": "Your work on the computer",
+          "para": "See what you're doing and follow or control it from your phone"
+        },
+        {
+          "nombre": "Music",
+          "para": "Create songs and background music for your videos"
+        },
+        {
+          "nombre": "Video",
+          "para": "Put together reels and animated videos, and AI videos"
+        },
+        {
+          "nombre": "Images and design",
+          "para": "Photos, posters, logos and the design of your websites"
+        },
+        {
+          "nombre": "Documents",
+          "para": "Reports, presentations, spreadsheets and PDFs"
+        },
+        {
+          "nombre": "3D designs",
+          "para": "Parts ready for your 3D printer"
+        }
+      ]
+    },
+    "herramientas_listo": {
+      "voz": "Tools ready. Click Continue."
+    },
+    "listo": {
+      "titulo": "All done",
+      "texto": "NexoControl is up and running. You'll find it next to the Windows clock and on your phone.",
+      "diapos": [
+        {
+          "titulo": "VS Code on your phone",
+          "texto": "Nexo is made above all to run VS Code from your phone: you see how your work is going and give Claude orders even when you're away from home."
+        },
+        {
+          "titulo": "Programmer, assistant and manager",
+          "texto": "Nexo is your programmer, your personal assistant and your manager. It makes whatever you can imagine: websites, videos, reports or designs for 3D printers. Just ask; if it's missing something, it finds it, installs it and does it all by itself."
+        },
+        {
+          "titulo": "Websites, videos and images",
+          "texto": "It builds complete websites and online shops, and makes videos and images with AI: ads, reels or posters."
+        },
+        {
+          "titulo": "Emails, messages and social media",
+          "texto": "It sends emails and WhatsApp messages for you. It sets up a social media account and runs it: it prepares the posts and makes the videos automatically."
+        },
+        {
+          "titulo": "Get found",
+          "texto": "It works on the SEO of your sites so they rank better on Google, and helps you push your Instagram so it reaches more people."
+        },
+        {
+          "titulo": "Your computer and your home",
+          "texto": "From your phone you see and control the computer wherever you are. And if your lights, TVs or robot vacuums are on wifi, it can learn to control them."
+        },
+        {
+          "titulo": "It learns from you",
+          "texto": "It keeps notes on what you do together and how you like things. The more you use it, the better it gets you."
+        },
+        {
+          "titulo": "Spend as little as possible",
+          "texto": "It uses free AI for almost everything and only calls on Claude for the hard stuff. If something doesn't suit you, Services lets you put everything back as it was."
+        },
+        {
+          "titulo": "Link your phone",
+          "texto": "When this ends, Nexo opens by itself and shows you the code to link your phone. Open your phone's camera, point it at the code and tap the link that appears: Nexo will be linked to your phone."
+        }
+      ],
+      "siguiente": "Next",
+      "saltar": "Skip the tour",
+      "boton": "Open Nexo",
+      "abriendo": "Opening Nexo…",
+      "voz": "All done. Now let me show you properly everything Nexo can do."
+    },
+    "restablecer": {
+      "boton": "Put it back the way it was",
+      "texto": "You've already installed NexoControl on this computer. If you're not convinced, I'll put your VS Code and your Claude brain back as they were on {fecha}.",
+      "seguro": "Sure? Click again",
+      "haciendo": "Restoring your settings…",
+      "hecho": "Done: VS Code and your brain are as before. Close VS Code and open it again.",
+      "fallo": "That didn't work. Try again, or write to the assistant from Services."
+    },
+    "listo_1": {
+      "voz": "Nexo is made above all to run VS Code from your phone. You see your work and give Claude orders when you're out."
+    },
+    "listo_2": {
+      "voz": "Nexo is your programmer, your personal assistant and your manager. It makes whatever you can imagine: websites, videos, reports or designs for 3D printers. You just have to ask. If it's missing something, it finds it, installs it and does it all by itself."
+    },
+    "listo_3": {
+      "voz": "It builds websites and online shops, and makes videos and images with AI."
+    },
+    "listo_4": {
+      "voz": "It sends emails and messages for you, and runs your social media: it prepares the posts and makes the videos on its own."
+    },
+    "listo_5": {
+      "voz": "It works on your sites' SEO so they show up on Google, and pushes your Instagram to reach more people."
+    },
+    "listo_6": {
+      "voz": "From your phone you control the computer wherever you are, and the home devices on your wifi too."
+    },
+    "listo_7": {
+      "voz": "It learns from you: the more you use it, the better it gets you."
+    },
+    "listo_8": {
+      "voz": "And it uses free AI for almost everything."
+    },
+    "listo_9": {
+      "voz": "Last of all, link your phone. Nexo now opens by itself and shows you the code. Open your phone's camera, point it at the code and tap the link that appears. And that's it, you've got it on your phone."
+    }
+  },
+  "pt": {
+    "nombre": "Português",
+    "paso": "Passo {n} de {total}",
+    "pasos": [
+      "Boas-vindas",
+      "Análise",
+      "Programas",
+      "Claude",
+      "Controle",
+      "Cérebro",
+      "Seus dados",
+      "Cadastros",
+      "Ferramentas",
+      "Pronto"
+    ],
+    "voz_on": "Voz ligada",
+    "voz_off": "Voz desligada",
+    "cerrar": "Fechar",
+    "minimizar": "Minimizar",
+    "bienvenida": {
+      "titulo": "Vamos deixar seu computador pronto para o Nexo",
+      "texto": "Eu guio você passo a passo, com a minha voz. Eu faço o trabalho e você só decide.",
+      "detalle": "Primeiro vou analisar o desempenho do seu computador para instalar o NexoControl com a configuração que garanta o melhor resultado.",
+      "boton": "Começar",
+      "voz": "Oi, eu sou o Nexo. Vou deixar seu computador pronto para você usar com a voz e pelo celular, de onde estiver. Eu cuido de tudo e vou contando o que estou fazendo. Quando quiser, toque em Começar."
+    },
+    "permiso": {
+      "titulo": "Posso analisar seu computador?",
+      "texto": "Vou ver quais programas você já tem, quanta memória e espaço livre existem e como está a conexão. Assim só instalo o que falta e deixo tudo ajustado ao seu computador.",
+      "lista": [
+        "Eu só olho, não mudo nada sem perguntar",
+        "Nada do que eu vejo sai do seu computador",
+        "Leva menos de um minuto"
+      ],
+      "boton": "Sim, pode analisar",
+      "no": "Agora não",
+      "voz": "Antes de instalar qualquer coisa, preciso da sua permissão para analisar o computador. Vou ver quais programas você tem, quanta memória e espaço livre existem e como está a conexão. Assim só instalo o que falta e deixo tudo ajustado ao seu computador. Não mudo nada sem perguntar, e nada do que eu vejo sai do seu computador."
+    },
+    "analisis": {
+      "titulo": "Analisando o seu computador",
+      "texto": "Estou verificando o seu equipamento, os seus programas e as inteligências artificiais que você já usa.",
+      "voz": "Perfeito. Estou analisando o seu computador: o equipamento, os programas que você tem e as inteligências artificiais que você já usa. É só um momento."
+    },
+    "informe": {
+      "titulo": "Isto é o que o seu computador tem",
+      "texto_falta": "Vou instalar o que falta: {lista}. O que você já tem eu não mexo.",
+      "texto_todo": "Você tem tudo o que precisa. Não é preciso instalar nenhum programa.",
+      "boton": "Continuar a instalação",
+      "estados": {
+        "bien": "Pronto",
+        "aviso": "No limite",
+        "falta": "Eu instalo"
+      },
+      "grupos": {
+        "equipo": "Seu equipamento",
+        "programas": "Programas",
+        "ia": "Inteligência artificial"
+      },
+      "items": {
+        "sistema": {
+          "nombre": "Sistema",
+          "bien": "{nombre}",
+          "aviso": "{nombre} · antigo",
+          "falta": "—"
+        },
+        "procesador": {
+          "nombre": "Processador",
+          "bien": "{nombre} · {hilos} threads",
+          "aviso": "{nombre} · {hilos} threads",
+          "falta": "—"
+        },
+        "memoria": {
+          "nombre": "Memória",
+          "bien": "{gb} GB",
+          "aviso": "{gb} GB · no limite",
+          "falta": "—"
+        },
+        "disco": {
+          "nombre": "Espaço livre",
+          "bien": "{gb} GB livres",
+          "aviso": "{gb} GB livres · pouco espaço",
+          "falta": "—"
+        },
+        "grafica": {
+          "nombre": "Placa de vídeo",
+          "bien": "{nombre}",
+          "aviso": "Não consegui ler",
+          "falta": "—"
+        },
+        "internet": {
+          "nombre": "Conexão",
+          "bien": "Conectado à internet",
+          "aviso": "Sem conexão",
+          "falta": "—"
+        },
+        "vscode": {
+          "nombre": "VS Code",
+          "bien": "Versão {version}",
+          "aviso": "Não consegui verificar",
+          "falta": "Não tem"
+        },
+        "claude": {
+          "nombre": "Claude",
+          "bien": "Versão {version}",
+          "aviso": "Não consegui verificar",
+          "falta": "Não tem",
+          "chapa_falta": "Eu ajudo"
+        },
+        "python": {
+          "nombre": "Python",
+          "bien": "Versão {version}",
+          "aviso": "Não consegui verificar",
+          "falta": "Não tem"
+        },
+        "git": {
+          "nombre": "Git",
+          "bien": "Versão {version}",
+          "aviso": "Não consegui verificar",
+          "falta": "Não tem"
+        },
+        "node": {
+          "nombre": "Node.js",
+          "bien": "Versão {version}",
+          "aviso": "Não consegui verificar",
+          "falta": "Não tem"
+        },
+        "ffmpeg": {
+          "nombre": "FFmpeg",
+          "bien": "Versão {version}",
+          "aviso": "Não consegui verificar",
+          "falta": "Não tem"
+        },
+        "ias": {
+          "nombre": "IA que você já tem",
+          "bien": "{lista}",
+          "vacio": "Nenhuma instalada ainda",
+          "aviso": "Não consegui verificar",
+          "falta": "—"
+        },
+        "cerebro": {
+          "nombre": "Cérebro do Claude",
+          "bien": "{habilidades} habilidades · não mexo, só completo",
+          "aviso": "Não consegui verificar",
+          "falta": "Ainda não tem"
+        }
+      },
+      "voz": "Pronto. Na tela você tem o relatório do seu computador. Em verde, o que você já tem e eu não vou mexer. Em âmbar, o que falta, que eu mesmo instalo. Quando tiver visto, toque em Continuar a instalação."
+    },
+    "informe_todo": {
+      "voz": "Pronto. Na tela você tem o relatório do seu computador. Você tem tudo o que precisa, então não é preciso instalar nenhum programa. Quando tiver visto, toque em Continuar a instalação."
+    },
+    "programas": {
+      "titulo": "Preparando o seu computador",
+      "texto": "Antes de mexer em qualquer coisa, salvo uma cópia de segurança do que você já tem. Depois instalo o que falta. Se o Windows pedir permissão, clique em Sim.",
+      "texto_listo": "Pronto. Você já tem todos os programas necessários.",
+      "texto_pagina": "Abri a página do que não consegui instalar sozinho. Baixe por ali e clique em Continuar.",
+      "boton": "Continuar",
+      "sin_programas": "Você já tem todos os programas",
+      "copia": {
+        "nombre": "Cópia de segurança",
+        "pendiente": "Aguardando",
+        "haciendo": "Salvando o seu VS Code e o seu cérebro…",
+        "hecha": "Salva",
+        "nada": "Não foi preciso: não havia nada seu",
+        "fallo": "Não foi possível: não vou mexer em nada seu"
+      },
+      "estados": {
+        "pendiente": "Aguardando",
+        "instalando": "Instalando…",
+        "hecho": "Instalado",
+        "pagina": "Página aberta para baixar"
+      },
+      "voz": "Agora vou preparar o seu computador. Antes de mexer em qualquer coisa, salvo uma cópia de segurança do que você já tem, para você poder deixar tudo como estava se um dia quiser. Depois instalo o que falta. Se o Windows pedir permissão, clique em Sim.",
+      "para": {
+        "copia": "Para deixar tudo como estava se não gostar",
+        "vscode": "O programa onde vive o Claude, o cérebro do Nexo",
+        "python": "Faz o Nexo e as ferramentas dele funcionarem",
+        "git": "Guarda versões do seu trabalho e baixa ferramentas",
+        "node": "Usado por muitas das ferramentas que vou colocar",
+        "ffmpeg": "Para o Nexo trabalhar com áudio e vídeo"
+      },
+      "texto_sin_copia": "Não consegui fazer a cópia de segurança, então não vou mexer em nada do seu VS Code nem do seu cérebro. Os programas já estão prontos."
+    },
+    "programas_listo": {
+      "voz": "Pronto. Você já tem todos os programas necessários. Clique em Continuar e vamos ao Claude."
+    },
+    "voz_vscode": {
+      "voz": "Instalando o VS Code. É o programa onde vive o Claude, o cérebro do Nexo."
+    },
+    "voz_python": {
+      "voz": "Instalando o Python. O Nexo e as ferramentas dele funcionam com ele."
+    },
+    "voz_git": {
+      "voz": "Instalando o Git. Ele guarda versões do seu trabalho e baixa ferramentas."
+    },
+    "voz_node": {
+      "voz": "Instalando o Node.js. Muitas das ferramentas que vou colocar usam ele."
+    },
+    "voz_ffmpeg": {
+      "voz": "Instalando o FFmpeg. É o que permite ao Nexo trabalhar com áudio e vídeo."
+    },
+    "programas_sin_copia": {
+      "voz": "Não consegui fazer a cópia de segurança, então não vou mexer em nada do seu VS Code nem do seu cérebro. Os programas já estão prontos. Clique em Continuar e vamos ao Claude."
+    },
+    "claude": {
+      "titulo": "Conectando o Claude",
+      "texto": "O Claude é o cérebro do Nexo. O Nexo usa a sua assinatura do Claude (Pro ou superior), então você não paga nada à parte pelo que pedir.",
+      "texto_entrando": "Abri a página do Claude no navegador. Entre com a sua conta, ou crie uma se não tiver, e volte aqui: eu percebo sozinho.",
+      "texto_gratis": "A sua conta do Claude é gratuita e o Nexo precisa do plano Pro ou superior. Faça o upgrade na página de planos e volte aqui: eu percebo sozinho.",
+      "texto_listo": "Pronto. O Claude já está conectado.",
+      "abrir_otra": "Abrir de novo a página do Claude",
+      "mejorar": "Ver os planos do Claude",
+      "boton": "Continuar",
+      "extension": {
+        "nombre": "Extensão do Claude",
+        "para": "Para falar com o Claude pelo VS Code",
+        "pendiente": "Aguardando",
+        "instalando": "Instalando…",
+        "hecho": "Instalada",
+        "pagina": "Página aberta para instalar"
+      },
+      "cuenta": {
+        "nombre": "Sua conta do Claude",
+        "para": "É com ela que o Nexo pensa",
+        "comprobando": "Verificando…",
+        "esperando": "Esperando você entrar…",
+        "gratis": "Conta gratuita: precisa do Pro",
+        "lista": "Sessão iniciada · plano {plan}"
+      },
+      "voz": "Agora vou conectar o Claude, o cérebro do Nexo. Se você já está com a sessão iniciada, não precisa fazer nada. Se não, abro a página do Claude: entre com a sua conta, ou crie uma, e volte aqui. É preciso o plano Pro ou superior."
+    },
+    "claude_gratis": {
+      "voz": "A sua conta do Claude é gratuita, e o Nexo precisa do plano Pro ou superior. Clique em Ver os planos do Claude, faça o upgrade e volte aqui. Eu percebo sozinho."
+    },
+    "claude_listo": {
+      "voz": "Pronto. O Claude já está conectado. Clique em Continuar."
+    },
+    "control": {
+      "titulo": "Instalando o NexoControl",
+      "texto": "Agora coloco o programa com o qual o Nexo comanda o seu computador: abre programas, olha a tela, escreve e conversa com você. Leva alguns minutos.",
+      "texto_listo": "Pronto. O Nexo já está funcionando, escondido ao lado do relógio.",
+      "texto_fallo": "Algo não deu certo: {error}",
+      "reintentar": "Tentar de novo",
+      "boton": "Continuar",
+      "estados": {
+        "pendiente": "Aguardando",
+        "instalando": "Instalando…",
+        "hecho": "Feito",
+        "fallo": "Não deu certo"
+      },
+      "fases": {
+        "copiar": {
+          "nombre": "Programa NexoControl",
+          "para": "Os arquivos do Nexo, na sua pasta de programas"
+        },
+        "paquetes": {
+          "nombre": "Peças do Nexo",
+          "para": "Para ouvir você, falar com você e ver a sua tela"
+        },
+        "voz": {
+          "nombre": "Reconhecimento de voz",
+          "para": "Entende o que você diz aqui mesmo, no seu computador"
+        },
+        "accesos": {
+          "nombre": "Iniciar com o Windows",
+          "para": "O Nexo liga sozinho, ao lado do relógio"
+        },
+        "arranque": {
+          "nombre": "Nexo funcionando",
+          "para": "Pronto para você pedir coisas"
+        }
+      },
+      "voz": "Agora instalo o NexoControl, o programa com o qual o Nexo comanda o seu computador: abre programas, olha a tela, escreve e conversa com você. Leva alguns minutos. Vou te contando."
+    },
+    "control_listo": {
+      "voz": "Pronto. O Nexo já está funcionando, escondido ao lado do relógio. Clique em Continuar."
+    },
+    "control_fallo": {
+      "voz": "Algo não deu certo. O motivo está na tela. Clique em Tentar de novo."
+    },
+    "voz_paquetes": {
+      "voz": "Agora coloco as peças com as quais o Nexo ouve você, fala com você e vê a sua tela."
+    },
+    "voz_voz": {
+      "voz": "Agora baixo o reconhecimento de voz. Assim o Nexo entende o que você diz aqui mesmo, no seu computador."
+    },
+    "voz_accesos": {
+      "voz": "Agora faço o Nexo iniciar com o Windows, escondido ao lado do relógio."
+    },
+    "cerebro": {
+      "titulo": "Seu cérebro do Claude",
+      "texto_nuevo": "Você ainda não tem cérebro: vou colocar o do Nexo, com as regras de trabalho e {n} habilidades. Desmarque o que não quiser.",
+      "texto_tiene": "Revisei o seu cérebro. O que é seu fica igual: não mudo nem sobrescrevo nada, só adiciono o que falta.",
+      "copia": "Antes de começar salvei uma cópia de segurança do seu VS Code e do seu cérebro. Se depois não gostar, o Nexo deixa tudo como estava.",
+      "suyas": "Suas habilidades ({n}) ficam como estão",
+      "ya_la_tienes": "Você já tem",
+      "normas": {
+        "nombre": "Regras de trabalho",
+        "para": "O Claude fala no seu idioma e cuida das suas chaves",
+        "para_anadir": "Suas regras ficam; só acrescento uma linha no final que liga estas"
+      },
+      "normas_ya": "Já estão colocadas",
+      "aviso_normas": "Sem as regras, o Claude não vai saber que deve falar no seu idioma nem cuidar das suas chaves.",
+      "aviso_dependen": "As regras usam {lista}: se tirar, essa parte não vai funcionar.",
+      "boton": "Instalar o que está marcado ({n})",
+      "titulo_instalando": "Completando o seu cérebro",
+      "texto_instalando": "Vou colocando cada habilidade. Embaixo de cada uma está para que serve.",
+      "texto_listo": "Pronto. O seu cérebro tem {n} coisas novas.",
+      "texto_fallos": "Pronto, embora {n} não tenham sido colocadas (precisam de internet). Pode continuar.",
+      "seguir": "Continuar",
+      "estados": {
+        "pendiente": "Aguardando",
+        "instalando": "Colocando…",
+        "hecho": "Colocada",
+        "fallo": "Não deu"
+      },
+      "voz": "Agora o cérebro do Claude: as regras de trabalho e as habilidades, que são as coisas que ele sabe fazer. Mostro todas, com para que serve cada uma. Desmarque o que não quiser e clique em Instalar.",
+      "texto_fallos_uno": "Pronto, embora uma não tenha sido instalada (precisa de internet). Pode seguir assim mesmo.",
+      "preparando": "Revisando o que o seu cérebro já tem, para não repetir nem sobrescrever nada…",
+      "texto_error": "Não consegui preparar a lista de habilidades. Você pode tentar de novo ou seguir sem elas e colocá-las depois.",
+      "reintentar": "Tentar de novo",
+      "saltar": "Seguir sem elas",
+      "revisado": {
+        "titulo": "O que eu vi no seu cérebro",
+        "habilidades": "{n} habilidades suas",
+        "complementos": "mais {n} nos seus plugins",
+        "normas": "Suas regras de trabalho",
+        "ya": "{n} do Nexo você já tem",
+        "anado": "Vou adicionar {n}",
+        "nada": "Não falta nenhuma"
+      }
+    },
+    "cerebro_tiene": {
+      "voz": "Revisei o seu cérebro antes de mexer em qualquer coisa. O que você já tem fica igual: não mudo nem sobrescrevo nada seu, só adiciono o que falta, e lá em cima você vê o quê. Também guardei uma cópia de segurança, então se algo não te convencer, você volta a como estava. Quando quiser, aperte o botão de baixo."
+    },
+    "cerebro_instalando": {
+      "voz": "Vou colocando cada habilidade. Na tela está para que serve cada uma."
+    },
+    "cerebro_listo": {
+      "voz": "Pronto. O seu cérebro está completo. Clique em Continuar."
+    },
+    "datos": {
+      "titulo": "Seus dados",
+      "texto": "Com estes dados o Nexo preenche cadastros e formulários por você. Preencha só o que quiser.",
+      "seguro": "Ficam no seu computador, criptografados com a sua conta do Windows, e não são enviados para lugar nenhum. Nunca peço cartão: se um dia algo precisar, eu pergunto antes.",
+      "campos": {
+        "nombre": "Nome",
+        "apellidos": "Sobrenome",
+        "correo": "Gmail",
+        "telefono": "Telefone",
+        "nacimiento": "Data de nascimento",
+        "documento": "CPF ou RG",
+        "direccion": "Endereço",
+        "ciudad": "Cidade",
+        "codigo_postal": "CEP",
+        "provincia": "Estado",
+        "pais": "País",
+        "empresa": "Empresa (se tiver)"
+      },
+      "boton": "Salvar e seguir",
+      "saltar": "Agora não",
+      "guardado": "Salvo.",
+      "voz": "Agora os seus dados: nome, Gmail, telefone e endereço. O Nexo usa para preencher por você cadastros e formulários. Ficam no seu computador, criptografados, e nunca peço cartão. Preencha o que quiser e toque em Salvar."
+    },
+    "altas": {
+      "titulo": "Cadastros nas IAs grátis",
+      "texto": "Posso cadastrar você nestas IA gratuitas? Assim o Nexo usa as grátis para quase tudo e você só paga o que realmente precisa.",
+      "como": "Escolha sua conta e entre nela no navegador. O Nexo faz os cadastros sozinho no final. Nenhuma senha é guardada aqui.",
+      "cuenta": "Conta",
+      "ya": "Já feito",
+      "boton": "Sim, me cadastre ({n})",
+      "saltar": "Agora não",
+      "listo": "Anotado. Quando a instalação terminar, o Nexo fará estes {n} cadastros sozinho.",
+      "voz": "Agora a parte mais importante para gastar pouco. Com a sua permissão, o Nexo cadastra você nas inteligências artificiais gratuitas, e assim você só paga as assinaturas de que precisa. Toque em Google ou Microsoft, entre na sua conta, e o Nexo faz os cadastros sozinho quando a instalação terminar.",
+      "google": "Continuar com o Google",
+      "microsoft": "Continuar com a Microsoft",
+      "microsoft_detalle": "Hotmail, Outlook ou Live",
+      "sin_cuenta": "Escolha com qual conta você quer se cadastrar.",
+      "abierto_google": "O Google foi aberto no seu navegador: entre na sua conta e volte aqui. Se já estiver conectado, não precisa fazer nada.",
+      "abierto_microsoft": "A Microsoft foi aberta no seu navegador: entre e volte aqui. As IA sem botão da Microsoft ficam de fora."
+    },
+    "herramientas": {
+      "titulo": "Ferramentas do Claude",
+      "texto": "Complementos que deixam o Claude especialista em mais coisas. E pode ser qualquer coisa que você imaginar: é só pedir. Se eu não tiver, procuro, baixo, instalo e crio o que você pediu.",
+      "tipos": {
+        "plugin": "Complemento",
+        "mcp": "Conexão"
+      },
+      "boton": "Instalar o marcado ({n})",
+      "saltar": "Agora não",
+      "titulo_instalando": "Instalando ferramentas",
+      "texto_instalando": "Vou colocando cada uma. Embaixo você vê para que serve.",
+      "texto_listo": "Pronto. O Claude tem {n} ferramentas novas.",
+      "texto_fallos": "Pronto, embora {n} não tenham sido instaladas. Você pode pedir ao Nexo quando quiser.",
+      "seguir": "Seguir",
+      "estados": {
+        "pendiente": "Na fila",
+        "instalando": "Instalando…",
+        "hecho": "Instalada",
+        "fallo": "Não deu"
+      },
+      "voz": "Quase lá. Agora as ferramentas do Claude, como usar o navegador ou o posicionamento no Google. Com o que eu já instalei, ele também cuida das suas redes, controla os aparelhos da casa, acompanha seu trabalho no computador e cria músicas, vídeos, documentos e designs 3D. E isto é o mais importante: pode ser qualquer coisa que você imaginar. É só pedir. Se eu não tiver instalado, procuro, baixo, instalo e crio o que você pediu. Aperte Instalar.",
+      "texto_fallos_uno": "Pronto, embora uma não tenha sido instalada. Você pode pedir ao Nexo quando quiser.",
+      "sabe_titulo": "E ele já sabe…",
+      "sabe": [
+        {
+          "nombre": "Redes sociais",
+          "para": "Escreve, agenda e publica seus posts e vídeos, e vê o que funciona"
+        },
+        {
+          "nombre": "Os aparelhos da sua casa",
+          "para": "Aprende a controlar TVs, luzes e tomadas no wi-fi"
+        },
+        {
+          "nombre": "Seu trabalho no computador",
+          "para": "Vê o que você está fazendo e acompanha ou controla pelo celular"
+        },
+        {
+          "nombre": "Música",
+          "para": "Cria músicas e trilhas de fundo para seus vídeos"
+        },
+        {
+          "nombre": "Vídeo",
+          "para": "Monta reels e vídeos animados, e vídeos com IA"
+        },
+        {
+          "nombre": "Imagens e design",
+          "para": "Fotos, cartazes, logotipos e o design dos seus sites"
+        },
+        {
+          "nombre": "Documentos",
+          "para": "Relatórios, apresentações, planilhas e PDF"
+        },
+        {
+          "nombre": "Designs 3D",
+          "para": "Peças prontas para a sua impressora 3D"
+        }
+      ]
+    },
+    "herramientas_listo": {
+      "voz": "Ferramentas prontas. Toque em Seguir."
+    },
+    "listo": {
+      "titulo": "Está tudo pronto",
+      "texto": "O NexoControl já está funcionando. Ele fica ao lado do relógio do Windows e no seu celular.",
+      "diapos": [
+        {
+          "titulo": "Seu VS Code no celular",
+          "texto": "O Nexo foi feito principalmente para controlar o VS Code pelo celular: você vê como vai o seu trabalho e dá ordens ao Claude mesmo fora de casa."
+        },
+        {
+          "titulo": "Programador, assistente e administrador",
+          "texto": "O Nexo é o seu programador, o seu assistente pessoal e o seu administrador. Cria o que você imaginar: sites, vídeos, relatórios ou designs para impressoras 3D. É só pedir; se faltar algo, ele procura, instala e faz tudo sozinho."
+        },
+        {
+          "titulo": "Sites, vídeos e imagens",
+          "texto": "Ele cria sites e lojas virtuais completos, e faz vídeos e imagens com IA: anúncios, reels ou cartazes."
+        },
+        {
+          "titulo": "E-mails, mensagens e redes",
+          "texto": "Envia e-mails e mensagens de WhatsApp por você. Abre uma conta numa rede social e cuida dela: prepara as publicações e faz os vídeos no automático."
+        },
+        {
+          "titulo": "Ser encontrado",
+          "texto": "Trabalha o SEO dos seus sites para aparecerem melhor no Google e ajuda a movimentar o seu Instagram para chegar a mais gente."
+        },
+        {
+          "titulo": "Seu computador e sua casa",
+          "texto": "Pelo celular você vê e controla o computador esteja onde estiver. E se suas luzes, TVs ou aspiradores estão no wi-fi, ele pode aprender a usá-los."
+        },
+        {
+          "titulo": "Aprende com você",
+          "texto": "Anota o que vocês vão fazendo e como você gosta das coisas. Quanto mais você usa, melhor ele te entende."
+        },
+        {
+          "titulo": "Gaste o mínimo",
+          "texto": "Usa as IAs gratuitas para quase tudo e só recorre ao Claude para o que é difícil. Se algo não te convencer, em Serviços você deixa tudo como estava."
+        },
+        {
+          "titulo": "Conecte o seu celular",
+          "texto": "Ao terminar, o Nexo abre sozinho e mostra o código para conectar o celular. Abra a câmera do celular, aponte para o código e toque no link que aparecer: o Nexo ficará conectado ao seu celular."
+        }
+      ],
+      "siguiente": "Próximo",
+      "saltar": "Pular a explicação",
+      "boton": "Abrir o Nexo",
+      "abriendo": "Abrindo o Nexo…",
+      "voz": "Está tudo pronto. Agora vou te mostrar direitinho tudo o que o Nexo sabe fazer."
+    },
+    "restablecer": {
+      "boton": "Deixar como estava",
+      "texto": "Você já instalou o NexoControl neste computador. Se não gostar, devolvo o seu VS Code e o seu cérebro do Claude a como estavam em {fecha}.",
+      "seguro": "Tem certeza? Toque de novo",
+      "haciendo": "Devolvendo suas configurações…",
+      "hecho": "Pronto: o VS Code e o seu cérebro estão como antes. Feche o VS Code e abra de novo.",
+      "fallo": "Não deu certo. Tente de novo ou escreva para o assistente em Serviços."
+    },
+    "listo_1": {
+      "voz": "O Nexo foi feito principalmente para controlar o VS Code pelo celular. Você vê o seu trabalho e dá ordens ao Claude fora de casa."
+    },
+    "listo_2": {
+      "voz": "O Nexo é o seu programador, o seu assistente pessoal e o seu administrador. Cria o que você imaginar: sites, vídeos, relatórios ou designs para impressoras 3D. É só pedir. Se faltar alguma coisa, ele procura, instala e faz tudo sozinho."
+    },
+    "listo_3": {
+      "voz": "Ele cria sites e lojas virtuais, e faz vídeos e imagens com inteligência artificial."
+    },
+    "listo_4": {
+      "voz": "Envia e-mails e mensagens por você, e cuida das suas redes sociais: prepara as publicações e faz os vídeos sozinho."
+    },
+    "listo_5": {
+      "voz": "Trabalha o SEO dos seus sites para aparecerem no Google, e movimenta o seu Instagram para chegar a mais gente."
+    },
+    "listo_6": {
+      "voz": "Pelo celular você controla o computador esteja onde estiver, e também os aparelhos da casa no wi-fi."
+    },
+    "listo_7": {
+      "voz": "Aprende com você: quanto mais você usa, melhor te entende."
+    },
+    "listo_8": {
+      "voz": "E usa as inteligências artificiais gratuitas para quase tudo."
+    },
+    "listo_9": {
+      "voz": "Por último, conecte o seu celular. Agora o Nexo abre sozinho e mostra o código. Abra a câmera do celular, aponte para o código e toque no link que aparecer. E pronto, já está no seu celular."
+    }
+  }
+}

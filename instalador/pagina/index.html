@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NexoControl</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'">
+<link rel="icon" href="nexo.ico">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="ventana">
+  <section class="fotos" aria-hidden="true">
+    <img class="foto activa" id="foto-a" alt="" src="img/bienvenida.jpg">
+    <img class="foto" id="foto-b" alt="">
+    <div class="velo"></div>
+  </section>
+
+  <section class="panel">
+    <header class="barra pywebview-drag-region">
+      <div class="marca"><img src="nexo-512.png" alt=""><span>NEXOCONTROL</span></div>
+      <div class="mandos">
+        <div class="idiomas" role="group" aria-label="Idioma / Language">
+          <button type="button" data-idioma="es">ES</button><button type="button" data-idioma="en">EN</button><button type="button" data-idioma="pt">PT</button>
+        </div>
+        <button type="button" class="redondo" id="b-voz" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+        <button type="button" class="redondo" id="b-minimizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+        <button type="button" class="redondo cerrar" id="b-cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+      </div>
+    </header>
+
+    <main id="pantalla" aria-live="polite"></main>
+
+    <footer class="pasos" aria-label="Pasos">
+      <ol id="pasos"></ol>
+      <p class="paso-nombre" id="paso-nombre"></p>
+    </footer>
+  </section>
+</div>
+<audio id="voz" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>

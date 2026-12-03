@@ -6,6 +6,7 @@
 T = {
     "es": {
         "vscode_no": "VS Code no está conectado con Nexo.",
+        "vscode_hecho": "Hecho, me pongo a ello.",
         "vscode_cerrado": "VS Code no está abierto.",
         "vscode_termino": "VS Code ha terminado",
         "arreglo_no": "No sé hacer ese arreglo.",
@@ -38,6 +39,7 @@ T = {
     },
     "en": {
         "vscode_no": "VS Code isn't connected to Nexo.",
+        "vscode_hecho": "Done, I'm on it.",
         "vscode_cerrado": "VS Code isn't open.",
         "vscode_termino": "VS Code has finished",
         "arreglo_no": "I don't know how to do that fix.",
@@ -70,6 +72,7 @@ T = {
     },
     "pt": {
         "vscode_no": "O VS Code não está conectado ao Nexo.",
+        "vscode_hecho": "Feito, já estou nisso.",
         "vscode_cerrado": "O VS Code não está aberto.",
         "vscode_termino": "O VS Code terminou",
         "arreglo_no": "Não sei fazer esse ajuste.",

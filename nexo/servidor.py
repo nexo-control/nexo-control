@@ -16,6 +16,14 @@ MAX_HISTORIAL = 50
 
 
 HOSTS_LOCALES = ("127.0.0.1", "localhost")
+# El móvil cuenta como abierto hasta VENTANA_MOVIL segundos después de su último aviso. Con esa MISMA cuenta se marca
+# cada respuesta de VS Code («movil») y se escribe la marca que respeta el Lector del PC: así nunca hablan los dos.
+VENTANA_MOVIL = 12
+
+
+def marcar_respuestas(eventos: list, movil: bool, ahora: float) -> list:
+    """Los mensajes de Claude nuevos, con quién los lee: el móvil (movil=True) o el ordenador (movil=False)."""
+    return [{"momento": ahora, "texto": e["texto"], "movil": movil} for e in eventos if e["tipo"] == "claude"]
 
 
 def es_local(request: web.Request) -> bool:
@@ -26,6 +34,15 @@ def es_local(request: web.Request) -> bool:
     return request.headers.get("Origin") == f"http://{host}"
 
 
+@web.middleware
+async def solo_nombres_locales(request: web.Request, handler):
+    """DNS rebinding: una web de fuera puede apuntar su nombre a 127.0.0.1 y leer lo que devuelva cualquier ruta
+    (configuración, correos, ciudad…). Solo se contesta cuando el nombre pedido es 127.0.0.1 o localhost."""
+    if (request.host or "").rsplit(":", 1)[0] not in HOSTS_LOCALES:
+        raise web.HTTPForbidden(text="Solo desde este ordenador.")
+    return await handler(request)
+
+
 
 def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path | None = None,
               segundos_datos: float = 2, segundos_analisis: float = 60,
@@ -34,7 +51,8 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
               correos_sin_leer=None, segundos_presencia: float = 4, ruta_config: Path | None = None,
               buscar_ciudad=None) -> web.Application:
     carpeta_web = Path(carpeta_web or config.CARPETA / "web")
-    app = web.Application()
+    app = web.Application(middlewares=[solo_nombres_locales])
+    app["pc"] = {}  # «entrada»: dirección para abrir la app en modo PC (la pone __main__)
     app["cerebro"] = cerebro
     estado = {"clientes": set(), "historial": [], "estado": "reposo", "datos": None, "avisos": None,
               "microfono": bool(oido), "escucha": bool(oido and oido.escucha),
@@ -91,7 +109,7 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
             if origen == "pc":
                 await decir(error, cfg)
             return error
-        return "Se lo he mandado a VS Code."
+        return frases.f(cfg, "vscode_hecho")
 
     async def entrada(texto: str, origen: str = "pc") -> None:
         """Lo que se escribe o se dice: a VS Code si está abierta su pestaña, si no a Nexo."""
@@ -203,7 +221,7 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
             await asyncio.sleep(900 if d else 120)
 
     async def bucle_vscode() -> None:
-        """Sigue el chat de VS Code: lo nuevo va a la pantalla y la respuesta final, al móvil para que la lea."""
+        """Sigue el chat de VS Code: lo nuevo va a la pantalla y cada mensaje de Claude, al móvil para que lo lea."""
         if not puente:
             return
         bucle = asyncio.get_running_loop()
@@ -215,11 +233,12 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
                     antes, estado["trabajando"] = estado["trabajando"], vscode.trabajando(todo)
                     await enviar({"tipo": "vscode", "eventos": r["eventos"], "nueva": bool(r.get("nueva")),
                                   "trabajando": estado["trabajando"]})
+                    if not r.get("nueva"):  # cada mensaje de Claude, no solo el final, para que el móvil lo lea
+                        ahora = time.time()
+                        nuevos = marcar_respuestas(r["eventos"], movil_presente(), ahora)
+                        estado["vscode_respuestas"] = (estado["vscode_respuestas"] + nuevos)[-30:]
                     if antes and not estado["trabajando"]:
                         final = next((e["texto"] for e in reversed(todo) if e["tipo"] == "claude"), None)
-                        if final:
-                            estado["vscode_respuestas"] = (estado["vscode_respuestas"]
-                                                           + [{"momento": time.time(), "texto": final}])[-10:]
                         if final and estado["orden_movil"] and notificar:  # aviso aunque el móvil esté en otra app
                             await bucle.run_in_executor(None, notificar, frases.f(cfg, "vscode_termino"), final)
                         estado["orden_movil"] = False
@@ -257,6 +276,9 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
             await ws.send_json({"tipo": "cuenta", "cuenta": estado["cuenta"], "uso": estado["uso"],
                                 "hora": time.strftime("%H:%M")})
 
+    def movil_presente() -> bool:
+        return time.time() - estado.get("movil_visto", 0) < VENTANA_MOVIL
+
     async def bucle_presencia() -> None:
         """Mientras Nexo está abierto en el móvil (a la vista), las respuestas de VS Code las lee el móvil:
         se renueva una marca corta que el Lector respeta. Si el móvil se cierra, deja de renovarse y caduca sola."""
@@ -265,8 +287,8 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
             return
         while True:
             try:
-                if time.time() - estado.get("movil_visto", 0) < 12:
-                    ruta.write_text(json.dumps({"hasta": time.time() + 10}), encoding="utf-8")
+                if movil_presente():  # la misma cuenta con la que se marca cada respuesta
+                    ruta.write_text(json.dumps({"hasta": estado["movil_visto"] + VENTANA_MOVIL}), encoding="utf-8")
                 elif ruta.exists():
                     ruta.unlink(missing_ok=True)
             except OSError:
@@ -349,9 +371,22 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
 
     ruta_cfg = Path(ruta_config) if ruta_config else config.CARPETA / "config.json"
 
-    async def index(_):
+    def solo_local(request: web.Request) -> None:
+        # DNS rebinding: una web de fuera puede apuntar su nombre a 127.0.0.1; solo se contesta a los nombres locales
+        if (request.host or "").rsplit(":", 1)[0] not in HOSTS_LOCALES:
+            raise web.HTTPForbidden(text="Solo desde este ordenador.")
+
+    async def index(request: web.Request):
+        solo_local(request)
         if not ruta_cfg.exists():  # primera vez: el asistente de configuración
             raise web.HTTPFound("/configurar")
+        # La pantalla del PC es la app del móvil en modo PC (puerto del móvil); la de antes sigue en /clasico
+        if app["pc"].get("entrada"):
+            raise web.HTTPSeeOther(app["pc"]["entrada"]())
+        return web.FileResponse(carpeta_web / "index.html")
+
+    async def clasico(request: web.Request):
+        solo_local(request)
         return web.FileResponse(carpeta_web / "index.html")
 
     # ----- asistente de primera configuración -----
@@ -395,11 +430,10 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
         correo_nuevo = d.get("correo") or {}
         if correo_nuevo.get("direccion") and correo_nuevo.get("clave"):
             from . import correo
-            f = correo.FICHERO
-            f.parent.mkdir(parents=True, exist_ok=True)
-            previo = f.read_text(encoding="utf-8") if f.exists() else ""
-            linea = f"{correo_nuevo['direccion'].strip()} = {correo_nuevo['clave'].replace(' ', '')}"
-            f.write_text((previo.rstrip() + "\n" if previo.strip() else "") + linea + "\n", encoding="utf-8")
+            try:
+                correo.anadir_cuenta(str(correo_nuevo["direccion"]), str(correo_nuevo["clave"]))
+            except ValueError:
+                raise web.HTTPBadRequest() from None
         cfg["voz_movil"] = None
         config.completar(cfg)
         if hasattr(cerebro, "olvidar"):  # las instrucciones cambian: conversación nueva con los datos nuevos
@@ -424,6 +458,10 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
                 None, lambda: pro.activar(clave, cfg.get("pro_servidor", ""), ruta_cfg))
         except pro.ErrorPro as e:
             return web.json_response({"error": str(e)}, status=400)
+        cfg["licencia"] = clave  # el latido la manda desde ya, sin reiniciar
+        s = request.app["pc"].get("soporte")
+        if s:
+            await asyncio.get_running_loop().run_in_executor(None, s.latido)
         return web.json_response(r)
 
     async def al_arrancar(a: web.Application) -> None:
@@ -454,6 +492,10 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
 
     app["desde_oido"] = desde_oido
     app["preguntar_externo"] = preguntar_externo
+    app["rapida"] = lambda texto: rapidas.responder(  # hora, fecha, el tiempo, estado del PC: sin ninguna IA
+        texto, estado["datos"], estado["avisos"],
+        {"ahora": datetime.now(), "tiempo": estado["tiempo"], "hoy": la_agenda().de_hoy(datetime.now())},
+        idioma=cfg.get("idioma", "en"))
 
     async def vscode_externo(texto: str) -> str:
         estado["orden_movil"] = True
@@ -501,6 +543,7 @@ def crear_app(cfg: dict, cerebro, oido=None, decir=voz.decir, carpeta_web: Path 
                                 "vscode": vscode_movil(), "idioma": cfg.get("idioma", "en")}
     app["estado_desde_oido"] = estado_desde_oido
     app.router.add_get("/", index)
+    app.router.add_get("/clasico", clasico)
     app.router.add_get("/configurar", configurar)
     app.router.add_get("/api/configuracion", leer_configuracion)
     app.router.add_get("/api/ciudades", ciudades)

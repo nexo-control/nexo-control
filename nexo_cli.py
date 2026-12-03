@@ -208,9 +208,16 @@ def main(args: list) -> dict:
         if resto[:1] == ["mirar"]:
             zona = tuple(resto[1:5]) if len(resto) >= 5 else None
             return vista.mirar(zona)
+        if resto[:1] == ["texto"]:
+            return vista.texto()
         if resto[:1] == ["limpiar"]:
             return {"borradas": vista.limpiar()}
         return vista.accion(resto, mirar="--mirar" in args)
+    if args[:1] == ["mostrar"] and len(args) >= 2:  # mostrar <archivo|carpeta|web> [título]: al Visualizador del móvil
+        from nexo import visor
+        x = visor.Visor(config.DATOS / "visor", idioma=config.cargar().get("idioma", "en")).mostrar(args[1], " ".join(args[2:]))
+        return x if x.get("error") else {"mostrado": x["titulo"], "tipo": x["tipo"],
+                                         "nota": "Ya sale en el Visualizador de la pestaña Nexo, con «Mandar al WhatsApp». / Now in the Viewer (Nexo tab), with Send to WhatsApp."}
     if args[:1] == ["ventanas"]:
         return {"ventanas": [{k: v[k] for k in ("titulo", "proceso", "pid", "minimizada")} for v in ventanas.listar()]}
     if len(args) >= 2 and args[0] == "delante":

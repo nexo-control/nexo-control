@@ -43,3 +43,24 @@ def test_enviar_quita_las_suscripciones_caducadas(tmp_path, monkeypatch):
     monkeypatch.setattr(push, "webpush", falso)
     n = push.avisar(s, tmp_path / "push.pem", "VS Code ha terminado", "Listo")
     assert n == 1 and enviados == ["https://a", "https://b"] and s.lista() == [viva]
+
+
+def test_contacto_valido_para_apple(monkeypatch):
+    # Apple rechaza (403 BadJwtToken) un «sub» con dominio falso como localhost.invalid
+    monkeypatch.delenv("NEXO_CONTACTO_PUSH", raising=False)
+    c = push.contacto()
+    assert c.startswith(("https://", "mailto:")) and "localhost" not in c and ".invalid" not in c
+
+
+def test_contacto_se_puede_cambiar(monkeypatch):
+    monkeypatch.setenv("NEXO_CONTACTO_PUSH", "mailto:yo@ejemplo.com")
+    assert push.contacto() == "mailto:yo@ejemplo.com"
+
+
+def test_avisar_firma_con_el_contacto(monkeypatch, tmp_path):
+    usados = []
+    monkeypatch.setattr(push, "webpush", lambda **k: usados.append(k["vapid_claims"]["sub"]))
+    monkeypatch.setenv("NEXO_CONTACTO_PUSH", "https://ejemplo.com")
+    sus = push.Suscripciones(tmp_path / "s.json")
+    sus.anadir({"endpoint": "https://web.push.apple.com/x", "keys": {"p256dh": "a", "auth": "b"}})
+    assert push.avisar(sus, tmp_path / "k.pem", "t", "x") == 1 and usados == ["https://ejemplo.com"]

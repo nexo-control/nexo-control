@@ -189,3 +189,24 @@ def test_el_cerebro_usa_las_instrucciones_rellenadas(tmp_path, monkeypatch):
     o = cerebro.orden(c, None)
     ruta = o[o.index("--append-system-prompt-file") + 1]
     assert ruta.startswith(str(tmp_path)) and "Lisboa" in open(ruta, encoding="utf-8").read()
+
+
+def test_matar_no_usa_tubos_y_tiene_tiempo_maximo(tmp_path, monkeypatch):
+    """Con tubos, otro programa que arranca a la vez puede heredarlos y Nexo se queda colgado para siempre."""
+    import subprocess as sp
+    vistos = []
+
+    def run(orden, **kw):
+        vistos.append(kw)
+        raise sp.TimeoutExpired(orden, kw.get("timeout"))
+
+    monkeypatch.setattr(cerebro.subprocess, "run", run)
+    cer = cerebro.Cerebro(cerebro_falso(tmp_path), tmp_path / "sesion.json")
+
+    class Proc:
+        returncode, pid = None, 1234
+    cer._proc = Proc()
+    cer._matar()  # aunque taskkill no conteste, sigue
+    assert cer._proc is None
+    kw = vistos[0]
+    assert "capture_output" not in kw and kw["stdout"] is sp.DEVNULL and kw["stderr"] is sp.DEVNULL and kw["timeout"]

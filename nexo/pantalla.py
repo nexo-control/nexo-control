@@ -19,7 +19,7 @@ _MSS = getattr(mss, "MSS", None) or mss.mss  # el nombre cambia en las versiones
 
 TECLAS = {"enter", "backspace", "esc", "tab", "space", "up", "down", "left", "right", "delete", "home", "end",
           "page up", "page down", "alt+tab", "alt+f4", "ctrl+c", "ctrl+v", "ctrl+z", "ctrl+a", "windows", "f5",
-          "volume up", "volume down", "play/pause media"}
+          "volume up", "volume down", "volume mute", "play/pause media"}
 _IZQ = (0x0002, 0x0004)
 _DER = (0x0008, 0x0010)
 _MED = (0x0020, 0x0040)
@@ -66,9 +66,35 @@ def mover_a(x: float, y: float) -> None:
     user32.SetCursorPos(*a_pixeles(x, y, monitor()))
 
 
+_ELEGIDA = {"n": 1}  # qué pantalla se ve y se maneja cuando el ordenador tiene varias (1 = la principal)
+
+
+def monitores() -> int:
+    with _MSS() as s:
+        return max(1, len(s.monitors) - 1)
+
+
+def elegida() -> int:
+    return _ELEGIDA["n"]
+
+
+def elegir(n: int) -> None:
+    """Cambia de pantalla; un número que no existe deja la principal."""
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        n = 1
+    _ELEGIDA["n"] = n if 1 <= n <= monitores() else 1
+
+
+def _de(s) -> dict:
+    n = _ELEGIDA["n"] if _ELEGIDA["n"] < len(s.monitors) else 1
+    return dict(s.monitors[n])
+
+
 def monitor() -> dict:
     with _MSS() as s:
-        return dict(s.monitors[1])
+        return _de(s)
 
 
 def posicion_raton() -> tuple[int, int]:
@@ -91,7 +117,7 @@ def dibujar_puntero(img, punto: tuple[int, int], escala: float = 1.0) -> None:
 def capturar(ancho: int = 1280, calidad: int = 60, cursor: tuple[int, int] | None | bool = None) -> tuple[bytes, int, int]:
     """cursor: posición del puntero en la pantalla (o True para la actual) para dibujarlo en la imagen."""
     with _MSS() as s:
-        m = s.monitors[1]
+        m = _de(s)
         crudo = s.grab(m)
     img = Image.frombytes("RGB", crudo.size, crudo.bgra, "raw", "BGRX")
     if cursor is True:

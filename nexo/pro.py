@@ -4,7 +4,8 @@ servidor de NexoControl, sin montar un servidor propio.
     python nexo_cli.py pro activar <CLAVE> ["Nombre del PC"]
 
 Crea una llave SSH solo para esto (%USERPROFILE%\\.ssh\\nexo_pro), la registra en el servidor con la clave y deja
-config.json → movil listo. El túnel es el mismo de siempre (nexo/tunel.py). La clave no se guarda en el PC.
+config.json → movil listo. El túnel es el mismo de siempre (nexo/tunel.py). La clave se guarda en config.json
+(«licencia»): el programa la manda en su latido para saber si la suscripción sigue pagada (nexo/soporte.py).
 """
 import json
 import platform
@@ -63,5 +64,8 @@ def activar(clave: str, servidor: str, ruta_config, llave=None, nombre: str | No
     movil.update({"activo": True, "vps": r["servidor"], "usuario_vps": r["usuario"], "llave_ssh": str(llave),
                   "dominio": r["dominio"], "puerto_vps": int(r["puerto"]), "pro": True})
     datos["movil"] = movil
+    from . import secreto
+    secreto.guardar("licencia", clave)  # cifrada, nunca en config.json
+    datos.pop("licencia", None)
     ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
     return {"dominio": r["dominio"], "nota": "Reinicia NexoControl: el móvil entrará por https://" + r["dominio"]}

@@ -1,0 +1,35 @@
+# NexoControl
+
+> NexoControl lets you control VS Code and Claude Code on your Windows PC from your phone, from anywhere. You send a task by voice or text from the phone, and follow each step live while VS Code writes the code at home. It runs on your own computer, is free and open source (MIT license), and works on Windows 10 and 11.
+
+Requirements: Windows 10 or 11, Claude Code signed in with your own Claude plan, and a microphone (optional; you can type).
+
+Privacy: no telemetry. Voice, files and keys stay on your computer. It uses your own AI plan and accounts, with no middleman account.
+
+NexoControl also includes a personal AI agent for other tasks (websites, forms, email, screen sharing to a TV). It always asks before paying or sending anything.
+
+NexoControl is an independent project, not affiliated with Anthropic or Microsoft.
+
+## Main pages
+
+- [Home](https://getnexocontrol.com/): what it does, install steps and demo video
+- [Control Claude Code from your phone](https://getnexocontrol.com/claude-code-movil.html): how it works with Claude Code
+- [VS Code from your phone: guide](https://getnexocontrol.com/guia-vscode-movil.html): step-by-step guide
+- [Code with AI from your phone](https://getnexocontrol.com/programar-ia-movil.html)
+- [FAQ](https://getnexocontrol.com/faq.html)
+- [NexoControl Pro](https://getnexocontrol.com/pro.html): optional paid plan, $20 to start then $5 a month, to reach your PC from your phone away from home through our server with nothing to configure; up to 3 computers
+
+## Source and install
+
+- [GitHub repository](https://github.com/nexo-control/nexo-control): source code (MIT), installer `instalar.ps1`, install and troubleshooting guides
+
+## Other languages
+
+- [Español](https://getnexocontrol.com/es/)
+- [Português (Brasil)](https://getnexocontrol.com/pt/)
+
+## Optional
+
+- [About and contact](https://getnexocontrol.com/about.html): hola@getnexocontrol.com
+- [Privacy](https://getnexocontrol.com/privacy.html)
+- [Terms of use](https://getnexocontrol.com/terms.html)

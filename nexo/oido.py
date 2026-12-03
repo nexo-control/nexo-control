@@ -66,7 +66,8 @@ _NO_MICROS = ("steam", "mapper", "mapeador", "assignador", "primary sound captur
 
 def _clave_groq() -> str | None:
     try:
-        for linea in (Path.home() / ".jarvis" / "apis.env").read_text(encoding="utf-8").splitlines():
+        from . import secreto
+        for linea in secreto.leer_texto(Path.home() / ".jarvis" / "apis.env").splitlines():
             if linea.startswith("GROQ_API_KEY"):
                 return linea.split("=", 1)[1].strip() or None
     except OSError:
@@ -163,7 +164,7 @@ class Oido:
                 except Exception:  # noqa: BLE001 - sin internet o sin cupo: en local
                     pass
         segmentos, _ = self.whisper.transcribe(
-            audio.astype(np.float32), language=_idioma(self.cfg), beam_size=1, initial_prompt=PISTAS[_idioma(self.cfg)],
+            audio.astype(np.float32), language=_idioma(self.cfg), beam_size=int(self.cfg.get("beam_whisper", 1)), initial_prompt=PISTAS[_idioma(self.cfg)],
             condition_on_previous_text=False, vad_filter=True)  # sin voz no se inventa frases
         return " ".join(s.text.strip() for s in segmentos).strip()
 

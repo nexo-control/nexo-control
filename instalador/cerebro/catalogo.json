@@ -1,0 +1,766 @@
+{
+ "grupos": {
+  "redes": {
+   "es": "Redes sociales",
+   "en": "Social media",
+   "pt": "Redes sociais"
+  },
+  "marketing": {
+   "es": "Marketing y ventas",
+   "en": "Marketing and sales",
+   "pt": "Marketing e vendas"
+  },
+  "diseno": {
+   "es": "Diseño y webs",
+   "en": "Design and websites",
+   "pt": "Design e sites"
+  },
+  "medios": {
+   "es": "Imagen, vídeo y sonido",
+   "en": "Image, video and sound",
+   "pt": "Imagem, vídeo e som"
+  },
+  "oficina": {
+   "es": "Documentos y oficina",
+   "en": "Documents and office",
+   "pt": "Documentos e escritório"
+  },
+  "tecnica": {
+   "es": "Programas y sistemas",
+   "en": "Software and systems",
+   "pt": "Programas e sistemas"
+  }
+ },
+ "habilidades": [
+  {
+   "id": "post-writer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Escribe publicaciones para cualquier red",
+    "en": "Writes posts for any social network",
+    "pt": "Escreve posts para qualquer rede"
+   }
+  },
+  {
+   "id": "caption-writer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Textos para fotos y vídeos de Instagram, TikTok…",
+    "en": "Captions for Instagram, TikTok photos and videos",
+    "pt": "Legendas para fotos e vídeos do Instagram, TikTok…"
+   }
+  },
+  {
+   "id": "carousel-writer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Carruseles de varias diapositivas",
+    "en": "Multi-slide carousels",
+    "pt": "Carrosséis de vários slides"
+   }
+  },
+  {
+   "id": "hook-writer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Primeras frases que enganchan",
+    "en": "Opening lines that hook people",
+    "pt": "Primeiras frases que prendem a atenção"
+   }
+  },
+  {
+   "id": "thread-writer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Hilos para X, Threads y LinkedIn",
+    "en": "Threads for X, Threads and LinkedIn",
+    "pt": "Fios para X, Threads e LinkedIn"
+   }
+  },
+  {
+   "id": "content-strategy-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Decide de qué publicar",
+    "en": "Decides what to post about",
+    "pt": "Decide sobre o que postar"
+   }
+  },
+  {
+   "id": "content-calendar-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Calendario de publicaciones",
+    "en": "Posting calendar",
+    "pt": "Calendário de publicações"
+   }
+  },
+  {
+   "id": "content-repurposer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Convierte un contenido en varios formatos",
+    "en": "Turns one piece into many formats",
+    "pt": "Transforma um conteúdo em vários formatos"
+   }
+  },
+  {
+   "id": "platform-strategy-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Qué funciona en cada red",
+    "en": "What works on each network",
+    "pt": "O que funciona em cada rede"
+   }
+  },
+  {
+   "id": "performance-analyzer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Mide cómo van tus publicaciones",
+    "en": "Measures how your posts perform",
+    "pt": "Mede como vão seus posts"
+   }
+  },
+  {
+   "id": "audience-growth-tracker-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Sigue cómo crecen tus seguidores",
+    "en": "Tracks your follower growth",
+    "pt": "Acompanha o crescimento dos seguidores"
+   }
+  },
+  {
+   "id": "content-pattern-analyzer-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Encuentra qué contenido funciona mejor",
+    "en": "Finds which content works best",
+    "pt": "Descobre qual conteúdo funciona melhor"
+   }
+  },
+  {
+   "id": "optimization-advisor-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Te dice qué mejorar en tus redes",
+    "en": "Tells you what to improve",
+    "pt": "Diz o que melhorar nas suas redes"
+   }
+  },
+  {
+   "id": "social-media-context-sms",
+   "grupo": "redes",
+   "origen": "licencia:caption-writer-sms/LICENSE-blacktwist",
+   "para": {
+    "es": "Recuerda tu marca, tu tono y tu público",
+    "en": "Remembers your brand, tone and audience",
+    "pt": "Lembra sua marca, tom e público"
+   }
+  },
+  {
+   "id": "social",
+   "grupo": "redes",
+   "origen": "carpeta",
+   "para": {
+    "es": "Contenido para LinkedIn, X, Instagram y TikTok",
+    "en": "Content for LinkedIn, X, Instagram and TikTok",
+    "pt": "Conteúdo para LinkedIn, X, Instagram e TikTok"
+   }
+  },
+  {
+   "id": "repurpose",
+   "grupo": "redes",
+   "origen": "carpeta",
+   "para": {
+    "es": "Saca publicaciones de un vídeo, blog o pódcast",
+    "en": "Turns a video, blog or podcast into posts",
+    "pt": "Tira posts de um vídeo, blog ou podcast"
+   }
+  },
+  {
+   "id": "repurpose-calendar",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Semana de publicaciones repartidas",
+    "en": "A week of staggered posts",
+    "pt": "Semana de posts distribuídos"
+   }
+  },
+  {
+   "id": "repurpose-facebook",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a Facebook",
+    "en": "Adapts content for Facebook",
+    "pt": "Adapta o conteúdo ao Facebook"
+   }
+  },
+  {
+   "id": "repurpose-instagram",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a Instagram",
+    "en": "Adapts content for Instagram",
+    "pt": "Adapta o conteúdo ao Instagram"
+   }
+  },
+  {
+   "id": "repurpose-linkedin",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a LinkedIn",
+    "en": "Adapts content for LinkedIn",
+    "pt": "Adapta o conteúdo ao LinkedIn"
+   }
+  },
+  {
+   "id": "repurpose-reddit",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a Reddit",
+    "en": "Adapts content for Reddit",
+    "pt": "Adapta o conteúdo ao Reddit"
+   }
+  },
+  {
+   "id": "repurpose-seo",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Etiquetas y palabras clave para cada red",
+    "en": "Hashtags and keywords for each network",
+    "pt": "Hashtags e palavras-chave para cada rede"
+   }
+  },
+  {
+   "id": "repurpose-threads",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a Threads",
+    "en": "Adapts content for Threads",
+    "pt": "Adapta o conteúdo ao Threads"
+   }
+  },
+  {
+   "id": "repurpose-tiktok",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a TikTok",
+    "en": "Adapts content for TikTok",
+    "pt": "Adapta o conteúdo ao TikTok"
+   }
+  },
+  {
+   "id": "repurpose-twitter",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a X (Twitter)",
+    "en": "Adapts content for X (Twitter)",
+    "pt": "Adapta o conteúdo ao X (Twitter)"
+   }
+  },
+  {
+   "id": "repurpose-youtube",
+   "grupo": "redes",
+   "origen": "licencia:repurpose/LICENSE-repurpose",
+   "para": {
+    "es": "Adapta el contenido a YouTube",
+    "en": "Adapts content for YouTube",
+    "pt": "Adapta o conteúdo ao YouTube"
+   }
+  },
+  {
+   "id": "publicar-redes",
+   "grupo": "redes",
+   "origen": "propia",
+   "para": {
+    "es": "Publica en Instagram, TikTok y YouTube",
+    "en": "Publishes on Instagram, TikTok and YouTube",
+    "pt": "Publica no Instagram, TikTok e YouTube"
+   }
+  },
+  {
+   "id": "carruseles",
+   "grupo": "redes",
+   "origen": "propia",
+   "para": {
+    "es": "Diseña carruseles listos para subir",
+    "en": "Designs carousels ready to upload",
+    "pt": "Cria carrosséis prontos para subir"
+   }
+  },
+  {
+   "id": "copywriting",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Textos de webs que venden",
+    "en": "Website copy that sells",
+    "pt": "Textos de sites que vendem"
+   }
+  },
+  {
+   "id": "copy-editing",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Corrige y mejora textos que ya tienes",
+    "en": "Edits and tightens your existing copy",
+    "pt": "Revisa e melhora textos que você já tem"
+   }
+  },
+  {
+   "id": "cold-email",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Correos a clientes nuevos que sí se contestan",
+    "en": "Cold emails that get replies",
+    "pt": "E-mails para clientes novos que recebem resposta"
+   }
+  },
+  {
+   "id": "content-strategy",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Plan de contenidos que trae clientes",
+    "en": "A content plan that brings customers",
+    "pt": "Plano de conteúdo que traz clientes"
+   }
+  },
+  {
+   "id": "ai-seo",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Que ChatGPT y Google te recomienden",
+    "en": "Gets you recommended by ChatGPT and Google",
+    "pt": "Faz o ChatGPT e o Google recomendarem você"
+   }
+  },
+  {
+   "id": "seo-webs",
+   "grupo": "marketing",
+   "origen": "propia",
+   "para": {
+    "es": "Que tu web salga en Google",
+    "en": "Gets your website found on Google",
+    "pt": "Faz seu site aparecer no Google"
+   }
+  },
+  {
+   "id": "launch",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Prepara el lanzamiento de un producto",
+    "en": "Plans a product launch",
+    "pt": "Prepara o lançamento de um produto"
+   }
+  },
+  {
+   "id": "marketing-psychology",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Psicología para convencer sin engañar",
+    "en": "Persuasion that stays honest",
+    "pt": "Psicologia para convencer sem enganar"
+   }
+  },
+  {
+   "id": "community-marketing",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Crea y cuida una comunidad",
+    "en": "Builds and grows a community",
+    "pt": "Cria e cuida de uma comunidade"
+   }
+  },
+  {
+   "id": "directory-submissions",
+   "grupo": "marketing",
+   "origen": "licencia:social/LICENSE-marketingskills",
+   "para": {
+    "es": "Da de alta tu producto en directorios",
+    "en": "Lists your product in directories",
+    "pt": "Cadastra seu produto em diretórios"
+   }
+  },
+  {
+   "id": "frontend-design",
+   "grupo": "diseno",
+   "origen": "carpeta",
+   "para": {
+    "es": "Webs con diseño propio, nada genérico",
+    "en": "Websites with a look of their own",
+    "pt": "Sites com design próprio, nada genérico"
+   }
+  },
+  {
+   "id": "impeccable",
+   "grupo": "diseno",
+   "origen": "carpeta",
+   "para": {
+    "es": "Diseña, revisa y pule webs y apps",
+    "en": "Designs, reviews and polishes sites and apps",
+    "pt": "Cria, revisa e lapida sites e apps"
+   }
+  },
+  {
+   "id": "taste-skill",
+   "grupo": "diseno",
+   "origen": "carpeta",
+   "para": {
+    "es": "Webs de empresa al nivel de las mejores",
+    "en": "Company websites at a top level",
+    "pt": "Sites de empresa no nível dos melhores"
+   }
+  },
+  {
+   "id": "emil-design-eng",
+   "grupo": "diseno",
+   "origen": "carpeta",
+   "para": {
+    "es": "Detalles y animaciones que se notan",
+    "en": "The details and motion people notice",
+    "pt": "Detalhes e animações que fazem diferença"
+   }
+  },
+  {
+   "id": "ui-ux-pro-max",
+   "grupo": "diseno",
+   "origen": "licencia:@licencias/LICENSE-ui-ux-pro-max",
+   "para": {
+    "es": "Colores, letras y estilos para cada proyecto",
+    "en": "Colors, fonts and styles for each project",
+    "pt": "Cores, fontes e estilos para cada projeto"
+   }
+  },
+  {
+   "id": "web-design-guidelines",
+   "grupo": "diseno",
+   "origen": "descargar:vercel-labs/agent-skills/skills/web-design-guidelines",
+   "para": {
+    "es": "Revisa que una web cumpla las buenas prácticas",
+    "en": "Checks a site against best practices",
+    "pt": "Confere se um site segue as boas práticas"
+   }
+  },
+  {
+   "id": "vercel-react-native-skills",
+   "grupo": "diseno",
+   "origen": "descargar:vercel-labs/agent-skills/skills/react-native-skills",
+   "para": {
+    "es": "Apps de móvil con React Native",
+    "en": "Mobile apps with React Native",
+    "pt": "Apps de celular com React Native"
+   }
+  },
+  {
+   "id": "playwright-webs",
+   "grupo": "diseno",
+   "origen": "propia",
+   "para": {
+    "es": "Prueba y captura webs en cualquier navegador",
+    "en": "Tests and captures sites in any browser",
+    "pt": "Testa e captura sites em qualquer navegador"
+   }
+  },
+  {
+   "id": "imagenes-nano-banana",
+   "grupo": "medios",
+   "origen": "propia",
+   "para": {
+    "es": "Crea imágenes con inteligencia artificial",
+    "en": "Creates images with AI",
+    "pt": "Cria imagens com inteligência artificial"
+   }
+  },
+  {
+   "id": "videos-ia-kie",
+   "grupo": "medios",
+   "origen": "propia",
+   "para": {
+    "es": "Crea vídeos con inteligencia artificial",
+    "en": "Creates videos with AI",
+    "pt": "Cria vídeos com inteligência artificial"
+   }
+  },
+  {
+   "id": "musica-suno-kie",
+   "grupo": "medios",
+   "origen": "propia",
+   "para": {
+    "es": "Crea música para tus vídeos",
+    "en": "Creates music for your videos",
+    "pt": "Cria música para seus vídeos"
+   }
+  },
+  {
+   "id": "efectos-sonido",
+   "grupo": "medios",
+   "origen": "propia",
+   "para": {
+    "es": "Busca efectos de sonido y los mezcla",
+    "en": "Finds sound effects and mixes them",
+    "pt": "Busca efeitos sonoros e mixa"
+   }
+  },
+  {
+   "id": "reels-hyperframes-gsap",
+   "grupo": "medios",
+   "origen": "propia",
+   "para": {
+    "es": "Reels con gráficos animados",
+    "en": "Reels with animated graphics",
+    "pt": "Reels com gráficos animados"
+   }
+  },
+  {
+   "id": "humanizer",
+   "grupo": "marketing",
+   "origen": "carpeta",
+   "para": {
+    "es": "Que los textos suenen a persona, no a máquina",
+    "en": "Makes text sound human, not machine-made",
+    "pt": "Faz os textos soarem humanos, não de máquina"
+   }
+  },
+  {
+   "id": "otras-herramientas",
+   "grupo": "medios",
+   "origen": "propia",
+   "para": {
+    "es": "Editores de vídeo, audio y 3D que sabe usar",
+    "en": "Video, audio and 3D tools it knows how to use",
+    "pt": "Editores de vídeo, áudio e 3D que ele sabe usar"
+   }
+  },
+  {
+   "id": "docx",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Crea y edita documentos de Word",
+    "en": "Creates and edits Word documents",
+    "pt": "Cria e edita documentos do Word"
+   }
+  },
+  {
+   "id": "xlsx",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Hojas de cálculo de Excel con fórmulas",
+    "en": "Excel spreadsheets with formulas",
+    "pt": "Planilhas do Excel com fórmulas"
+   }
+  },
+  {
+   "id": "pptx",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Presentaciones de PowerPoint",
+    "en": "PowerPoint presentations",
+    "pt": "Apresentações do PowerPoint"
+   }
+  },
+  {
+   "id": "pdf",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Lee, une, firma y rellena PDF",
+    "en": "Reads, merges, signs and fills PDFs",
+    "pt": "Lê, junta, assina e preenche PDF"
+   }
+  },
+  {
+   "id": "google-workspace",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Documentos, hojas y presentaciones de Google",
+    "en": "Google Docs, Sheets and Slides",
+    "pt": "Documentos, planilhas e apresentações do Google"
+   }
+  },
+  {
+   "id": "docs",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Documentos vivos que se editan entre varios",
+    "en": "Living documents you edit together",
+    "pt": "Documentos vivos editados em conjunto"
+   }
+  },
+  {
+   "id": "deep-research",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Investiga a fondo un tema con fuentes",
+    "en": "Researches a topic in depth, with sources",
+    "pt": "Pesquisa um tema a fundo, com fontes"
+   }
+  },
+  {
+   "id": "morning",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Te prepara el resumen de cada mañana",
+    "en": "Prepares your morning briefing",
+    "pt": "Prepara o seu resumo de cada manhã"
+   }
+  },
+  {
+   "id": "setup-writing-style",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Aprende cómo escribes tú",
+    "en": "Learns how you write",
+    "pt": "Aprende como você escreve"
+   }
+  },
+  {
+   "id": "import-memory",
+   "grupo": "oficina",
+   "origen": "anthropic",
+   "para": {
+    "es": "Trae lo que otra IA sabía de ti",
+    "en": "Brings over what another AI knew about you",
+    "pt": "Traz o que outra IA sabia sobre você"
+   }
+  },
+  {
+   "id": "skill-creator",
+   "grupo": "tecnica",
+   "origen": "anthropic",
+   "para": {
+    "es": "Crea habilidades nuevas para Claude",
+    "en": "Creates new skills for Claude",
+    "pt": "Cria novas habilidades para o Claude"
+   }
+  },
+  {
+   "id": "built-in-browser",
+   "grupo": "tecnica",
+   "origen": "anthropic",
+   "para": {
+    "es": "Navega por webs desde Claude",
+    "en": "Browses websites from Claude",
+    "pt": "Navega em sites pelo Claude"
+   }
+  },
+  {
+   "id": "chrome-browser",
+   "grupo": "tecnica",
+   "origen": "anthropic",
+   "para": {
+    "es": "Maneja tu Chrome",
+    "en": "Drives your Chrome",
+    "pt": "Controla o seu Chrome"
+   }
+  },
+  {
+   "id": "computer-use",
+   "grupo": "tecnica",
+   "origen": "anthropic",
+   "para": {
+    "es": "Usa programas del ordenador como una persona",
+    "en": "Uses desktop programs like a person would",
+    "pt": "Usa programas do computador como uma pessoa"
+   }
+  },
+  {
+   "id": "claude-en-programas",
+   "grupo": "tecnica",
+   "origen": "propia",
+   "para": {
+    "es": "Mete a Claude dentro de tus programas y bots",
+    "en": "Puts Claude inside your programs and bots",
+    "pt": "Coloca o Claude dentro dos seus programas e bots"
+   }
+  },
+  {
+   "id": "bot-whatsapp",
+   "grupo": "tecnica",
+   "origen": "propia",
+   "para": {
+    "es": "Monta un bot de WhatsApp para tu negocio",
+    "en": "Builds a WhatsApp bot for your business",
+    "pt": "Monta um bot de WhatsApp para o seu negócio"
+   }
+  },
+  {
+   "id": "android-adb",
+   "grupo": "tecnica",
+   "origen": "propia",
+   "para": {
+    "es": "Maneja tu móvil Android desde el ordenador",
+    "en": "Controls your Android phone from the computer",
+    "pt": "Controla seu Android pelo computador"
+   }
+  },
+  {
+   "id": "servidores-despliegue",
+   "grupo": "tecnica",
+   "origen": "propia",
+   "para": {
+    "es": "Sube y vigila webs en un servidor",
+    "en": "Deploys and monitors sites on a server",
+    "pt": "Publica e monitora sites num servidor"
+   }
+  },
+  {
+   "id": "cerebro-proyecto",
+   "grupo": "tecnica",
+   "origen": "propia",
+   "para": {
+    "es": "Apunta lo hecho para no perder el hilo",
+    "en": "Keeps notes so nothing gets lost",
+    "pt": "Anota o que foi feito para não perder o fio"
+   }
+  },
+  {
+   "id": "reverse-skill",
+   "grupo": "tecnica",
+   "origen": "propia",
+   "para": {
+    "es": "Analiza programas y la seguridad de tus sistemas",
+    "en": "Analyzes software and your systems' security",
+    "pt": "Analisa programas e a segurança dos seus sistemas"
+   }
+  }
+ ]
+}

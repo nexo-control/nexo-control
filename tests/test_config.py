@@ -39,3 +39,17 @@ def test_config_rota_lo_apunta_en_el_registro(tmp_path, caplog):
         cfg = config.cargar(f)
     assert cfg["puerto"] == 47400
     assert "config.json" in caplog.text
+
+
+def test_el_idioma_elegido_al_instalar_es_el_de_partida(tmp_path):
+    (tmp_path / "instalacion.json").write_text('{"idioma": "pt"}', encoding="utf-8")
+    assert config.cargar(tmp_path / "config.json")["idioma"] == "pt"  # aún sin config.json: sigue sin estar configurado
+    (tmp_path / "config.json").write_text('{"idioma": "es"}', encoding="utf-8")
+    assert config.cargar(tmp_path / "config.json")["idioma"] == "es"  # lo que elija después en la configuración manda
+
+
+def test_idioma_de_instalacion_raro_no_rompe_nada(tmp_path):
+    (tmp_path / "instalacion.json").write_text('{"idioma": "xx"}', encoding="utf-8")
+    assert config.cargar(tmp_path / "config.json")["idioma"] == "en"
+    (tmp_path / "instalacion.json").write_text("no es json", encoding="utf-8")
+    assert config.cargar(tmp_path / "config.json")["idioma"] == "en"

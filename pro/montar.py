@@ -19,6 +19,7 @@ SERVICIO = "nexoprosrv"
 DATOS = "/var/lib/nexo-pro"
 CODIGO = "/opt/nexo-pro"
 CARPETA = Path(__file__).resolve().parent
+FICHEROS = ("__init__.py", "licencias.py", "creem.py", "paypal.py", "servidor.py", "instalaciones.py", "panel.html")
 
 
 def caddy_global() -> str:
@@ -32,10 +33,11 @@ def caddy_global() -> str:
 
 def caddy_sitios(pro: str, base: str) -> str:
     return f"""
-# NexoControl Pro: activar licencias (lo demás no sale a internet)
+# NexoControl Pro: activar licencias, latido/errores/reportes de los programas y panel del dueño (lo demás no sale)
 {pro} {{
 \theader X-Robots-Tag "noindex, nofollow"
-\thandle /activar {{
+\t@publico path /activar /latido /error /reporte /panel /panel/* /whatsapp/estado /whatsapp/codigo /whatsapp/enviar /whatsapp/soltar
+\thandle @publico {{
 \t\treverse_proxy 127.0.0.1:{PUERTO}
 \t}}
 \thandle {{
@@ -171,7 +173,7 @@ def main(args: list) -> int:
     ssh = ["ssh"] + (["-i", llave] if llave else []) + [destino]
     scp = ["scp"] + (["-i", llave] if llave else [])
     subprocess.run(ssh + [f"mkdir -p {CODIGO}/pro"], check=True)
-    ficheros = [str(CARPETA / f) for f in ("__init__.py", "licencias.py", "creem.py", "paypal.py", "servidor.py")]
+    ficheros = [str(CARPETA / f) for f in FICHEROS]
     subprocess.run(scp + ficheros + [f"{destino}:{CODIGO}/pro/"], check=True)
     r = subprocess.run(ssh + ["bash -s"], input=guion(pro, base, ssh_host).encode("utf-8"))
     return r.returncode

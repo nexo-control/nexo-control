@@ -120,14 +120,21 @@ class Cerebro:
             creationflags=subprocess.CREATE_NO_WINDOW)
 
     async def calentar(self) -> None:
-        """Abre el proceso antes de la primera pregunta."""
+        """Abre el proceso antes de la primera pregunta (si Claude aún no está instalado, solo lo avisa)."""
         async with self._candado:
-            await self._abrir()
+            try:
+                await self._abrir()
+            except OSError as e:
+                logging.warning("Claude no arranca todavía (%s): se probará en la primera pregunta", type(e).__name__)
 
     def _matar(self) -> None:
         if self._proc and self._proc.returncode is None:
-            subprocess.run(["taskkill", "/T", "/F", "/PID", str(self._proc.pid)],
-                           capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+            try:  # sin tubos (si los hereda otro programa, se espera para siempre) y con tiempo máximo
+                subprocess.run(["taskkill", "/T", "/F", "/PID", str(self._proc.pid)],
+                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20,
+                               creationflags=subprocess.CREATE_NO_WINDOW)
+            except (subprocess.TimeoutExpired, OSError):
+                logging.warning("taskkill no ha contestado: se sigue igual")
         self._proc = None
 
     async def _matar_y_esperar(self) -> None:

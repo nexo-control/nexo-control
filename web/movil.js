@@ -45,6 +45,38 @@
     $(id).style.strokeDasharray = `${p} ${100 - p}`;
     $(id).dataset.nivel = niv || "";
   }
+  // Gráfico de rosca con su leyenda: partes = [{n, clase, txt}]. Solo cuenta lo que hay, nada inventado.
+  function rosca(caja, titulo, partes) {
+    const total = partes.reduce((s, x) => s + x.n, 0);
+    caja.hidden = !total; caja.replaceChildren(); if (!total) return;
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("aria-hidden", "true"); svg.classList.add("rosca");
+    const pista = document.createElementNS(ns, "circle");
+    for (const [k, v] of [["cx", 60], ["cy", 60], ["r", 46]]) pista.setAttribute(k, v);
+    pista.setAttribute("class", "pista"); svg.appendChild(pista);
+    let hecho = 0;
+    for (const x of partes) {
+      if (!x.n) continue;
+      const c = document.createElementNS(ns, "circle");
+      for (const [k, v] of [["cx", 60], ["cy", 60], ["r", 46], ["pathLength", 100]]) c.setAttribute(k, v);
+      const largo = (x.n / total) * 100, hueco = partes.filter((y) => y.n).length > 1 ? 1.2 : 0;
+      c.setAttribute("class", `trozo ${x.clase}`);
+      c.style.strokeDasharray = `${Math.max(0, largo - hueco)} ${100 - Math.max(0, largo - hueco)}`;
+      c.style.strokeDashoffset = `${-hecho}`; hecho += largo; svg.appendChild(c);
+    }
+    const centro = document.createElement("span"); centro.className = "rosca-centro";
+    const nb = document.createElement("b"); nb.textContent = total;
+    const nt = document.createElement("span"); nt.textContent = titulo; centro.append(nb, nt);
+    const dibujo = document.createElement("div"); dibujo.className = "rosca-dibujo"; dibujo.append(svg, centro);
+    const ley = document.createElement("ul"); ley.className = "rosca-leyenda";
+    for (const x of partes) {
+      if (!x.n) continue;
+      const li = document.createElement("li"); li.className = x.clase;
+      const i = document.createElement("i"), t = document.createElement("span"), n = document.createElement("b");
+      t.textContent = x.txt; n.textContent = x.n; li.append(i, t, n); ley.appendChild(li);
+    }
+    caja.append(dibujo, ley);
+  }
   function fila(lista, textoIzq, textoDer, niv) {
     const li = document.createElement("li");
     const a = document.createElement("span"); a.textContent = textoIzq;
@@ -52,30 +84,48 @@
     li.append(a, b); if (niv) li.dataset.nivel = niv; lista.appendChild(li);
   }
 
-  // ----- pestañas: Nexo o VS Code (lo que se dice va a uno u otro) -----
-  let vista = "nexo";
+  // ----- pestañas: VS Code (lo que se dice va a VS Code), Pantalla y Ordenadores -----
+  // «nexo» ya no es pestaña: es la ficha del ordenador principal, que se abre desde Ordenadores
+  let vista = "vscode";
+  let listaEquipos = [];
+  // Otros ordenadores Linux (por SSH, sin NexoControl): su ficha; lo que se dice va a VS Code con su contexto
+  let listaOficina = [], pc = null;
   // Otros ordenadores: en su pestaña, lo que se dice y los datos van a ese PC (este hace de puente)
   let equipo = null, equipoNombre = "";
+  const PC = document.body.classList.contains("modo-pc");  // en el PC se ve todo a la vez (pc.js)
+  const ve = (v) => PC || vista === v;
+  // en el PC la ventana cuenta como abierta aunque la tape VS Code: así el Lector se calla y habla solo Nexo
+  const aLaVista = () => PC || document.visibilityState === "visible";
   const fetchOriginal = window.fetch.bind(window);
   const RUTAS_EQUIPO = /^(estado|texto|voz)(\?|$)|^audio\//;
   const conEquipo = (u) => (equipo && typeof u === "string" && RUTAS_EQUIPO.test(u)) ? `equipo/${encodeURIComponent(equipo)}/${u}` : u;
   window.fetch = (u, o) => fetchOriginal(conEquipo(u), o);
-  try { const g = localStorage.getItem("nexo-vista"); if (["vscode", "pantalla"].includes(g) || /^equipo:/.test(g || "")) vista = g; } catch (e) { /* nada */ }
+  try { const g = localStorage.getItem("nexo-vista"); if (["vscode", "ia", "pantalla", "ordenadores", "nexo", "gastos"].includes(g) || /^(equipo|pc):/.test(g || "")) vista = g; } catch (e) { /* nada */ }
   function ponerVista(v) {
-    const boton = document.querySelector(`.muelle .icono[data-vista="${v}"]`);
-    if (!boton) v = "nexo";  // un ordenador que ya no está
+    const datoEq = v.startsWith("equipo:") ? listaEquipos.find((x) => `equipo:${x.id}` === v) : null;
+    if (v.startsWith("equipo:") && !datoEq) v = "ordenadores";  // un ordenador que ya no está
+    const esPc = /^pc:[a-z0-9-]{1,40}$/.test(v);
+    if (!["vscode", "ia", "pantalla", "ordenadores", "nexo", "gastos"].includes(v) && !datoEq && !esPc) v = "vscode";
+    if (PC && v === "pantalla") v = "vscode";  // en el PC no hay apartado Pantalla
     vista = v;
-    equipo = v.startsWith("equipo:") ? v.slice(7) : null;
-    equipoNombre = equipo && boton ? boton.querySelector(".nombre").textContent : "";
-    document.querySelector(".barra .marca").textContent = equipoNombre || "Nexo";
-    document.body.dataset.vista = equipo ? "nexo" : v;
+    equipo = datoEq ? datoEq.id : null;
+    pc = esPc ? v.slice(3) : null;
+    const datoPc = pc ? listaOficina.find((x) => x.id === pc) : null;
+    equipoNombre = datoEq ? datoEq.nombre : pc ? (datoPc ? datoPc.nombre : pc) : "";
+    document.querySelector(".barra .marca").textContent = equipoNombre || (v === "nexo" ? tr("m.principal") : "Nexo");
+    document.body.dataset.vista = equipo ? "nexo" : pc ? "pc" : v;
+    if (pc) { $("pc-nombre").textContent = equipoNombre; setTimeout(refrescar, 0); }
     document.body.dataset.equipo = equipo || "";
-    document.querySelectorAll(".muelle .icono").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === v ? "true" : "false"));
+    if (v === "ordenadores") setTimeout(actualizarMosaico, 0);
+    if (v === "gastos") setTimeout(pintarGastos, 0);
+    if (v === "ia") setTimeout(() => { plegarVisor(false); cargarIA(); cargarWa(); }, 0);
+    const enDock = (v === "nexo" || equipo || pc) ? "ordenadores" : v;  // la ficha de un PC cuelga de Ordenadores
+    document.querySelectorAll(".muelle .icono").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === enDock ? "true" : "false"));
     try { localStorage.setItem("nexo-vista", v); } catch (e) { /* nada */ }
-    $("b-nucleo").setAttribute("aria-label", tr(v === "vscode" ? "m.hablar_vscode" : "m.hablar_nexo"));
-    $("entrada").placeholder = tr(v === "vscode" ? "m.ph_vscode" : "m.ph");
+    $("b-nucleo").setAttribute("aria-label", pc ? tr("m.pc_hablar", { n: equipoNombre }) : tr(v === "vscode" ? "m.hablar_vscode" : v === "ia" ? "ia.hablar" : "m.hablar_nexo"));
+    $("entrada").placeholder = pc ? tr("m.pc_ph", { n: equipoNombre }) : tr(v === "vscode" ? "m.ph_vscode" : v === "ia" ? "ia.ph" : "m.ph");
     setTimeout(() => {  // tras cargar todo el código
-      if (v === "pantalla") { ajustar(); abrirPantalla(); } else cerrarPantalla();
+      if (v === "pantalla") { ajustar(); abrirPantalla(); pedirCandado(); } else { cerrarPantalla(); soltarCandado(); }
     }, 0);
   }
 
@@ -86,8 +136,16 @@
     $("visor-estado").hidden = false; $("visor-estado").textContent = tr("m.pc_conectando");
     wsP = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/pantalla/ws`);
     wsP.binaryType = "blob";
-    wsP.addEventListener("open", () => { if (compartiendo) { $("trackpad").hidden = false; mandarP({ tipo: "modo", trackpad: true }); } });
+    wsP.addEventListener("open", () => {
+      mandarP({ tipo: "info" });  // cuántas pantallas tiene el ordenador
+      if (enTrackpad) mandarP({ tipo: "puntero", si: true });
+      if (compartiendo) { $("trackpad").hidden = false; mandarP({ tipo: "modo", trackpad: true }); }
+    });
     wsP.onmessage = (ev) => {
+      if (typeof ev.data === "string") {
+        try { const d = JSON.parse(ev.data); if (d.tipo === "info") { pantallas = d.pantallas || 1; pantallaActual = d.actual || 1; pintarMonitor(); } } catch (e) { /* nada */ }
+        return;
+      }
       if (!(ev.data instanceof Blob)) return;
       const anterior = urlImagen;
       urlImagen = URL.createObjectURL(ev.data);
@@ -185,7 +243,6 @@
     if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) return;
     marcaToque(ev);
     mandarP({ tipo: "clic", x: p.x, y: p.y, boton: largo || derecho ? "derecho" : "izquierdo" });
-    if (derecho) { derecho = false; $("b-modo").setAttribute("aria-pressed", "false"); }
   });
   $("pantalla").addEventListener("dblclick", (ev) => { const p = posicion(ev); mandarP({ tipo: "clic", x: p.x, y: p.y, boton: "izquierdo" }); });
   $("pantalla").addEventListener("contextmenu", (ev) => ev.preventDefault());
@@ -197,106 +254,75 @@
   });
   document.querySelectorAll("[data-rueda]").forEach((b) => { b.onclick = () => mandarP({ tipo: "rueda", pasos: -Number(b.dataset.rueda) }); });
   document.querySelectorAll("[data-tecla]").forEach((b) => { b.onclick = () => mandarP({ tipo: "tecla", tecla: b.dataset.tecla }); });
-  // Micrófono de Nexo siempre escuchando: cada frase se manda sola al callarse ~1 s, sin tocar nada.
-  // Mientras Nexo contesta no se escucha (no se oye a sí mismo). Ruido o frases muy cortas: se ignoran.
-  const SILENCIO_MS = 1100, MIN_VOZ_MS = 350, MAX_FRASE_MS = 25000;
+  // Micro del menú de Pantalla: tocar = empieza a escuchar; tocar otra vez = se lo manda a Nexo (órdenes e IA gratis)
+  const MAX_GRABACION_MS = 60000;
+  const SVG_MICRO = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" style="width:55%;height:55%;display:block;margin:auto"><rect x="18" y="6" width="12" height="23" rx="6"/><path d="M11 23a13 13 0 0 0 26 0M24 36v6"/></svg>';
   let micro = null, burbujaT = 0;
   function burbuja(html) {
     $("burbuja").innerHTML = html; $("burbuja").hidden = false;
     clearTimeout(burbujaT); burbujaT = setTimeout(() => { $("burbuja").hidden = true; }, 9000);
-  }
-  function hablaNexo() { return !reproductor.paused || ("speechSynthesis" in window && speechSynthesis.speaking); }
-  function nuevaFrase() {
-    if (!micro) return;
-    const tipo = tipoAudio();
-    const rec = new MediaRecorder(micro.flujo, tipo ? { mimeType: tipo } : undefined);
-    const f = { rec, trozos: [], inicio: Date.now(), voz: 0, primeraVoz: 0, ultimaVoz: 0, enviar: false };
-    rec.ondataavailable = (e) => e.data.size && f.trozos.push(e.data);
-    rec.onstop = () => {
-      if (f.enviar && f.voz >= MIN_VOZ_MS) mandarFrase(new Blob(f.trozos, { type: rec.mimeType || "audio/webm" }));
-      if (micro && micro.frase === f) nuevaFrase();
-    };
-    micro.frase = f;
-    rec.start();
   }
   async function mandarFrase(blob) {
     burbuja(tr("m.enviando"));
     const inicio = Date.now();
     try {
       const id = nuevaPeticion();
-      const r = await fetch("voz", { method: "POST", body: blob, headers: { "Content-Type": blob.type, "X-Peticion": id }, credentials: "same-origin" });
+      const r = await fetch("voz?destino=pantalla", { method: "POST", body: blob, headers: { "Content-Type": blob.type, "X-Peticion": id }, credentials: "same-origin" });
       enCurso.delete(id);
       if (r.ok) atendida(id);
       if (!r.ok && Date.now() - inicio > 15000) return burbuja(tr("m.sigue"));
-      if (!r.ok) { await guardarPendiente("voz", blob, blob.type); return burbuja(tr("m.apagado_guardo")); }
+      if (!r.ok) { await guardarPendiente("voz?destino=pantalla", blob, blob.type); return burbuja(tr("m.apagado_guardo")); }
       const d = await r.json();
-      if (!d.oido) { $("burbuja").hidden = true; return; }  // ruido: sin quejarse
+      if (!d.oido) return burbuja(tr("m.no_entendi"));
       const esc = (t) => String(t).replace(/[&<>]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[x]));
       burbuja(`<b>${esc(tr("conv.tu"))}:</b> ${esc(d.oido)}<br><b>Nexo:</b> ${esc(d.respuesta)}`);
       decir({ texto: d.respuesta, audio: d.audio || null });
     } catch (e) {
       if (Date.now() - inicio > 15000) return burbuja(tr("m.sigue"));
-      await guardarPendiente("voz", blob, blob.type);
+      await guardarPendiente("voz?destino=pantalla", blob, blob.type);
       burbuja(tr("m.sin_conexion_guardo"));
     }
   }
-  function vigilar() {
-    if (!micro) return;
-    const a = micro.analizador, datos = micro.datos;
-    a.getFloatTimeDomainData(datos);
-    let s = 0;
-    for (let i = 0; i < datos.length; i++) s += datos[i] * datos[i];
-    const nivel = Math.sqrt(s / datos.length), ahora = Date.now(), f = micro.frase;
-    if (!f) return;
-    if (hablaNexo()) {  // mientras contesta, lo grabado se tira
-      if (f.voz || ahora - f.inicio > 1500) { f.enviar = false; f.rec.stop(); }
-      return;
-    }
-    micro.ruido = micro.ruido * 0.97 + Math.min(nivel, micro.ruido * 2 + 0.002) * 0.03;  // fondo que se adapta
-    const hayVoz = nivel > Math.max(0.015, micro.ruido * 3.2);
-    $("b-micro").dataset.oyendo = hayVoz ? "si" : "no";
-    $("b-herramientas").dataset.oyendo = hayVoz ? "si" : "no";
-    if (hayVoz) {
-      if (!f.primeraVoz) f.primeraVoz = ahora;
-      f.voz += 100; f.ultimaVoz = ahora;
-    }
-    const largo = ahora - f.inicio;
-    if (f.primeraVoz && ahora - f.ultimaVoz > SILENCIO_MS) { f.enviar = true; f.rec.stop(); }       // acabó la frase
-    else if (f.primeraVoz && largo > MAX_FRASE_MS) { f.enviar = true; f.rec.stop(); }               // frase muy larga
-    else if (!f.primeraVoz && largo > 6000) { f.enviar = false; f.rec.stop(); }                     // solo silencio
+  function marcarMicro(si) {
+    $("b-micro").setAttribute("aria-pressed", si ? "true" : "false");
+    $("t-micro").textContent = si ? tr("m.enviar") : tr("m.micro");
+    const f = $("b-herramientas");
+    f.dataset.micro = si ? "si" : "no";
+    f.innerHTML = si ? SVG_MICRO : "⋯";
+    f.setAttribute("aria-label", si ? tr("m.enviar_aria") : tr("m.menu"));
   }
   async function encenderMicro() {
     try {
-      const flujo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const analizador = ctx.createAnalyser(); analizador.fftSize = 2048;
-      ctx.createMediaStreamSource(flujo).connect(analizador);
-      micro = { flujo, ctx, analizador, datos: new Float32Array(analizador.fftSize), ruido: 0.005, frase: null,
-        reloj: setInterval(vigilar, 100) };
-      flujo.getAudioTracks().forEach((t) => t.addEventListener("ended", apagarMicro));
-      $("b-micro").setAttribute("aria-pressed", "true");
-      $("b-herramientas").dataset.micro = "si";
-      document.querySelector('.app-menu[data-abre="nexo"]').dataset.micro = "si";  // con el menú cerrado se ve que está escuchando
-      burbuja(tr("m.escucho_siempre"));
-      nuevaFrase();
+      const flujo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      const tipo = tipoAudio();
+      const rec = new MediaRecorder(flujo, tipo ? { mimeType: tipo } : undefined);
+      const m = { flujo, rec, trozos: [], inicio: Date.now(), enviar: false };
+      rec.ondataavailable = (e) => e.data.size && m.trozos.push(e.data);
+      rec.onstop = () => {
+        flujo.getTracks().forEach((t) => t.stop());
+        if (m.enviar && Date.now() - m.inicio > 500) mandarFrase(new Blob(m.trozos, { type: rec.mimeType || "audio/webm" }));
+      };
+      micro = m;
+      rec.start();
+      m.reloj = setTimeout(() => apagarMicro(true), MAX_GRABACION_MS);
+      marcarMicro(true); cerrarMenu();
+      if (navigator.vibrate) navigator.vibrate(20);
+      burbuja(tr("m.escucho_toca"));
     } catch (e) {
       burbuja(tr("m.permiso_micro"));
     }
   }
-  function apagarMicro() {
+  function apagarMicro(enviar = false) {
     if (!micro) return;
     const m = micro; micro = null;
-    clearInterval(m.reloj);
-    if (m.frase && m.frase.rec.state === "recording") { m.frase.enviar = false; m.frase.rec.stop(); }
-    m.flujo.getTracks().forEach((t) => t.stop());
-    m.ctx.close();
-    $("b-micro").setAttribute("aria-pressed", "false"); $("b-micro").dataset.oyendo = "no";
-    $("b-herramientas").dataset.micro = "no"; $("b-herramientas").dataset.oyendo = "no";
-    document.querySelector('.app-menu[data-abre="nexo"]').dataset.micro = "no";
-    burbuja(tr("m.micro_apagado"));
+    clearTimeout(m.reloj);
+    m.enviar = enviar;
+    if (m.rec.state === "recording") m.rec.stop(); else m.flujo.getTracks().forEach((t) => t.stop());
+    marcarMicro(false);
+    if (!enviar) burbuja(tr("m.micro_apagado"));
   }
-  $("b-micro").onclick = () => { desbloquear(); if (micro) apagarMicro(); else encenderMicro(); };
-  document.addEventListener("visibilitychange", () => { if (document.hidden) apagarMicro(); });
+  $("b-micro").onclick = () => { desbloquear(); if (micro) apagarMicro(true); else encenderMicro(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) apagarMicro(false); });
 
   // ----- compartir en la tele y trackpad -----
   let compartiendo = false;
@@ -478,13 +504,14 @@
     setTimeout(() => $("b-tp-micro").setAttribute("aria-pressed", micro ? "true" : "false"), 1200);
   };
 
-  // Gestos del trackpad
-  const zona = $("tp-zona"), dedos = new Map();
-  let gesto = null, pendienteX = 0, pendienteY = 0, enviarMov = false, ultimoToque = 0, toqueSimple = null;
+  // Gestos del trackpad (el de la tele y el de encima de la imagen, que puede ir girada 90°)
   function acelerar(d, dt) {  // más rápido el dedo, más lejos va el ratón (como un trackpad de portátil)
     const v = Math.abs(d) / Math.max(dt, 8);
-    return d * (1.6 + Math.min(v * 2.2, 3.4));
+    return d * (1.6 + Math.min(v * 2.2, 3.4)) * velocidad;
   }
+  function gestos(zona, girado) {
+  const dedos = new Map();
+  let gesto = null, pendienteX = 0, pendienteY = 0, enviarMov = false, ultimoToque = 0, toqueSimple = null;
   function vaciarMovimiento() {
     enviarMov = false;
     if (pendienteX || pendienteY) { mandarP({ tipo: "mover", dx: pendienteX, dy: pendienteY }); pendienteX = pendienteY = 0; }
@@ -513,10 +540,11 @@
     dedos.set(e.pointerId, { x: e.clientX, y: e.clientY, t: ahora });
     if (gesto.tipo === "uno") {
       if (Math.hypot(e.clientX - gesto.x0, e.clientY - gesto.y0) > 8) { gesto.movido = true; clearTimeout(gesto.reloj); }
-      pendienteX += acelerar(dx, dt); pendienteY += acelerar(dy, dt);
+      const ax = acelerar(dx, dt), ay = acelerar(dy, dt);
+      if (girado()) { pendienteX += ay; pendienteY -= ax; } else { pendienteX += ax; pendienteY += ay; }  // imagen girada: el dedo sigue a la flecha
       if (!enviarMov) { enviarMov = true; requestAnimationFrame(vaciarMovimiento); }
     } else if (gesto.tipo === "dos") {
-      gesto.acumulado += dy / 2;  // cada dedo cuenta la mitad
+      gesto.acumulado += (girado() ? -dx : dy) / 2;  // cada dedo cuenta la mitad
       if (Math.abs(gesto.acumulado) > 6) gesto.movido = true;
       while (Math.abs(gesto.acumulado) >= 28) {
         const paso = gesto.acumulado > 0 ? 1 : -1;
@@ -548,44 +576,136 @@
   zona.addEventListener("pointerup", soltar);
   zona.addEventListener("pointercancel", soltar);
   zona.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+  gestos($("tp-zona"), () => false);
+  gestos($("tp-capa"), () => giro !== 0);
 
-  // Menú en dos pasos: iconos → opciones de uno
-  const NOMBRES_MENU = { nexo: "Nexo", get raton() { return tr("m.raton"); }, get vista() { return tr("m.vista"); },
-    get teclado() { return tr("m.teclado"); }, get tele() { return tr("m.tele"); } };
+  // Menú de la pantalla: Micro, Teclado, Tele, Ajustes y Salir (como la barra de inicio)
   function menuInicio() {
     $("inicio-menu").hidden = false; $("cabecera-menu").hidden = true;
     document.querySelectorAll(".apartado").forEach((s) => { s.hidden = true; });
   }
   function abrirApartado(clave) {
     $("inicio-menu").hidden = true; $("cabecera-menu").hidden = false;
-    $("titulo-menu").textContent = NOMBRES_MENU[clave];
+    $("titulo-menu").textContent = tr("m.ajustes");
     document.querySelectorAll(".apartado").forEach((s) => { s.hidden = s.id !== `ap-${clave}`; });
   }
-  document.querySelectorAll(".app-menu").forEach((b) => { b.onclick = () => abrirApartado(b.dataset.abre); });
+  function cerrarMenu() { $("herramientas").hidden = true; $("b-herramientas").setAttribute("aria-expanded", "false"); }
+  document.querySelectorAll("[data-abre]").forEach((b) => { b.onclick = () => abrirApartado(b.dataset.abre); });
   $("b-volver").onclick = menuInicio;
   menuInicio();
-
   $("b-herramientas").onclick = () => {
+    if (micro) { apagarMicro(true); return; }  // grabando: la bolita también envía
     const ver = $("herramientas").hidden;
     if (ver) menuInicio();
     $("herramientas").hidden = !ver;
     $("b-herramientas").setAttribute("aria-expanded", ver ? "true" : "false");
   };
-  $("b-salir").onclick = () => { apagarMicro(); ponerVista("nexo"); };
-  $("b-modo").onclick = () => { derecho = !derecho; $("b-modo").setAttribute("aria-pressed", derecho ? "true" : "false"); };
+
+  // Teclado: el móvil hace de trackpad encima de la imagen y sale un teclado de cristal que se sube y se baja
+  let enTrackpad = false;
+  function ponerTeclado(si) {
+    enTrackpad = si;
+    document.body.classList.toggle("modo-trackpad", si);
+    $("tp-capa").hidden = !si; $("teclado-capa").hidden = !si;
+    $("b-teclado").setAttribute("aria-pressed", si ? "true" : "false");
+    mandarP({ tipo: "puntero", si });
+    if (si) { $("teclado-capa").dataset.abierto = "si"; cerrarMenu(); }
+  }
+  $("b-teclado").onclick = () => ponerTeclado(!enTrackpad);
+  $("tc-cerrar").onclick = () => ponerTeclado(false);
+  $("tc-asa").onclick = () => { const t = $("teclado-capa"); t.dataset.abierto = t.dataset.abierto === "si" ? "no" : "si"; };
+  const FILAS = {
+    letras: [["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"], ["a", "s", "d", "f", "g", "h", "j", "k", "l", "ñ"],
+      ["⇧", "z", "x", "c", "v", "b", "n", "m", "⌫"], ["123", ",", "espacio", ".", "⏎"]],
+    numeros: [["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], ["-", "/", ":", ";", "(", ")", "€", "&", "@", "\""],
+      ["#+=", "á", "é", "í", "ó", "ú", "?", "!", "⌫"], ["abc", "'", "espacio", "ñ", "⏎"]],
+    simbolos: [["[", "]", "{", "}", "#", "%", "^", "*", "+", "="], ["_", "\\", "|", "~", "<", ">", "$", "¿", "¡", "ü"],
+      ["123", "·", "…", "«", "»", "`", "´", "⌫"], ["abc", ",", "espacio", ".", "⏎"]],
+  };
+  const EXTRA = [["Esc", "esc"], ["Tab", "tab"], ["←", "left"], ["↑", "up"], ["↓", "down"], ["→", "right"], ["⧉", "alt+tab"]];
+  const NOMBRE_TECLA = { "⇧": "m.tk.mayus", "⌫": "m.borrar", "⏎": "m.intro", "⧉": "m.cambiar_ventana", "←": "m.tk.izq", "→": "m.tk.der", "↑": "m.tk.arriba", "↓": "m.tk.abajo" };
+  let capaTeclado = "letras", mayus = false;
+  function teclaBoton(texto, accion) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tc-tecla"; b.textContent = texto === "espacio" ? tr("m.espacio") : texto;
+    if (NOMBRE_TECLA[texto]) b.setAttribute("aria-label", tr(NOMBRE_TECLA[texto]));
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.dataset.pulsada = "si"; if (navigator.vibrate) navigator.vibrate(8); accion(); });
+    const fin = () => { b.dataset.pulsada = "no"; };
+    b.addEventListener("pointerup", fin); b.addEventListener("pointerleave", fin); b.addEventListener("pointercancel", fin);
+    return b;
+  }
+  function pintarTeclado() {
+    const caja = $("tc-teclas");
+    caja.replaceChildren();
+    const extra = document.createElement("div"); extra.className = "tc-fila tc-extra";
+    for (const [et, t] of EXTRA) extra.appendChild(teclaBoton(et, () => mandarP({ tipo: "tecla", tecla: t })));
+    caja.appendChild(extra);
+    for (const f of FILAS[capaTeclado]) {
+      const fila = document.createElement("div"); fila.className = "tc-fila";
+      for (const k of f) {
+        let b;
+        if (k === "⇧") { b = teclaBoton(k, () => { mayus = !mayus; pintarTeclado(); }); b.setAttribute("aria-pressed", mayus ? "true" : "false"); }
+        else if (k === "⌫") b = teclaBoton(k, () => mandarP({ tipo: "tecla", tecla: "backspace" }));
+        else if (k === "⏎") b = teclaBoton(k, () => mandarP({ tipo: "tecla", tecla: "enter" }));
+        else if (k === "espacio") { b = teclaBoton(k, () => mandarP({ tipo: "escribir", texto: " " })); b.classList.add("espacio"); }
+        else if (k === "123" || k === "abc" || k === "#+=") b = teclaBoton(k, () => { capaTeclado = k === "abc" ? "letras" : k === "123" ? "numeros" : "simbolos"; pintarTeclado(); });
+        else {
+          const c = mayus ? k.toUpperCase() : k;
+          b = teclaBoton(c, () => { mandarP({ tipo: "escribir", texto: c }); if (mayus) { mayus = false; pintarTeclado(); } });
+        }
+        if (["⇧", "⌫", "⏎", "123", "abc", "#+="].includes(k)) b.classList.add("ancha");
+        fila.appendChild(b);
+      }
+      caja.appendChild(fila);
+    }
+  }
+  pintarTeclado();
+
+  // Ajustes
   $("b-nitido").onclick = () => {
     const alta = $("b-nitido").getAttribute("aria-pressed") !== "true";
     $("b-nitido").setAttribute("aria-pressed", alta ? "true" : "false");
     mandarP({ tipo: "calidad", alta });
   };
-  $("f-teclado").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const t = $("teclado").value;
-    if (t) { mandarP({ tipo: "escribir", texto: t }); $("teclado").value = ""; }
-  });
+  let pantallas = 1, pantallaActual = 1;
+  function pintarMonitor() {
+    $("t-monitor").textContent = pantallas > 1 ? tr("m.pantalla_n", { n: pantallaActual, total: pantallas }) : tr("m.una_pantalla");
+    $("b-monitor").disabled = pantallas < 2;
+  }
+  $("b-monitor").onclick = () => mandarP({ tipo: "monitor", n: pantallaActual % pantallas + 1 });
+  pintarMonitor();
+  let candado = null, despierto = !!leerLS("nexo-despierto", false);
+  async function pedirCandado() {
+    if (!despierto || candado || !("wakeLock" in navigator) || document.hidden || vista !== "pantalla") return;
+    try { candado = await navigator.wakeLock.request("screen"); candado.addEventListener("release", () => { candado = null; }); } catch (e) { candado = null; }
+  }
+  function soltarCandado() { if (candado) { candado.release().catch(() => {}); candado = null; } }
+  $("b-despierto").onclick = async () => {
+    despierto = !despierto; guardarLS("nexo-despierto", despierto);
+    $("b-despierto").setAttribute("aria-pressed", despierto ? "true" : "false");
+    if (despierto) { await pedirCandado(); if (!candado) burbuja(tr("m.sin_candado")); }
+    else soltarCandado();
+  };
+  $("b-despierto").setAttribute("aria-pressed", despierto ? "true" : "false");
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) pedirCandado(); });
+  let velocidad = Number(leerLS("nexo-velocidad", 1)) || 1;
+  $("velocidad").value = String(velocidad);
+  $("velocidad").oninput = () => { velocidad = Number($("velocidad").value) || 1; guardarLS("nexo-velocidad", velocidad); };
+
+  // Salir: a la pantalla de Nexo, en vertical
+  $("b-salir").onclick = async () => {
+    apagarMicro(false); ponerTeclado(false); cerrarMenu(); soltarCandado();
+    document.body.classList.remove("modo-tele");
+    if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) { /* nada */ } }
+    try { screen.orientation.unlock(); } catch (e) { /* nada */ }
+    ponerVista("vscode");
+  };
   document.querySelectorAll(".muelle .icono").forEach((b) => { b.onclick = () => ponerVista(b.dataset.vista); });
   const vistaGuardada = vista;  // la de un ordenador se pone cuando llega su pestaña
-  ponerVista(vista.startsWith("equipo:") ? "nexo" : vista);
+  ponerVista(vista.startsWith("equipo:") ? "ordenadores" : vista);
+  $("b-volver-pcs").onclick = () => ponerVista("ordenadores");
+  $("b-volver-pc").onclick = () => ponerVista("ordenadores");
   // Añadir o quitar ordenadores desde el móvil (se comprueba que contestan antes de guardarlos)
   function abrirEquipos(lista) {
     $("eq-estado").textContent = "";
@@ -595,7 +715,7 @@
       li.textContent = e.nombre; q.className = "boton"; q.type = "button"; q.textContent = tr("eq.quitar");
       q.onclick = async () => {
         await fetchOriginal("equipos/quitar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: e.id }) });
-        if (vista === `equipo:${e.id}`) ponerVista("nexo");
+        if (vista === `equipo:${e.id}`) ponerVista("ordenadores");
         location.reload();
       };
       li.appendChild(q); ul.appendChild(li);
@@ -618,30 +738,545 @@
       $("eq-estado").textContent = tr("eq.error");
     } finally { $("eq-anadir").disabled = false; }
   };
-  // Una pestaña por cada otro ordenador con Nexo (se añaden con «nexo_cli.py equipo añadir»)
+  // Pestaña Ordenadores: un recuadro por ordenador con su gráfico; crece con cada uno que se añade
+  const medidas = {};  // vista -> {cpu, ram, temp, hist: [{t, cpu, temp}], estado, frase}
+  function apuntarMedida(v, cpu, ram, temp, estado, frase) {
+    const m = medidas[v] || (medidas[v] = { hist: [] });
+    Object.assign(m, { cpu, ram, temp, estado, frase });
+    if (cpu != null) { m.hist.push({ t: Date.now() / 1000, cpu, temp }); if (m.hist.length > 60) m.hist.shift(); }
+  }
+  function miniGrafico(svg, hist) {
+    const ns = "http://www.w3.org/2000/svg", W = 100, H = 36;
+    svg.replaceChildren();
+    if (hist.length < 2) return;
+    const t0 = hist[0].t, t1 = hist[hist.length - 1].t;
+    for (const [k, cls] of [["cpu", "g-cpu"], ["temp", "g-temp"]]) {
+      const pts = hist.filter((h) => h[k] != null)
+        .map((h) => `${((h.t - t0) / ((t1 - t0) || 1) * W).toFixed(1)},${(H - Math.min(100, h[k]) * H / 100).toFixed(1)}`);
+      if (pts.length < 2) continue;
+      const pl = document.createElementNS(ns, "polyline"); pl.setAttribute("class", cls); pl.setAttribute("points", pts.join(" "));
+      svg.appendChild(pl);
+    }
+  }
+  function pintarOrdenadores() {
+    const ul = $("lista-pcs"); ul.replaceChildren();
+    const todos = [{ vista: "nexo", nombre: tr("o.principal") }]
+      .concat(listaOficina.map((o) => ({ vista: `pc:${o.id}`, nombre: o.nombre })))
+      .concat(listaEquipos.map((e) => ({ vista: `equipo:${e.id}`, nombre: e.nombre, id: e.id })));
+    for (const pc of todos) {
+      const m = medidas[pc.vista] || { hist: [] };
+      const estado = (pc.id && apagados.has(pc.id)) ? "apagado" : (m.estado || "reposo");
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "pc-recuadro"; b.dataset.vista = pc.vista; b.dataset.estado = estado;
+      b.innerHTML = '<span class="pc-cab"><i class="punto" aria-hidden="true"></i><b class="nombre-pc"></b></span>'
+        + '<span class="pc-barras"></span><span class="pc-que"></span>';
+      b.querySelector(".nombre-pc").textContent = pc.nombre;
+      const apag = estado === "apagado";
+      const barras = b.querySelector(".pc-barras");
+      for (const [et, v, txt, alto, muy] of [[tr("o.temp"), m.temp, (x) => `${Math.round(x)}°`, 75, 85],
+        [tr("o.cpu"), m.cpu, (x) => `${Math.round(x)}%`, 80, 95], [tr("o.ram"), m.ram, (x) => `${Math.round(x)}%`, 80, 90]]) {
+        const fila_ = document.createElement("span"); fila_.className = "pc-barra";
+        const e_ = document.createElement("span"); e_.textContent = et;
+        const me = document.createElement("meter"); me.min = 0; me.max = 100; me.low = alto; me.high = muy; me.optimum = 0;
+        me.value = !apag && v != null ? Math.min(100, v) : 0;
+        const n_ = document.createElement("b"); n_.textContent = !apag && v != null ? txt(v) : "--";
+        fila_.append(e_, me, n_); barras.appendChild(fila_);
+      }
+      b.querySelector(".pc-que").textContent = apag ? tr("o.apagado") : (m.frase || tr(estado === "trabajando" ? "o.trabajando" : "o.reposo"));
+      b.onclick = () => ponerVista(pc.vista);
+      li.appendChild(b); ul.appendChild(li);
+    }
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "pc-recuadro anadir";
+    b.innerHTML = '<span class="mas" aria-hidden="true">+</span><span class="pc-que"></span>';
+    b.querySelector(".pc-que").textContent = tr("o.anadir");
+    b.onclick = () => abrirEquipos(listaEquipos);
+    li.appendChild(b); ul.appendChild(li);
+  }
+  function medirDeEstado(v, e) {
+    const d = e.datos || {}, t = d.temperaturas || {};
+    const trabajando = (e.en_curso > 0) || !!(e.vscode && e.vscode.trabajando);
+    apuntarMedida(v, d.cpu_uso, d.ram_uso, t.reciente ? t.cpu : null, trabajando ? "trabajando" : "reposo", "");
+  }
+  async function actualizarMosaico() {
+    const tareas = [cargarOficina(), (async () => {
+      try { const r = await fetchOriginal("estado", { credentials: "same-origin" }); if (r.ok) medirDeEstado("nexo", await r.json()); } catch (e) { /* nada */ }
+    })()];
+    for (const eq of listaEquipos) {
+      tareas.push((async () => {
+        try {
+          const r = await fetchOriginal(`equipo/${eq.id}/estado`, { credentials: "same-origin" });
+          if (r.ok) { apagados.delete(eq.id); medirDeEstado(`equipo:${eq.id}`, await r.json()); } else apagados.add(eq.id);
+        } catch (e) { apagados.add(eq.id); }
+      })());
+    }
+    await Promise.all(tareas);
+    for (const o of listaOficina) {
+      const m = medidas[`pc:${o.id}`] || (medidas[`pc:${o.id}`] = { hist: [] });
+      m.hist = (o.historial || []).map((h) => ({ t: h.t, cpu: h.cpu, temp: h.temp }));
+      Object.assign(m, { cpu: o.cpu, ram: o.ram, temp: o.temp, estado: !o.encendido ? "apagado" : o.trabajando ? "trabajando" : "reposo", frase: o.frase });
+    }
+    pintarOrdenadores();
+  }
+  setInterval(() => { if (ve("ordenadores") && !document.hidden) actualizarMosaico(); }, 10000);
+  const apagados = new Set();
+  pintarOrdenadores();
   (async () => {
     try {
-      const lista = await (await fetchOriginal("equipos", { credentials: "same-origin" })).json();
-      const muelle = document.querySelector(".muelle");
-      for (const e of lista) {
-        const b = document.createElement("button");
-        b.className = "icono equipo"; b.type = "button"; b.dataset.vista = `equipo:${e.id}`; b.setAttribute("aria-pressed", "false");
-        b.innerHTML = '<span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="30" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 36h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="18.5" r="4" fill="currentColor"/></svg></span><span class="nombre"></span>';
-        b.querySelector(".nombre").textContent = e.nombre;
-        b.onclick = () => ponerVista(b.dataset.vista);
-        muelle.appendChild(b);
-      }
-      const mas = document.createElement("button");
-      mas.className = "icono anadir-equipo"; mas.type = "button"; mas.setAttribute("aria-label", tr("eq.titulo"));
-      mas.innerHTML = '<span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12v24M12 24h24" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="nombre"></span>';
-      mas.querySelector(".nombre").textContent = tr("eq.boton");
-      mas.onclick = () => abrirEquipos(lista);
-      muelle.appendChild(mas);
+      listaEquipos = await (await fetchOriginal("equipos", { credentials: "same-origin" })).json();
+      pintarOrdenadores();
       const g = vistaGuardada;
-      if (g && g.startsWith("equipo:") && document.querySelector(`.muelle .icono[data-vista="${g}"]`)) ponerVista(g);
+      if (g && g.startsWith("equipo:") && listaEquipos.some((x) => `equipo:${x.id}` === g)) ponerVista(g);
     } catch (er) { /* sin otros ordenadores */ }
   })();
-  function destino(ruta) { return vista === "vscode" ? `${ruta}?destino=vscode` : ruta; }
+
+  // ----- pestaña Gastos: saldos reales de cada servicio; nada inventado -----
+  function cifraGasto(v, unidad) {
+    if (v == null) return "--";
+    if (unidad === "usd") return `${v.toFixed(2)} $`;
+    if (unidad === "caracteres") return `${Math.round(v).toLocaleString()} car.`;
+    return `${Math.round(v * 100) / 100} ${tr(`g.u_${unidad}`)}`;
+  }
+  async function pintarGastos() {
+    try {
+      const [rg, re_] = await Promise.all([fetchOriginal("gastos", { credentials: "same-origin" }), fetchOriginal("estado", { credentials: "same-origin" })]);
+      const g = await rg.json(), e = re_.ok ? await re_.json() : {};
+      const u = (e.vscode && e.vscode.uso) || {};
+      medidor("g2-sesion", u.sesion); medidor("g2-semana", u.semana);
+      const sv = g.servicios || [], cuenta = (f) => sv.filter(f).length;
+      rosca($("g-resumen"), tr("g.r_titulo"), [
+        { n: cuenta((x) => x.estado === "medido" && x.saldo > 0), clase: "r-bien", txt: tr("g.r_saldo") },
+        { n: cuenta((x) => x.estado === "medido" && !(x.saldo > 0)), clase: "r-grave", txt: tr("g.r_cero") },
+        { n: cuenta((x) => x.estado === "sin_contador"), clase: "r-gratis", txt: tr("g.r_gratis") },
+        { n: cuenta((x) => x.estado === "sin_permiso"), clase: "r-aviso", txt: tr("g.r_sin_permiso") },
+        { n: cuenta((x) => x.estado === "error"), clase: "r-apagado", txt: tr("g.r_error") }]);
+      const ul = $("g-servicios"); ul.replaceChildren();
+      for (const x of g.servicios || []) {
+        const li = document.createElement("li"); li.className = "tarjeta g-servicio"; li.dataset.estado = x.estado;
+        const n = document.createElement("span"); n.className = "g-nombre"; n.textContent = x.nombre;
+        const sa = document.createElement("span"); sa.className = "g-saldo";
+        const pa = document.createElement("span"); pa.className = "g-para"; pa.textContent = tr(`g.para_${x.para}`);
+        const de = document.createElement("span"); de.className = "g-detalle";
+        if (x.estado === "medido") {
+          sa.textContent = cifraGasto(x.saldo, x.unidad);
+          li.dataset.bajo = x.saldo <= 0 ? "si" : "no";
+          const partes = [tr("g.saldo")];
+          if (x.gastado_7 != null) partes.push(tr("g.gastado", { s: cifraGasto(x.gastado_7, x.unidad), m: cifraGasto(x.gastado_30, x.unidad) }));
+          else partes.push(tr("g.midiendo"));
+          de.textContent = partes.join(" · ");
+          if (x.gastado_30 != null) {  // de lo que había hace 30 días, cuánto se ha ido
+            const base = x.gastado_30 + Math.max(0, x.saldo), p = base > 0 ? Math.round((x.gastado_30 / base) * 100) : 0;
+            const ba = document.createElement("span"); ba.className = "g-barra"; ba.title = `${tr("g.gasto30")}: ${p} %`;
+            const i = document.createElement("i"); i.style.width = `${p}%`; ba.appendChild(i);
+            li.append(n, sa, pa, de, ba); ul.appendChild(li); continue;
+          }
+        } else {
+          sa.textContent = "--";
+          de.textContent = tr(`g.${x.estado}`);
+        }
+        li.append(n, sa, pa, de); ul.appendChild(li);
+      }
+      const fj = $("g-fijos"); fj.replaceChildren();
+      const SIMBOLO = { EUR: "€", USD: "$", BRL: "R$" };
+      for (const f of g.fijos || []) {
+        const cifra = f.importe == null ? tr("g.sin_dato")
+          : `${f.importe.toFixed(2)} ${SIMBOLO[f.moneda] || f.moneda} ${tr(f.periodo === "año" ? "g.al_ano" : "g.al_mes")}`;
+        fila(fj, f.nombre, cifra);
+        if (f.nota) { const li = document.createElement("li"); li.className = "g-nota"; li.textContent = f.nota; fj.appendChild(li); }
+      }
+      if (!(g.fijos || []).length) fila(fj, tr("g.sin_fijos"), "");
+      $("g-nota").textContent = g.momento ? tr("g.leido", { h: new Date(g.momento * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }) : tr("g.cargando");
+    } catch (er) { $("g-nota").textContent = tr("g.sin_conexion"); }
+  }
+  $("g-actualizar").onclick = pintarGastos;
+
+  // ---- Servicio técnico (dentro de Servicios): el asistente automático de este PC ----
+  const st = { abierto: false, reloj: null, espera: null };
+  function stEstado(clave) { const e = $("st-estado"); e.hidden = !clave; e.textContent = clave ? tr(clave) : ""; }
+  function stPintar(mensajes, pensando) {
+    const ol = $("st-mensajes");
+    clearTimeout(st.espera);
+    if (pensando) st.espera = setTimeout(stCargar, 2500);  // el asistente está escribiendo: mirar enseguida otra vez
+    if (!mensajes.length && !pensando) {
+      const li = document.createElement("li"); li.className = "st-vacio"; li.textContent = tr("st.vacio");
+      ol.replaceChildren(li); return;
+    }
+    ol.replaceChildren(...mensajes.map((m) => {
+      const li = document.createElement("li"); li.className = m.de === "cliente" ? "st-yo" : "st-ellos st-bot";
+      const quien = document.createElement("b"); quien.textContent = tr(m.de === "cliente" ? "st.yo" : "st.bot");
+      const texto = document.createElement("p"); texto.textContent = m.texto;  // nunca como HTML
+      const hora = document.createElement("time");
+      if (m.momento) hora.textContent = new Date(m.momento * 1000).toLocaleString([], { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      li.append(quien, texto, hora); return li;
+    }));
+    if (pensando) {
+      const li = document.createElement("li"); li.className = "st-ellos st-bot st-pensando";
+      const quien = document.createElement("b"); quien.textContent = tr("st.bot");
+      const texto = document.createElement("p"); texto.textContent = tr("st.pensando");
+      li.append(quien, texto); ol.append(li);
+    }
+    ol.scrollTop = ol.scrollHeight;
+  }
+  async function stCargar() {
+    try {
+      const r = await fetch("soporte/chat", { credentials: "same-origin" });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      stPintar(d.mensajes || [], d.pensando); stEstado("");
+    } catch (e) { stEstado("st.sin_conexion"); }
+  }
+  async function stMirar() {  // sin asistente (programa sin soporte) no se enseña el recuadro
+    try {
+      const r = await fetch("soporte", { credentials: "same-origin" });
+      if (r.status === 404) { const c = $("g-soporte"); (c.closest(".g-caja") || c).hidden = true; }
+    } catch (e) { /* sin red: ya se mirará */ }
+  }
+  $("st-abrir").onclick = () => {
+    st.abierto = !st.abierto;
+    $("st-chat").hidden = !st.abierto;
+    $("st-abrir").setAttribute("aria-expanded", String(st.abierto));
+    $("st-abrir-txt").textContent = tr(st.abierto ? "st.cerrar" : "st.abrir");
+    clearInterval(st.reloj);
+    if (st.abierto) {
+      stCargar(); $("st-texto").focus();
+      st.reloj = setInterval(() => { if (document.visibilityState === "visible") stCargar(); }, 15000);
+    }
+  };
+  $("st-form").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const texto = $("st-texto").value.trim();
+    if (!texto) return;
+    $("st-enviar").disabled = true;
+    try {
+      const r = await fetch("soporte/chat", { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texto }) });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      $("st-texto").value = ""; stPintar(d.mensajes || [], d.pensando); stEstado("");
+    } catch (e) { stEstado("st.no_enviado"); } finally { $("st-enviar").disabled = false; }
+  };
+  $("st-texto").addEventListener("keydown", (ev) => {  // Intro envía; Mayús+Intro, otra línea
+    if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $("st-form").requestSubmit(); }
+  });
+  stMirar();
+
+  // ---- «Dejarlo como estaba»: devuelve VS Code y el cerebro a la copia que hizo el instalador ----
+  const rs = { seguro: null };
+  function rsEstado(clave) { const e = $("rs-estado"); e.hidden = !clave; e.textContent = clave ? tr(clave) : ""; }
+  async function rsMirar() {
+    try {
+      const r = await fetch("restablecer", { credentials: "same-origin" });
+      if (!r.ok) return;
+      const m = /^(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})/.exec((await r.json()).copia || "");
+      $("rs").hidden = !m;
+      if (m) $("rs-fecha").textContent = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5])
+        .toLocaleString(window.textos.locale(), { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { /* sin red: se mira otra vez al volver */ }
+  }
+  $("rs-boton").onclick = async () => {
+    const b = $("rs-boton");
+    if (!rs.seguro) {  // primero pide pulsar otra vez, para no hacerlo sin querer
+      b.textContent = tr("rs.seguro"); b.classList.add("peligro");
+      rs.seguro = setTimeout(() => { rs.seguro = null; b.textContent = tr("rs.boton"); b.classList.remove("peligro"); }, 5000);
+      return;
+    }
+    clearTimeout(rs.seguro); rs.seguro = null;
+    b.disabled = true; b.classList.remove("peligro"); b.textContent = tr("rs.boton"); rsEstado("rs.haciendo");
+    try {
+      const r = await fetch("restablecer", { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirmar: true }) });
+      rsEstado(r.ok ? "rs.hecho" : "rs.fallo");
+    } catch (e) { rsEstado("rs.fallo"); } finally { b.disabled = false; }
+  };
+  rsMirar();
+  setInterval(() => { if (ve("gastos") && !document.hidden) pintarGastos(); }, 60000);
+  function destino(ruta) {
+    if (vista === "ia") return `${ruta}?destino=ia`;
+    if (pc) return `${ruta}?destino=vscode&sobre=${encodeURIComponent(pc)}`;
+    return vista === "vscode" ? `${ruta}?destino=vscode` : ruta;
+  }
+  // ----- pestaña IA: subidas, resultados (texto, fotos, PDF) y lo que lleva gastado cada IA hoy -----
+  async function cargarIA() {
+    try {
+      const r = await fetch("ia/historial", { credentials: "same-origin" });
+      if (r.ok) pintarIA(await r.json());
+    } catch (e) { /* sin conexión: se queda lo que había */ }
+  }
+  setInterval(() => { if (ve("ia") && !document.hidden) cargarIA(); }, 30000);
+  if (PC) setTimeout(() => { cargarIA(); pintarGastos(); actualizarMosaico(); }, 300);
+  // ----- Visualizador (pestaña Nexo): lo que Claude o Nexo mandan para enseñar. Cerrado y pequeño hasta que llega algo
+  // nuevo; entonces se abre solo con ello (web, proyecto, foto, PDF, vídeo) y con «Mandar al WhatsApp».
+  let visorLista = [], visorActual = null, visorVisto = "";
+  try { visorVisto = localStorage.getItem("nexo-visor-visto") || ""; } catch (e) { /* nada */ }
+  function plegarVisor(abrir) {
+    if (PC) abrir = true;  // en el PC va siempre abierto: el recuadro ya se quita con su X
+    $("visor-cuerpo").hidden = !abrir;
+    $("visor-plegar").setAttribute("aria-expanded", abrir ? "true" : "false");
+    $("visualizador").classList.toggle("abierto", abrir);
+  }
+  function verVisor(x) {
+    visorActual = x;
+    const m = $("visor-marco"); m.replaceChildren();
+    const ver = x.ver || x.url;
+    if (x.tipo === "imagen") { const i = document.createElement("img"); i.src = ver; i.alt = x.titulo; m.appendChild(i); }
+    else if (x.tipo === "video") { const v = document.createElement("video"); v.src = ver; v.controls = true; v.playsInline = true; m.appendChild(v); }
+    else if (["html", "proyecto", "pdf"].includes(x.tipo)) {
+      const f = document.createElement("iframe"); f.src = ver; f.title = x.titulo; f.loading = "lazy";
+      if (x.tipo !== "pdf") f.setAttribute("sandbox", "allow-scripts allow-forms allow-popups allow-modals");
+      m.appendChild(f);
+    } else {  // una web de fuera (muchas no se dejan meter dentro) o un archivo: su ficha y el botón de abrir
+      const d = document.createElement("div"); d.className = "visor-ficha";
+      const b = document.createElement("b"); b.textContent = x.titulo;
+      const s = document.createElement("span"); s.textContent = x.url || tr("visor.archivo");
+      d.append(b, s); m.appendChild(d);
+    }
+    $("visor-abrir").href = ver;
+    $("visor-abrir").textContent = x.tipo === "web" ? tr("visor.abrir_web") : tr("visor.abrir");
+    $("visor-resumen").textContent = x.titulo;
+    $("visor-lista").querySelectorAll("li").forEach((li) => li.classList.toggle("actual", li.dataset.id === x.id));
+  }
+  // WhatsApp de NexoControl: lo que se pide «por WhatsApp» llega desde el número de NexoControl
+  async function cargarWa() {
+    let d;
+    try { const r = await fetch("whatsapp/estado", { credentials: "same-origin" }); if (!r.ok) return; d = await r.json(); } catch (e) { return; }
+    $("wa-nexo").hidden = !d.disponible;
+    $("wa-sin").hidden = !!d.unido; $("wa-con").hidden = !d.unido;
+    if (d.unido) $("wa-nota").textContent = tr("wa.como");
+  }
+  async function postWa(que) {
+    try {
+      const r = await fetch(`whatsapp/${que}`, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}" });
+      return await r.json();
+    } catch (e) { return { error: tr("v.sin_conexion") }; }
+  }
+  $("wa-conectar").onclick = async () => {
+    const d = await postWa("conectar");
+    if (d.enlace) { $("wa-nota").textContent = tr("wa.esperando"); window.location.href = d.enlace; }
+    else $("wa-nota").textContent = d.error || "";
+  };
+  $("wa-soltar").onclick = async () => { await postWa("soltar"); cargarWa(); };
+
+  async function cargarVisor() {
+    try {
+      const r = await fetch("visor", { credentials: "same-origin" });
+      if (!r.ok) return;
+      visorLista = (await r.json()).lista || [];
+    } catch (e) { return; }
+    const ul = $("visor-lista"); ul.replaceChildren();
+    for (const x of visorLista) {
+      const li = document.createElement("li"); li.dataset.id = x.id;
+      const b = document.createElement("button"); b.type = "button"; b.textContent = x.titulo;
+      b.onclick = () => verVisor(x);
+      li.appendChild(b); ul.appendChild(li);
+    }
+    const ultimo = visorLista[0];
+    if (!ultimo) { visorActual = null; $("visor-marco").replaceChildren(); $("visor-resumen").textContent = tr("visor.vacio"); plegarVisor(false); return; }
+    if (ultimo.id !== visorVisto) {  // ha llegado algo nuevo: se abre solo con ello
+      visorVisto = ultimo.id;
+      try { localStorage.setItem("nexo-visor-visto", visorVisto); } catch (e) { /* nada */ }
+      verVisor(ultimo); plegarVisor(true);
+    } else if (!visorActual || !visorLista.some((x) => x.id === visorActual.id)) verVisor(ultimo);
+  }
+  $("visor-plegar").onclick = () => plegarVisor($("visor-cuerpo").hidden);
+  if (PC) plegarVisor(true);
+  $("visor-wa").onclick = async () => {
+    if (!visorActual) return;
+    const b = $("visor-wa"); b.disabled = true; b.textContent = tr("ia.mandando");
+    try {
+      const x = await (await fetch("visor/whatsapp", { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: visorActual.id }) })).json();
+      b.textContent = x.ok ? tr("ia.mandado") : (x.error || tr("ia.no_mandado"));
+    } catch (e) { b.textContent = tr("ia.no_mandado"); }
+    setTimeout(() => { b.disabled = false; b.textContent = tr("ia.whatsapp"); }, 6000);
+  };
+  $("visor-quitar").onclick = async () => {
+    if (!visorActual) return;
+    try { await fetch("visor/quitar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: visorActual.id }) }); } catch (e) { /* nada */ }
+    visorActual = null; cargarVisor();
+  };
+  setInterval(() => { if ((PC || vista === "vscode" || vista === "ia") && !document.hidden) cargarVisor(); }, 5000);  // Nexo e IA
+  cargarVisor();
+  function botonWhatsapp(nombre) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "boton"; b.textContent = tr("ia.whatsapp");
+    b.onclick = async () => {
+      b.disabled = true; b.textContent = tr("ia.mandando");
+      try {
+        const x = await (await fetch("ia/whatsapp", { method: "POST", credentials: "same-origin",
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre }) })).json();
+        b.textContent = x.ok ? tr("ia.mandado") : tr("ia.no_mandado");
+      } catch (e) { b.textContent = tr("ia.no_mandado"); }
+      setTimeout(() => { b.disabled = false; b.textContent = tr("ia.whatsapp"); }, 6000);
+    };
+    return b;
+  }
+  function pintarSubidas(lista) {
+    const ul = $("ia-subidas");
+    ul.querySelectorAll("li.ia-subida").forEach((x) => x.remove());
+    for (const a of lista || []) {
+      const li = document.createElement("li"); li.className = "ia-subida";
+      if (a.tipo === "imagen") { const img = document.createElement("img"); img.src = a.url; img.alt = a.titulo || tr("ia.foto"); li.appendChild(img); }
+      else { const d = document.createElement("span"); d.className = "doc"; d.textContent = `📄 ${a.titulo || "PDF"}`; li.appendChild(d); }
+      const x = document.createElement("button"); x.type = "button"; x.className = "quitar"; x.textContent = "✕";
+      x.setAttribute("aria-label", tr("ia.quitar", { n: a.titulo || "" }));
+      x.onclick = async () => {
+        li.remove();
+        try { await fetch("ia/quitar", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: a.nombre }) }); } catch (e) { /* nada */ }
+      };
+      li.appendChild(x);
+      ul.appendChild(li);
+    }
+  }
+  $("ia-archivo").addEventListener("change", async () => {
+    const archivos = [...$("ia-archivo").files];
+    $("ia-archivo").value = "";
+    let bien = true;
+    for (const f of archivos) {
+      $("ia-subir-nota").textContent = tr("ia.subiendo", { n: f.name });
+      try {
+        const r = await fetch("ia/subir", { method: "POST", credentials: "same-origin", body: f,
+          headers: { "Content-Type": f.type || "application/octet-stream", "X-Nombre": encodeURIComponent(f.name) } });
+        const d = await r.json();
+        if (!d.ok) { $("ia-subir-nota").textContent = d.error || tr("ia.no_subido"); bien = false; continue; }
+      } catch (e) { $("ia-subir-nota").textContent = tr("ia.no_subido_conexion"); bien = false; continue; }
+    }
+    if (bien) $("ia-subir-nota").textContent = tr("ia.subido");
+    cargarIA();
+  });
+  const UNIDAD_IA = { peticiones: "ia.u_peticiones", neuronas: "ia.u_neuronas" };
+  function pintarIA(h) {
+    const loc = window.textos.locale();
+    const lista = $("ia-resultados");
+    lista.replaceChildren();
+    $("ia-vacio").hidden = h.resultados.length > 0;
+    for (const r of h.resultados) {
+      const li = document.createElement("li");
+      const p = document.createElement("p"); p.className = "ia-pregunta"; p.textContent = r.pregunta;
+      const t = document.createElement("p"); t.className = "ia-texto"; t.textContent = r.texto;
+      li.appendChild(p);
+      if ((r.subidas || []).length) {  // lo que subiste para esa petición, en pequeño
+        const fila = document.createElement("div"); fila.className = "ia-mini-subidas";
+        for (const a of r.subidas) {
+          if (a.tipo === "imagen") { const img = document.createElement("img"); img.src = a.url; img.alt = a.titulo || tr("ia.foto"); img.loading = "lazy"; fila.appendChild(img); }
+          else { const d = document.createElement("span"); d.textContent = `📄 ${a.titulo || "PDF"}`; fila.appendChild(d); }
+        }
+        li.appendChild(fila);
+      }
+      li.appendChild(t);
+      for (const a of r.adjuntos || []) {
+        const caja = document.createElement("div"); caja.className = "ia-adjunto";
+        const enl = document.createElement("a"); enl.href = a.url; enl.target = "_blank"; enl.rel = "noopener";
+        if (a.tipo === "imagen") {
+          const img = document.createElement("img"); img.src = a.url; img.alt = a.titulo || tr("ia.foto"); img.loading = "lazy";
+          enl.appendChild(img);
+        } else { enl.className = "boton"; enl.textContent = `📄 ${a.titulo || tr("ia.documento")}`; }
+        caja.append(enl, botonWhatsapp(a.nombre));
+        li.appendChild(caja);
+      }
+      const pie = document.createElement("p"); pie.className = "ia-pie";
+      pie.textContent = new Date(r.momento * 1000).toLocaleString(loc, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+        + (r.ia ? ` · ${r.ia}` : "");
+      li.appendChild(pie);
+      lista.appendChild(li);
+    }
+    pintarSubidas(h.subidas);
+    const u = $("ia-uso");
+    u.replaceChildren();
+    for (const d of h.uso || []) {
+      const li = document.createElement("li");
+      const n = document.createElement("b"); n.textContent = d.nombre;
+      const m = document.createElement("meter"); m.min = 0; m.max = 100; m.low = 70; m.high = 90; m.optimum = 0; m.value = d.pct || 0;
+      const x = document.createElement("span");
+      if (d.tope) x.textContent = tr("ia.lleva", { usado: d.usado.toLocaleString(loc), tope: d.tope.toLocaleString(loc),
+        unidad: UNIDAD_IA[d.unidad] ? tr(UNIDAD_IA[d.unidad]) : d.unidad, quedan: d.quedan.toLocaleString(loc) });
+      else if (d.nuestras) x.textContent = tr("ia.sin_tope", { n: d.nuestras });
+      else x.textContent = tr("ia.sin_usar");
+      li.append(n, m, x);
+      u.appendChild(li);
+    }
+    for (const [id, nombre] of [["m-groq", "Groq"], ["m-cerebras", "Cerebras"]]) {
+      const d = (h.uso || []).find((z) => z.nombre === nombre);
+      $(id).querySelector(".valor").textContent = d && d.pct != null ? Math.round(d.pct) : (d && d.nuestras === 0 ? "0" : "--");
+    }
+  }
+
+  async function cargarOficina() {
+    try {
+      const r = await fetchOriginal("oficina", { credentials: "same-origin" });
+      if (r.ok) { listaOficina = await r.json(); pintarOrdenadores(); }
+    } catch (e) { /* sin ordenadores de oficina */ }
+  }
+  cargarOficina(); setInterval(() => { if (ve("ordenadores")) cargarOficina(); }, 15000);
+
+  // ----- ficha de un ordenador de la oficina -----
+  function grafico(hist) {
+    const svg = $("pc-grafico"), W = 300, H = 120, ns = "http://www.w3.org/2000/svg";
+    svg.replaceChildren();
+    for (const y of [0, 50, 100]) {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("class", "rejilla"); l.setAttribute("x1", 0); l.setAttribute("x2", W);
+      l.setAttribute("y1", H - y * H / 100); l.setAttribute("y2", H - y * H / 100); svg.appendChild(l);
+    }
+    if (hist.length < 2) return;
+    const t0 = hist[0].t, t1 = hist[hist.length - 1].t;
+    for (const [k, cls] of [["cpu", "g-cpu"], ["ram", "g-ram"], ["temp", "g-temp"]]) {
+      const pts = hist.filter((h) => h[k] != null)
+        .map((h) => `${((h.t - t0) / ((t1 - t0) || 1) * W).toFixed(1)},${(H - Math.min(100, h[k]) * H / 100).toFixed(1)}`);
+      if (pts.length < 2) continue;
+      const pl = document.createElementNS(ns, "polyline");
+      pl.setAttribute("class", cls); pl.setAttribute("points", pts.join(" "));
+      svg.appendChild(pl);
+    }
+  }
+  function tiempoEncendido(s) {
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
+  }
+  function pintarPc(f) {
+    const fr = $("pc-frase");
+    fr.textContent = f.frase; fr.dataset.trabajando = !f.encendido ? "apagado" : f.trabajando ? "si" : "no";
+    const av = $("pc-avisos"); av.replaceChildren();
+    for (const a of f.avisos || []) {
+      const li = document.createElement("li"); li.dataset.nivel = a.nivel; li.textContent = a.texto; av.appendChild(li);
+    }
+    const d = f.datos, ci = $("pc-cifras"); ci.replaceChildren();
+    const cifra = (valor, texto, niv) => {
+      const li = document.createElement("li"), b = document.createElement("b"), sp = document.createElement("span");
+      b.textContent = valor; sp.textContent = texto; li.append(b, sp); if (niv) li.dataset.nivel = niv; ci.appendChild(li);
+    };
+    if (d) {
+      cifra(d.temp != null ? `${Math.round(d.temp)} °C` : "--", tr(d.temp != null ? "m.pc_temp" : "m.pc_temp_sin"), nivel(d.temp, [75, 85]));
+      cifra(`${Math.round(d.cpu)} %`, tr("m.pc_cpu", { n: d.nucleos || "?" }), nivel(d.cpu, [80, 95]));
+      cifra(`${Math.round(d.ram_pct)} %`, tr("m.pc_ram", { gb: d.ram_total_gb }), nivel(d.ram_pct, [80, 90]));
+      cifra(`${Math.round(d.disco_libre_gb)} GB`, tr("m.pc_disco", { p: Math.round(100 - d.disco_pct) }), d.disco_libre_gb < 10 ? "aviso" : "");
+      cifra(tiempoEncendido(d.uptime_s), tr("m.pc_encendido"));
+      const c = d.cola;
+      if (c) cifra(`${c.en_curso.length} / ${c.pendiente}`, tr("m.pc_tareas", { n: c.hechas_hoy }));
+      anillo("a-temp", d.temp || 0, nivel(d.temp, [75, 85]));
+      anillo("a-ram", d.ram_pct, nivel(d.ram_pct, [80, 90]));
+      anillo("a-cpu", d.cpu, "");
+    } else {
+      cifra("--", tr("m.pc_sin_datos"));
+      anillo("a-temp", 0, ""); anillo("a-ram", 0, ""); anillo("a-cpu", 0, "");
+    }
+    grafico(f.historial || []);
+    const pr = $("pc-procesos"); pr.replaceChildren();
+    for (const x of (d && d.procesos) || []) fila(pr, x.orden, `${x.cpu.toFixed(1)} %`);
+    if (!d || !(d.procesos || []).length) fila(pr, d ? tr("m.pc_nada") : tr("m.pc_sin_datos"), "");
+    const se = $("pc-servicios"); se.replaceChildren();
+    for (const [n, e] of Object.entries((d && d.servicios) || {})) {
+      fila(se, n, e === "active" ? tr("m.pc_funcionando") : tr("m.pc_parado", { e }), e === "active" ? "ok" : "grave");
+    }
+  }
+  function pedirPc(que) {
+    desbloquear();
+    if (ocupado || !pc) return;
+    const t = tr(que === "informe" ? "m.pc_pide_informe" : "m.pc_pide_revision");
+    mandar(destino("texto"), JSON.stringify({ texto: t }), "application/json");
+  }
+  $("pc-revision").onclick = () => pedirPc("revision");
+  $("pc-informe").onclick = () => pedirPc("informe");
+
 
   function medidor(id, d) {
     const g = $(id), p = d ? Math.max(0, Math.min(100, d.pct)) : 0;
@@ -748,7 +1383,13 @@
     $("m-semana").querySelector(".valor").textContent = u.semana ? u.semana.pct : "--";
     pintarAjustes(v.ajustes);
     const c = v.cuenta || {}, ul = $("cuenta"); ul.replaceChildren();
-    for (const [k, x] of [[tr("cuenta.acceso"), c.metodo], [tr("cuenta.correo"), c.correo], [tr("cuenta.org"), c.organizacion], [tr("cuenta.plan"), c.plan]]) fila(ul, k, x || "--");
+    $("cuenta-ficha").hidden = !c.correo;
+    if (c.correo) {
+      $("cuenta-letra").textContent = c.correo[0].toUpperCase(); $("cuenta-correo").textContent = c.correo;
+      $("cuenta-org").textContent = c.organizacion || ""; $("cuenta-plan").textContent = c.plan || "--";
+      $("cuenta-plan").hidden = !c.plan;
+      fila(ul, tr("cuenta.acceso"), c.metodo || "--");
+    } else for (const [k, x] of [[tr("cuenta.acceso"), c.metodo], [tr("cuenta.correo"), c.correo], [tr("cuenta.org"), c.organizacion], [tr("cuenta.plan"), c.plan]]) fila(ul, k, x || "--");
     $("vs-titulo").textContent = (v.trabajando ? `${tr("estado.trabajando")} · ` : "") + (v.titulo || "");
     const ol = $("vs-mensajes"); ol.replaceChildren();
     for (const m of (v.eventos || []).slice().reverse()) {
@@ -785,6 +1426,10 @@
       }
     }
     const av = $("avisos"); av.replaceChildren();
+    const lis = e.avisos || [], cuantos = (n) => lis.filter((a) => (a.nivel || "ok") === n).length;
+    rosca($("rev-resumen"), tr("rev.puntos"), [
+      { n: cuantos("ok"), clase: "r-bien", txt: tr("rev.bien") }, { n: cuantos("aviso"), clase: "r-aviso", txt: tr("rev.avisos") },
+      { n: cuantos("grave"), clase: "r-grave", txt: tr("rev.graves") }]);
     for (const a of e.avisos || []) {
       const li = document.createElement("li"); li.className = "aviso"; li.dataset.nivel = a.nivel; li.textContent = a.texto;
       av.appendChild(li);
@@ -804,10 +1449,17 @@
   }
 
   async function refrescar() {
+    if (pc) {
+      try {
+        const r = await fetchOriginal(`oficina/${encodeURIComponent(pc)}`, { credentials: "same-origin" });
+        if (r.ok) pintarPc(await r.json());
+        else if (r.status === 404) ponerVista("ordenadores");
+      } catch (e) { /* se reintenta */ }
+      return;
+    }
     try {
-      const r = await fetch(document.visibilityState === "visible" ? "estado?visible=1" : "estado", { credentials: "same-origin" });
-      const bEq = equipo && document.querySelector(`.muelle .icono[data-vista="equipo:${equipo}"]`);
-      if (bEq) bEq.classList.toggle("apagado", !r.ok);
+      const r = await fetch(aLaVista() ? "estado?visible=1" : "estado", { credentials: "same-origin" });
+      if (equipo) { if (r.ok) apagados.delete(equipo); else apagados.add(equipo); }
       if (equipo && !r.ok) { $("linea").textContent = tr("equipo.apagado", { nombre: equipoNombre }); return; }
       if (r.ok) {
         const e = await r.json();
@@ -821,7 +1473,19 @@
     } catch (e) { /* sin conexión: se reintenta */ }
   }
 
+  // Una sola consulta a la vez: el PC tarda varios segundos en preparar la voz de cada mensaje y, si salía otra
+  // consulta mientras tanto con la misma «desde», el mensaje llegaba dos veces y se leía dos veces.
+  let mirando = false;
+  const leidos = new Set();
+  function yaLeido(x) {
+    const k = `${x.momento}|${x.texto}`;
+    if (leidos.has(k)) return true;
+    leidos.add(k); if (leidos.size > 200) leidos.delete(leidos.values().next().value);
+    return false;
+  }
   async function mirarAvisos() {
+    if (mirando) return;
+    mirando = true;
     try {
       const r = await fetch(`avisos?desde=${ultimoAviso}`, { credentials: "same-origin" });
       if (!r.ok) return;
@@ -839,13 +1503,14 @@
         if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
         decir({ texto: a.texto, audio: null });
       }
-      if (document.visibilityState === "visible") {  // con Nexo abierto en el móvil, VS Code habla por aquí
+      if (aLaVista()) {  // con Nexo abierto (en el móvil a la vista; en el PC basta con estar abierto), VS Code habla por aquí
         for (const a of d.vscode || []) {
+          if (a.movil === false || yaLeido(a)) continue;  // llegó con el móvil cerrado: ya lo leyó el ordenador
           if (navigator.vibrate) navigator.vibrate(120);
-          decir({ texto: a.texto.replace(/[*`#|>_]+/g, " ").replace(/\s+/g, " ").trim(), audio: null });
+          decir({ texto: a.texto.replace(/[*`#|>_]+/g, " ").replace(/\s+/g, " ").trim(), audio: a.audio || null });
         }
       }
-    } catch (e) { /* se reintenta */ }
+    } catch (e) { /* se reintenta */ } finally { mirando = false; }
   }
 
   // ----- hablar y escuchar -----
@@ -873,7 +1538,8 @@
     // nunca mientras se graba: en Android, sonar algo puede cortar el micrófono
     if (grabadora && !alTerminar) return;
     $("b-oir").hidden = true;
-    reproductor.onended = null;  // que el sonido mudo no cambie la pantalla
+    if (sonando) return;  // ya suena algo: el móvil ya deja sonar audio
+    reproductor.onended = reproductor.onerror = null;  // que el sonido mudo no cambie la pantalla
     reproductor.muted = false;
     reproductor.src = SILENCIO;
     reproductor.play().catch(() => {});
@@ -888,37 +1554,54 @@
     $("b-oir").hidden = false;
   }
 
-  // La respuesta se oye (voz de Elvira que manda Nexo); si no hay audio, la voz del propio móvil
+  // La respuesta se oye (voz que manda Nexo); si no hay audio, la voz del propio móvil.
+  // Todo lo que hay que decir va a una cola y suena en orden, sin cortar lo anterior: VS Code manda varios
+  // mensajes seguidos mientras trabaja y hay que oírlos todos.
+  const cola = [];
+  let sonando = false, actual = null, turno = 0;  // turno: al callar o grabar, los avisos viejos de «terminado» no cuentan
   function decir(r) {
     ultimo = r;
     $("b-repetir").disabled = false;
+    cola.push(r);
+    if (!sonando) siguiente();
+  }
+
+  function siguiente() {
+    const r = cola.shift();
+    if (!r) { sonando = false; actual = null; turno++; return estado("reposo", tr("m.linea")); }
+    sonando = true;
+    actual = r;
+    const mio = ++turno;
+    const luego = () => { if (mio === turno) siguiente(); };
     $("dicho").textContent = r.texto;
+    estado("hablando", tr("m.responde"));
     if (r.audio) {
       reproductor.pause();
       reproductor.src = conEquipo(r.audio);
-      reproductor.onended = () => estado("reposo", tr("m.linea"));
-      estado("hablando", tr("m.responde"));
-      reproductor.play().catch(pedirToque);
+      reproductor.onended = luego;
+      reproductor.onerror = () => { if (mio === turno) hablar(r.texto, luego); };  // audio caducado: voz del móvil
+      reproductor.play().catch(() => { if (mio !== turno) return; cola.unshift(r); sonando = false; turno++; pedirToque(); });
       return;
     }
-    hablar(r.texto);
+    hablar(r.texto, luego);
   }
 
-  function hablar(texto) {
-    if (!("speechSynthesis" in window)) return estado("reposo", tr("m.linea"));
-    speechSynthesis.cancel();
+  function hablar(texto, alAcabar) {
+    const fin = alAcabar || (() => estado("reposo", tr("m.linea")));
+    if (!("speechSynthesis" in window)) return fin();
     const f = new SpeechSynthesisUtterance(texto);
     const voces = speechSynthesis.getVoices();
     const loc = window.textos.locale();
     f.voice = voces.find((v) => v.lang === loc) || voces.find((v) => v.lang.startsWith(window.textos.idioma())) || null;
     f.lang = f.voice ? f.voice.lang : loc;
-    f.onend = f.onerror = () => estado("reposo", tr("m.linea"));
+    f.onend = f.onerror = fin;
     estado("hablando", tr("m.responde"));
     speechSynthesis.speak(f);
   }
 
   function mostrar(d) {
     decir({ texto: d.respuesta, audio: d.audio || null });
+    if (ve("ia")) cargarIA();
     refrescar();
   }
 
@@ -1004,6 +1687,9 @@
     // Primero callar lo que esté sonando y esperar un momento: en Android, si la respuesta se para justo cuando
     // se abre el micrófono, el micrófono se queda mudo a los 0,5 s. Sin cancelación de eco por lo mismo: activa el
     // «modo llamada» del móvil, que cambia el audio a mitad de grabación.
+    if (sonando && actual) cola.unshift(actual);  // lo que se cortó se vuelve a decir después
+    sonando = false;
+    turno++;
     reproductor.pause();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     await new Promise((r) => setTimeout(r, 300));
@@ -1062,6 +1748,9 @@
     }
   });
   function callar() {
+    cola.length = 0;
+    sonando = false;
+    turno++;
     reproductor.pause();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     if (!grabadora && !ocupado) estado("reposo", tr("m.linea"));
@@ -1069,11 +1758,8 @@
   $("b-repetir").onclick = () => { desbloquear(); if (ultimo.texto) decir(ultimo); };
   $("b-oir").onclick = () => {
     $("b-oir").hidden = true;
-    estado("hablando", tr("m.responde"));
-    if (!ultimo.audio) return hablar(ultimo.texto);
-    if (!reproductor.src.endsWith(ultimo.audio)) reproductor.src = ultimo.audio;
-    reproductor.onended = () => estado("reposo", tr("m.linea"));
-    reproductor.play().catch(() => hablar(ultimo.texto));
+    if (!cola.length && ultimo.texto) cola.push(ultimo);
+    if (!sonando) siguiente();
   };
   $("b-callar").onclick = callar;
 
@@ -1145,8 +1831,11 @@
 
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
   estado("reposo", tr("m.linea"));
+  // «estoy abierto»: desde cualquier pestaña (también la ficha de un ordenador), siempre a este Nexo
+  function avisarPresente() { if (aLaVista() && !equipo) fetchOriginal("presente", { credentials: "same-origin" }).catch(() => {}); }
+  avisarPresente(); setInterval(avisarPresente, 3000);
   refrescar(); setInterval(refrescar, 3000);
   setInterval(mirarAvisos, 5000);
   setTimeout(mirarAvisos, 1200);  // al volver a la aplicación, recoger enseguida lo que se contestó mientras tanto
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { mirarAvisos(); refrescar(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { avisarPresente(); mirarAvisos(); refrescar(); if (vista === "ia") cargarWa(); } });
 })();

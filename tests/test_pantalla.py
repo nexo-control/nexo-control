@@ -49,3 +49,17 @@ def test_teclas_del_escritorio_remoto():
 def test_botones_del_raton_validos():
     assert pantalla.boton_valido("izquierdo") and pantalla.boton_valido("derecho") and pantalla.boton_valido("medio")
     assert not pantalla.boton_valido("cuarto")
+
+
+def test_elegir_pantalla_solo_las_que_hay():
+    n = pantalla.monitores()
+    assert n >= 1
+    pantalla.elegir(n + 5)
+    assert pantalla.elegida() == 1
+    pantalla.elegir(n)
+    assert pantalla.elegida() == n
+    pantalla.elegir(1)
+
+
+def test_silenciar_es_una_tecla_valida():
+    assert pantalla.tecla_valida("volume mute")

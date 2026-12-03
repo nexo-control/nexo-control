@@ -271,7 +271,7 @@ async def test_movil_manda_a_vscode_y_recoge_su_respuesta(aiohttp_client, tmp_pa
 
     async def a_vscode(t):
         mandados.append(t)
-        return "Se lo he mandado a VS Code."
+        return "Hecho, me pongo a ello."
 
     a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, vscode=a_vscode,
                               vscode_respuestas=lambda: [{"momento": 10.0, "texto": "Listo"}])
@@ -279,9 +279,9 @@ async def test_movil_manda_a_vscode_y_recoge_su_respuesta(aiohttp_client, tmp_pa
     await entrar(c)
     r = await c.post("/texto?destino=vscode", json={"texto": "arregla la web"},
                      headers={"Origin": f"http://{c.host}:{c.port}"})
-    assert (await r.json())["respuesta"] == "Se lo he mandado a VS Code." and mandados == ["arregla la web"]
+    assert (await r.json())["respuesta"] == "Hecho, me pongo a ello." and mandados == ["arregla la web"]
     d = await (await c.get("/avisos?desde=5")).json()
-    assert d["vscode"] == [{"momento": 10.0, "texto": "Listo"}]
+    assert d["vscode"] == [{"momento": 10.0, "texto": "Listo", "audio": None}]
 
 
 async def test_movil_se_apunta_a_los_avisos(aiohttp_client, tmp_path):
@@ -312,8 +312,19 @@ class PantallaFalsa:
     def __init__(self):
         self.hechos = []
 
-    def capturar(self, ancho=1280, calidad=60):
+    def capturar(self, ancho=1280, calidad=60, cursor=None):
+        self.cursores = getattr(self, "cursores", []) + [cursor]
         return b"\xff\xd8JPEG", 10, 5
+
+    def monitores(self):
+        return 2
+
+    def elegida(self):
+        return getattr(self, "n", 1)
+
+    def elegir(self, n):
+        if 1 <= n <= 2:
+            self.n = n
 
     def clic(self, x, y, boton="izquierdo"):
         self.hechos.append(("clic", x, y, boton))
@@ -595,7 +606,7 @@ async def test_movil_cambia_modelo_y_potencia_de_vscode(aiohttp_client, tmp_path
 
     async def a_vscode(t):
         mandados.append(t)
-        return "Se lo he mandado a VS Code."
+        return "Hecho, me pongo a ello."
 
     a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, vscode=a_vscode)
     c = await aiohttp_client(a)
@@ -607,3 +618,395 @@ async def test_movil_cambia_modelo_y_potencia_de_vscode(aiohttp_client, tmp_path
     assert r.status == 400 and mandados == ["/effort max"]
     r = await c.post("/vscode/ajuste", json={"tipo": "modelo", "valor": "sonnet"}, headers={"Origin": "https://malvada.example"})
     assert r.status == 403 and mandados == ["/effort max"]
+
+
+async def test_lo_de_vscode_llega_con_la_voz_de_nexo_y_sin_repetir_trabajo(aiohttp_client, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+    hechos = []
+
+    async def preguntar(t):
+        return "no"
+
+    async def sintetizar(texto):
+        hechos.append(texto)
+        return b"MP3:" + texto.encode("utf-8")
+
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, sintetizar=sintetizar,
+                              vscode_respuestas=lambda: [{"momento": 10.0, "texto": "Primero."},
+                                                         {"momento": 11.0, "texto": "Segundo."}])
+    c = await aiohttp_client(a)
+    await entrar(c)
+    d = await (await c.get("/avisos?desde=5")).json()
+    assert [x["texto"] for x in d["vscode"]] == ["Primero.", "Segundo."]
+    assert await (await c.get(d["vscode"][1]["audio"])).read() == "MP3:Segundo.".encode()
+    await c.get("/avisos?desde=5")
+    assert hechos == ["Primero.", "Segundo."]
+
+
+async def test_trackpad_sobre_la_imagen_pinta_el_puntero_y_elige_pantalla(aiohttp_client, app_pantalla):
+    import asyncio
+    import json as _j
+    c = await aiohttp_client(app_pantalla)
+    await entrar(c)
+    ws = await c.ws_connect("/pantalla/ws", headers={"Origin": f"http://{c.host}:{c.port}"})
+    await asyncio.wait_for(ws.receive(), 5)
+    await ws.send_json({"tipo": "info"})
+    m = await asyncio.wait_for(ws.receive(), 5)
+    assert _j.loads(m.data) == {"tipo": "info", "pantallas": 2, "actual": 1}
+    await ws.send_json({"tipo": "monitor", "n": 2})
+    m = await asyncio.wait_for(ws.receive(), 5)
+    assert _j.loads(m.data)["actual"] == 2
+    await ws.send_json({"tipo": "puntero", "si": True})
+    await ws.send_json({"tipo": "listo"})
+    while True:
+        m = await asyncio.wait_for(ws.receive(), 5)
+        if m.type == 2:
+            break
+    await ws.close()
+    p = app_pantalla["pantalla_falsa"]
+    assert p.cursores[0] is None and p.cursores[-1] is True
+
+
+async def test_el_micro_de_pantalla_va_a_las_manos_y_no_a_claude(aiohttp_client, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+    hechos = []
+
+    async def preguntar(t):
+        hechos.append(("claude", t))
+        return "no"
+
+    async def manos(t):
+        hechos.append(("manos", t))
+        return "Abro Instagram."
+
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, manos=manos)
+    c = await aiohttp_client(a)
+    await entrar(c)
+    r = await c.post("/texto?destino=pantalla", json={"texto": "abre Instagram"},
+                     headers={"Origin": f"http://{c.host}:{c.port}"})
+    assert (await r.json())["respuesta"] == "Abro Instagram." and hechos == [("manos", "abre Instagram")]
+
+
+async def test_utilidades_piden_llave_y_dan_datos(aiohttp_client, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+
+    class Falsa:
+        def datos(self):
+            return {"nucleos": [10, 20], "tiempo": None}
+
+        def medir_velocidad(self):
+            return {"bajada_mbps": 100.0, "subida_mbps": 20.0, "ping_ms": 12}
+
+    async def preguntar(t):
+        return t
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, utilidades=Falsa())
+    c = await aiohttp_client(a)
+    assert (await c.get("/utilidades/datos")).status == 403
+    await entrar(c)
+    assert (await (await c.get("/utilidades/datos")).json())["nucleos"] == [10, 20]
+    r = await c.post("/utilidades/velocidad", headers={"Origin": f"http://{c.host}:{c.port}"})
+    assert (await r.json())["bajada_mbps"] == 100.0
+
+
+async def test_visualizador_pide_llave_ensena_y_encierra_los_proyectos(aiohttp_client, tmp_path):
+    from nexo import visor
+    web = tmp_path / "web"
+    web.mkdir()
+    proyecto = tmp_path / "proyecto"
+    proyecto.mkdir()
+    (proyecto / "index.html").write_text("<h1>Hola</h1>", encoding="utf-8")
+    v = visor.Visor(tmp_path / "visor")
+    x = v.mostrar(str(proyecto), "Mi web")
+
+    async def preguntar(t):
+        return t
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, visor=v)
+    c = await aiohttp_client(a)
+    assert (await c.get("/visor")).status == 403
+    await entrar(c)
+    lista = (await (await c.get("/visor")).json())["lista"]
+    ver = lista[0]["ver"]
+    assert lista[0]["titulo"] == "Mi web" and ver.startswith(f"visor/ver/{x['id']}/") and ver.endswith("/")
+    # lo enseñado va «encerrado» (sin cookie): sus estilos e imágenes valen con la firma de la dirección, sin llave
+    c.session.cookie_jar.clear()
+    r = await c.get(f"/{ver}")
+    assert r.status == 200 and "Hola" in await r.text()
+    assert "sandbox" in r.headers.get("Content-Security-Policy", "")  # la web enseñada no ve la llave de Nexo
+    assert (await c.get(f"/{ver}..%2F..%2Fsecreto.txt")).status == 404
+    assert (await c.get(f"/visor/ver/{x['id']}/{'0' * 32}/")).status == 404  # firma falsa
+    await entrar(c)
+    o = {"Origin": f"http://{c.host}:{c.port}"}
+    assert (await c.post("/visor/quitar", json={"id": x["id"]}, headers={"Origin": "https://otra.web"})).status == 403
+    assert (await (await c.post("/visor/quitar", json={"id": x["id"]}, headers=o)).json())["ok"]
+    assert (await (await c.get("/visor")).json())["lista"] == []
+
+
+def test_la_ip_de_los_fallos_no_se_puede_falsificar():
+    """Caddy añade la dirección real al final de X-Forwarded-For; lo de delante lo pone quien llama."""
+    from aiohttp.test_utils import make_mocked_request
+    r = make_mocked_request("GET", "/", headers={"X-Forwarded-For": "1.2.3.4, 203.0.113.9"})
+    assert movil._ip(r) == "203.0.113.9"
+    assert movil._ip(make_mocked_request("GET", "/", headers={"X-Forwarded-For": "203.0.113.9"})) == "203.0.113.9"
+
+
+async def test_las_respuestas_llevan_cabeceras_de_seguridad(aiohttp_client, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "sw.js").write_text("//", encoding="utf-8")
+    app = movil.crear_app_movil("llave-de-prueba", lambda t: None, lambda a: "", carpeta_web=web)
+    c = await aiohttp_client(app)
+    for r in (await c.get("/sw.js"), await c.get("/estado")):
+        assert r.headers.get("X-Content-Type-Options") == "nosniff"
+        assert r.headers.get("X-Frame-Options") == "SAMEORIGIN"
+        assert r.headers.get("Referrer-Policy") == "no-referrer"
+
+
+async def test_la_colocacion_del_pc_se_guarda_en_el_ordenador(aiohttp_client, tmp_path):
+    """La colocación de la pantalla del PC no depende del perfil de Chrome: se guarda también en datos/."""
+    fichero = tmp_path / "pc_colocacion.json"
+    app = movil.crear_app_movil("llave-de-prueba", lambda t: None, lambda a: "", carpeta_web=tmp_path, colocacion=fichero)
+    c = await aiohttp_client(app)
+    c.session.cookie_jar.update_cookies({movil.COOKIE: movil._firma("llave-de-prueba")})
+    origen = {"Origin": f"http://{c.host}:{c.port}"}
+    assert (await (await c.get("/pc/colocacion")).json()) == {}
+    buena = {"momento": 123, "claves": {"nexo-pc-quitados": "[\"a\"]", "nexo-pc-en": "{}"}}
+    assert (await c.post("/pc/colocacion", json=buena, headers=origen)).status == 200
+    assert (await (await c.get("/pc/colocacion")).json()) == buena
+    # solo claves de la pantalla del PC, nada enorme y nada desde otra web
+    assert (await c.post("/pc/colocacion", json={"momento": 1, "claves": {"otra": "x"}}, headers=origen)).status == 400
+    assert (await c.post("/pc/colocacion", json={"momento": 1, "claves": {"nexo-pc-x": "a" * 400_000}}, headers=origen)).status == 400
+    assert (await c.post("/pc/colocacion", json=buena, headers={"Origin": "https://malo.example"})).status == 403
+
+
+class SoporteFalso:
+    def __init__(self):
+        self.contados = []
+
+    def licencia(self):
+        return "active"
+
+    def contar(self, tipo):
+        self.contados.append(tipo)
+
+
+class AsistenteFalso:
+    def __init__(self):
+        self.pensando, self.llamadas, self.lista = False, 0, []
+
+    def mensajes(self):
+        return list(self.lista)
+
+    def escribir(self, texto):
+        if not texto.strip():
+            raise ValueError("vacío")
+        self.lista.append({"de": "cliente", "texto": texto})
+
+    def contestar(self):
+        self.llamadas += 1
+
+
+async def _app_soporte(aiohttp_client, tmp_path, **kw):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("<title>Nexo</title>", encoding="utf-8")
+
+    async def preguntar(texto):
+        return "ok"
+
+    return await aiohttp_client(movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, **kw))
+
+
+async def test_servicio_tecnico_lo_atiende_el_asistente_del_pc(aiohttp_client, tmp_path):
+    s, a = SoporteFalso(), AsistenteFalso()
+    c = await _app_soporte(aiohttp_client, tmp_path, soporte=s, asistente=a)
+    origen = {"Origin": str(c.make_url("/")).rstrip("/")}
+    assert (await c.get("/soporte/chat")).status == 403  # sin llave, nada
+    await entrar(c)
+    assert (await (await c.get("/soporte")).json()) == {"licencia": "active"}
+    assert (await (await c.get("/soporte/chat")).json()) == {"mensajes": [], "pensando": False}
+    r = await c.post("/soporte/chat", json={"texto": "No me oye"}, headers=origen)
+    d = await r.json()
+    assert d["pensando"] is True and d["mensajes"][0]["texto"] == "No me oye"
+    await asyncio.sleep(0.1)
+    assert a.llamadas == 1
+    assert (await c.post("/soporte/chat", json={"texto": "  "}, headers=origen)).status == 400
+    await c.post("/texto", json={"texto": "hola"}, headers=origen)
+    assert s.contados == ["movil"]
+
+
+async def test_sin_asistente_no_hay_servicio_tecnico(aiohttp_client, tmp_path):
+    c = await _app_soporte(aiohttp_client, tmp_path)
+    await entrar(c)
+    assert (await c.get("/soporte")).status == 404 and (await c.get("/soporte/chat")).status == 404
+
+
+async def test_restablecer_como_estaba_con_la_copia_del_instalador(aiohttp_client, tmp_path, monkeypatch):
+    """Servicios → «Dejarlo como estaba»: usa la copia de seguridad que hizo el instalador antes de tocar nada."""
+    import json
+    from nexo import copia_seguridad
+    web = tmp_path / "web"
+    web.mkdir()
+    copias = tmp_path / "copias"
+    hechos = []
+    monkeypatch.setattr(copia_seguridad, "restaurar", lambda carpeta: hechos.append(Path(carpeta)) or
+                        {"restaurado": Path(carpeta).name, "extensiones_quitadas": ["anthropic.claude-code"]})
+
+    async def preguntar(texto):
+        return ""
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, copias=copias)
+    c = await aiohttp_client(a)
+    origen = {"Origin": f"http://{c.host}:{c.port}"}
+    assert (await c.get("/restablecer")).status == 403  # sin llave, nada
+    await entrar(c)
+    assert await (await c.get("/restablecer")).json() == {"copia": None}
+    assert (await c.post("/restablecer", json={"confirmar": True}, headers=origen)).status == 404  # sin copia no hay nada que hacer
+    for momento in ("2026-12-01_100000", "2026-12-03_040000"):
+        (copias / momento).mkdir(parents=True)
+        (copias / momento / "copia.json").write_text(json.dumps({"momento": momento}), encoding="utf-8")
+    assert await (await c.get("/restablecer")).json() == {"copia": "2026-12-03_040000"}  # la última
+    assert (await c.post("/restablecer", json={}, headers=origen)).status == 400  # hay que confirmarlo
+    assert (await c.post("/restablecer", json={"confirmar": True}, headers={"Origin": "https://malvada.example"})).status == 403
+    assert not hechos
+    r = await c.post("/restablecer", json={"confirmar": True}, headers=origen)
+    assert r.status == 200 and (await r.json())["restaurado"] == "2026-12-03_040000"
+    assert hechos == [copias / "2026-12-03_040000"]
+
+
+async def test_sin_carpeta_de_copias_no_hay_restablecer(aiohttp_client, app):
+    c = await aiohttp_client(app)
+    await entrar(c)
+    assert (await c.get("/restablecer")).status == 404
+
+
+async def test_el_movil_avisa_de_que_esta_abierto_desde_cualquier_pestana(aiohttp_client, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+    avisos = []
+
+    async def preguntar(t):
+        return "no"
+
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web,
+                              presente=lambda: avisos.append(1))
+    c = await aiohttp_client(a)
+    assert (await c.get("/presente")).status in (302, 401, 403)  # sin entrar con la llave no cuenta
+    await entrar(c)
+    assert (await c.get("/presente")).status == 204 and avisos == [1]
+
+
+def test_el_movil_no_vuelve_a_leer_lo_que_leyo_el_ordenador():
+    """movil.js: lo que llegó con el móvil cerrado (movil=false) no se lee al volver, y se avisa desde todas las pestañas."""
+    from pathlib import Path
+    js = (Path(__file__).resolve().parent.parent / "web" / "movil.js").read_text(encoding="utf-8")
+    assert 'a.movil === false || yaLeido(a)' in js
+    assert 'fetchOriginal("presente"' in js and "setInterval(avisarPresente, 3000)" in js
+
+
+async def test_la_pantalla_del_pc_pide_el_codigo_para_vincular_el_movil(tmp_path, aiohttp_client):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+
+    async def preguntar(t):
+        return t
+    enlace = {"v": None}
+    v = movil.Vinculacion()
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, vinculacion=v,
+                              enlace=lambda: enlace["v"])
+    c = await aiohttp_client(a)
+    assert (await c.get("/vincular-movil")).status == 403  # sin la llave, nada
+    await c.get(f"/entrar?llave={LLAVE}&ir=pc")
+    r = await c.get("/vincular-movil")
+    assert r.status == 200 and (await r.json()) == {"sin_config": True}  # sin plan de móvil activo todavía
+    enlace["v"] = f"https://nexo1.ejemplo.io/entrar?llave={LLAVE}"
+    d = await (await c.get("/vincular-movil")).json()
+    assert d["svg"].startswith("<") and "svg" in d["svg"] and d["direccion"] == "https://nexo1.ejemplo.io"
+    assert len(d["codigo"]) == 6 and v.comprobar(d["codigo"])
+    # desde fuera (por el túnel, Caddy pone X-Forwarded-For) no se da: el enlace lleva la llave
+    r = await c.get("/vincular-movil", headers={"X-Forwarded-For": "203.0.113.9"})
+    assert r.status == 403
+
+
+def _app_licencia(tmp_path, activadas):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+
+    async def preguntar(t):
+        return "no"
+
+    def activar(clave):
+        activadas.append(clave)
+        return {"error": "Esa clave no existe"} if clave == "I-MALA" else {"dominio": "pc1.pro.ejemplo.com"}
+
+    return movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web,
+                                 licencia=lambda: {"activo": False, "dominio": "", "precio": {"alta": 20, "mes": 5}},
+                                 activar_licencia=activar)
+
+
+async def test_licencia_se_ve_y_se_activa_desde_el_propio_pc(aiohttp_client, tmp_path):
+    activadas = []
+    c = await aiohttp_client(_app_licencia(tmp_path, activadas))
+    await entrar(c)
+    r = await c.get("/licencia")
+    assert r.status == 200 and (await r.json())["activo"] is False
+    origen = {"Origin": f"http://{c.host}:{c.port}"}
+    r = await c.post("/licencia/activar", json={"clave": "  I-BUENA "}, headers=origen)
+    assert r.status == 200 and (await r.json())["dominio"] == "pc1.pro.ejemplo.com"
+    r = await c.post("/licencia/activar", json={"clave": "I-MALA"}, headers=origen)
+    assert r.status == 400 and "no existe" in (await r.json())["error"]
+    r = await c.post("/licencia/activar", json={"clave": ""}, headers=origen)
+    assert r.status == 400
+    assert activadas == ["I-BUENA", "I-MALA"]  # la vacía ni se intenta
+
+
+async def test_licencia_no_se_toca_desde_fuera(aiohttp_client, tmp_path):
+    activadas = []
+    c = await aiohttp_client(_app_licencia(tmp_path, activadas))
+    await entrar(c)
+    fuera = {"X-Forwarded-For": "203.0.113.9", "Origin": f"http://{c.host}:{c.port}"}
+    assert (await c.get("/licencia", headers=fuera)).status == 403
+    assert (await c.post("/licencia/activar", json={"clave": "I-BUENA"}, headers=fuera)).status == 403
+    assert activadas == []
+
+
+async def test_actualizacion_solo_desde_este_pc_y_reinicia_si_va_bien(aiohttp_client, tmp_path, monkeypatch):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "movil.html").write_text("x", encoding="utf-8")
+
+    async def preguntar(t):
+        return "no"
+
+    class Act:
+        def __init__(self):
+            self.mirados = []
+
+        def comprobar(self, forzar=True):
+            self.mirados.append(forzar)
+            return {"version": "1.0.0", "nueva": "1.0.1", "notas": {"es": "Arreglos"}}
+
+        def instalar(self):
+            return {"ok": True, "version": "1.0.1", "reiniciar": True}
+
+    reinicios = []
+    from nexo import actualizar
+    monkeypatch.setattr(actualizar, "reiniciar", lambda: reinicios.append(1))
+    act = Act()
+    a = movil.crear_app_movil(LLAVE, preguntar, transcribir=lambda p: "", carpeta_web=web, actualizador=act)
+    c = await aiohttp_client(a)
+    await entrar(c)
+    assert (await (await c.get("/actualizacion")).json())["nueva"] == "1.0.1"
+    await c.get("/actualizacion?mirar=1")
+    assert act.mirados == [False, True]
+    fuera = {"X-Forwarded-For": "203.0.113.9", "Origin": f"http://{c.host}:{c.port}"}
+    assert (await c.post("/actualizacion/instalar", headers=fuera)).status == 403
+    assert reinicios == []
+    r = await c.post("/actualizacion/instalar", headers={"Origin": f"http://{c.host}:{c.port}"})
+    assert r.status == 200 and reinicios == [1]

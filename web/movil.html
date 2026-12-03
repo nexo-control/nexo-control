@@ -9,9 +9,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="nexo-192.png">
 <link rel="apple-touch-icon" href="nexo-192.png">
-<link rel="stylesheet" href="movil.css?v=28">
+<link rel="stylesheet" href="movil.css?v=45">
+<link rel="stylesheet" href="pc.css?v=33">
 </head>
-<body data-vista="nexo">
+<body data-vista="vscode">
+<script>if (location.pathname === "/pc") document.body.classList.add("modo-pc");</script>
 <header class="barra">
   <h1 class="marca">Nexo</h1>
   <p class="estado-linea" id="linea" data-t="m.linea"></p>
@@ -102,60 +104,100 @@
         <button class="volver" type="button" id="b-volver" data-t-aria="m.volver">‹</button>
         <span id="titulo-menu"></span>
       </div>
-      <div class="inicio-menu" id="inicio-menu">
-        <button class="app-menu" type="button" data-abre="nexo"><span class="app-icono app-nexo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span><span class="app-nombre">Nexo</span></button>
-        <button class="app-menu" type="button" data-abre="raton"><span class="app-icono app-raton"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3v6"/></svg></span><span class="app-nombre" data-t="m.raton"></span></button>
-        <button class="app-menu" type="button" data-abre="vista"><span class="app-icono app-vista"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span><span class="app-nombre" data-t="m.vista"></span></button>
-        <button class="app-menu" type="button" data-abre="teclado"><span class="app-icono app-teclado"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg></span><span class="app-nombre" data-t="m.teclado"></span></button>
-        <button class="app-menu" type="button" data-abre="tele"><span class="app-icono app-tele"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="app-nombre" data-t="m.tele"></span></button>
+      <div class="inicio-menu muelle-pantalla" id="inicio-menu">
+        <button class="icono" type="button" id="b-micro" aria-pressed="false"><span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="18" y="6" width="12" height="23" rx="6"/><path d="M11 23a13 13 0 0 0 26 0M24 36v6"/></svg></span><span class="nombre" id="t-micro" data-t="m.micro"></span></button>
+        <button class="icono" type="button" id="b-teclado" aria-pressed="false"><span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="5" y="12" width="38" height="24" rx="3"/><path d="M12 20h.1M18 20h.1M24 20h.1M30 20h.1M36 20h.1M15 28h18"/></svg></span><span class="nombre" data-t="m.teclado"></span></button>
+        <button class="icono" type="button" id="b-compartir"><span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="6" y="9" width="36" height="24" rx="2.5"/><path d="M17 40h14M24 33v7"/></svg></span><span class="nombre" data-t="m.tele"></span></button>
+        <button class="icono" type="button" data-abre="ajustes"><span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 14h18M34 14h6M8 34h6M22 34h18"/><circle cx="30" cy="14" r="4"/><circle cx="18" cy="34" r="4"/></svg></span><span class="nombre" data-t="m.ajustes"></span></button>
+        <button class="icono" type="button" id="b-salir"><span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8h12v32H28M20 16l-8 8 8 8M12 24h20"/></svg></span><span class="nombre" data-t="m.salir"></span></button>
       </div>
-      <section class="apartado" id="ap-nexo" hidden>
-        <h3>Nexo</h3>
+      <section class="apartado" id="ap-ajustes" hidden>
+        <h3 data-t="m.ajustes"></h3>
         <div class="rejilla">
-          <button class="baldosa-menu" type="button" id="b-micro" aria-pressed="false" data-t-aria="m.micro_aria"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="m.micro"></span></button>
-          <button class="baldosa-menu" type="button" id="b-salir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><span data-t="m.salir"></span></button>
-        </div>
-      </section>
-      <section class="apartado" id="ap-raton" hidden>
-        <h3 data-t="m.raton"></h3>
-        <div class="rejilla">
-          <button class="baldosa-menu" type="button" id="b-modo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M12 10h6" /><path d="M12.5 4.5h4v5h-4z" fill="currentColor" stroke="none"/></svg><span data-t="m.clic_derecho"></span></button>
-          <button class="baldosa-menu" type="button" data-rueda="-4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="m.subir"></span></button>
-          <button class="baldosa-menu" type="button" data-rueda="4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span data-t="m.bajar"></span></button>
-        </div>
-      </section>
-      <section class="apartado" id="ap-vista" hidden>
-        <h3 data-t="m.vista"></h3>
-        <div class="rejilla">
+          <button class="baldosa-menu" type="button" id="b-nitido" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span data-t="m.mejor_calidad"></span></button>
           <button class="baldosa-menu" type="button" data-zoom="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg><span data-t="m.acercar"></span></button>
           <button class="baldosa-menu" type="button" data-zoom="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/></svg><span data-t="m.alejar"></span></button>
-          <button class="baldosa-menu" type="button" id="b-nitido" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span data-t="m.nitido"></span></button>
+          <button class="baldosa-menu" type="button" id="b-monitor"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="11" height="8" rx="1"/><rect x="10.5" y="10" width="11" height="8" rx="1"/></svg><span id="t-monitor" data-t="m.pantalla_1"></span></button>
+          <button class="baldosa-menu" type="button" id="b-despierto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span data-t="m.despierto"></span></button>
+          <button class="baldosa-menu" type="button" data-tecla="volume down"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 12h4"/></svg><span data-t="m.bajar_sonido"></span></button>
+          <button class="baldosa-menu" type="button" data-tecla="volume up"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 12h4M18 10v4"/></svg><span data-t="m.subir_sonido"></span></button>
+          <button class="baldosa-menu" type="button" data-tecla="volume mute"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span data-t="m.silenciar"></span></button>
         </div>
-      </section>
-      <section class="apartado" id="ap-teclado" hidden>
-        <h3 data-t="m.teclado"></h3>
-        <div class="rejilla">
-          <button class="baldosa-menu" type="button" data-tecla="enter"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v7a3 3 0 0 1-3 3H6M10 11l-4 4 4 4"/></svg><span data-t="m.intro"></span></button>
-          <button class="baldosa-menu" type="button" data-tecla="backspace"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12zM12 9l6 6M18 9l-6 6"/></svg><span data-t="m.borrar"></span></button>
-          <button class="baldosa-menu" type="button" data-tecla="esc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Esc</span></button>
-          <button class="baldosa-menu" type="button" data-tecla="alt+tab"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="10" rx="1.5"/><path d="M8 20h13V10"/></svg><span data-t="m.cambiar_ventana"></span></button>
-        </div>
-        <form class="escribir" id="f-teclado">
-          <label class="oculto" for="teclado" data-t="m.escribir_pc"></label>
-          <input id="teclado" autocomplete="off" data-t-ph="m.escribir_pc">
-          <button class="boton" type="submit" data-t="m.escribir"></button>
-        </form>
-      </section>
-      <section class="apartado" id="ap-tele" hidden>
-        <h3 data-t="m.tele"></h3>
-        <div class="rejilla">
-          <button class="baldosa-menu" type="button" id="b-compartir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13.5a4 4 0 0 1 4-4M7 11a1.5 1.5 0 0 1 1.5-1.5" opacity=".9"/></svg><span data-t="m.tele.titulo"></span></button>
-        </div>
+        <label class="velocidad" for="velocidad"><span data-t="m.velocidad"></span>
+          <input type="range" id="velocidad" min="0.5" max="2.5" step="0.25" value="1"></label>
       </section>
     </div>
+    </div>
+    <div class="tp-capa" id="tp-capa" hidden role="application" data-t-aria="m.tp_aria"></div>
+    <div class="teclado-capa" id="teclado-capa" hidden data-abierto="si">
+      <div class="tc-barra">
+        <button class="tc-asa" type="button" id="tc-asa" data-t-aria="m.tc_asa"><span aria-hidden="true"></span></button>
+        <button class="tc-cerrar" type="button" id="tc-cerrar" data-t-aria="m.tc_cerrar">✕</button>
+      </div>
+      <div class="tc-teclas" id="tc-teclas"></div>
     </div>
   </section>
 
+  <section class="solo-gastos gastos" aria-labelledby="t-gastos">
+    <h2 id="t-gastos" data-t="m.gastos"></h2>
+    <p class="nota" id="g-nota" data-t="g.cargando"></p>
+    <div class="tarjeta" id="g-claude">
+      <h3>Claude</h3>
+      <div class="medidores">
+      <figure class="medidor" id="g2-sesion">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pista" cx="60" cy="60" r="50"/><circle class="dato" cx="60" cy="60" r="50" pathLength="100"/></svg>
+        <span class="pct">--</span>
+        <figcaption><b data-t="uso.sesion"></b><span class="renueva">--</span></figcaption>
+      </figure>
+      <figure class="medidor" id="g2-semana">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pista" cx="60" cy="60" r="50"/><circle class="dato" cx="60" cy="60" r="50" pathLength="100"/></svg>
+        <span class="pct">--</span>
+        <figcaption><b data-t="uso.semana"></b><span class="renueva">--</span></figcaption>
+      </figure>
+      </div>
+    </div>
+    <figure class="tarjeta rosca-caja" id="g-resumen" hidden></figure>
+    <ul class="g-servicios" id="g-servicios"></ul>
+    <div class="tarjeta">
+      <h3 data-t="g.fijos"></h3>
+      <ul class="pc-lista" id="g-fijos"></ul>
+    </div>
+    <div class="tarjeta soporte" id="g-soporte">
+      <h3 data-t="st.titulo"></h3>
+      <p class="nota" data-t="st.ayuda"></p>
+      <button class="boton principal st-abrir" id="st-abrir" type="button" aria-expanded="false" aria-controls="st-chat"><span id="st-abrir-txt" data-t="st.abrir"></span></button>
+      <div class="st-chat" id="st-chat" hidden>
+        <ol class="st-mensajes" id="st-mensajes" aria-live="polite"></ol>
+        <p class="nota st-estado" id="st-estado" role="status" hidden></p>
+        <form class="st-escribir" id="st-form">
+          <textarea id="st-texto" rows="2" maxlength="2000" data-t-ph="st.placeholder" data-t-aria="st.placeholder"></textarea>
+          <button class="boton principal" id="st-enviar" type="submit" data-t="st.enviar"></button>
+        </form>
+      </div>
+      <div class="restablecer" id="rs" hidden>
+        <h4 data-t="rs.titulo"></h4>
+        <p class="nota" data-t="rs.texto"></p>
+        <p class="nota rs-fecha"><span data-t="rs.copia_del"></span> <b id="rs-fecha"></b></p>
+        <button class="boton" id="rs-boton" type="button" data-t="rs.boton"></button>
+        <p class="nota rs-estado" id="rs-estado" role="status" hidden></p>
+      </div>
+    </div>
+    <button class="boton" id="g-actualizar" type="button" data-t="g.actualizar"></button>
+  </section>
+  <section class="solo-ordenadores ordenadores" aria-labelledby="t-ordenadores">
+    <h2 id="t-ordenadores" data-t="m.ordenadores"></h2>
+    <p class="nota" data-t="o.ayuda"></p>
+    <ul class="lista-pcs" id="lista-pcs"></ul>
+  </section>
+
+  <button class="boton volver solo-nexo" id="b-volver-pcs" type="button" data-t="m.volver_pcs"></button>
+
+  <section class="solo-pc pc-cabeza" aria-labelledby="pc-nombre">
+    <button class="boton volver" id="b-volver-pc" type="button" data-t="m.volver_pcs"></button>
+    <h2 id="pc-nombre" class="oculto"></h2>
+    <p class="pc-frase" id="pc-frase" data-trabajando="no" data-t="m.pc_mirando"></p>
+    <ul class="pc-avisos" id="pc-avisos"></ul>
+  </section>
   <section class="mini-temps solo-vscode" data-t-aria="uso.titulo">
     <div class="mini" id="m-sesion"><span class="valor">--</span><span class="unidad">%</span><span class="nombre" data-t="m.sesion_corta"></span></div>
     <div class="mini" id="m-semana"><span class="valor">--</span><span class="unidad">%</span><span class="nombre" data-t="m.semana"></span></div>
@@ -163,6 +205,11 @@
   <section class="mini-temps solo-nexo" data-t-aria="m.temps_aria">
     <div class="mini" id="m-cpu"><span class="valor">--</span><span class="unidad">°C</span><span class="nombre" data-t="temps.cpu"></span></div>
     <div class="mini" id="m-gpu"><span class="valor">--</span><span class="unidad">°C</span><span class="nombre" data-t="temps.gpu"></span></div>
+  </section>
+
+  <section class="mini-temps solo-ia" data-t-aria="ia.mini_aria">
+    <div class="mini" id="m-groq"><span class="valor">--</span><span class="unidad">%</span><span class="nombre" data-t="ia.groq_hoy"></span></div>
+    <div class="mini" id="m-cerebras"><span class="valor">--</span><span class="unidad">%</span><span class="nombre" data-t="ia.cerebras_hoy"></span></div>
   </section>
 
   <button class="nucleo-boton" id="b-nucleo" type="button" data-t-aria="m.hablar_nexo">
@@ -206,12 +253,80 @@
     <button class="boton" type="submit" data-t="b.enviar"></button>
   </form>
 
+  <section class="tarjeta solo-ia" aria-labelledby="t-ia-subir">
+    <h2 id="t-ia-subir" data-t="ia.subir_titulo"></h2>
+    <ul class="ia-subidas" id="ia-subidas">
+      <li><label class="ia-subir" for="ia-archivo"><span class="mas" aria-hidden="true">+</span><span data-t="ia.subir"></span></label></li>
+    </ul>
+    <input class="oculto" type="file" id="ia-archivo" accept="image/*,application/pdf" multiple>
+    <p class="nota" id="ia-subir-nota" data-t="ia.subir_nota"></p>
+  </section>
+  <section class="tarjeta solo-ia" aria-labelledby="t-ia-res">
+    <h2 id="t-ia-res" data-t="ia.resultados"></h2>
+    <p class="nota" id="ia-vacio" data-t="ia.vacio"></p>
+    <ol class="ia-resultados" id="ia-resultados"></ol>
+  </section>
+  <section class="tarjeta solo-ia wa-nexo" id="wa-nexo" aria-labelledby="t-wa" hidden>
+    <h2 id="t-wa" data-t="wa.titulo"></h2>
+    <div id="wa-sin">
+      <p data-t="wa.texto"></p>
+      <button class="boton principal" id="wa-conectar" type="button" data-t="wa.conectar"></button>
+      <p class="nota" id="wa-nota" data-t="wa.como"></p>
+    </div>
+    <div id="wa-con" hidden>
+      <p class="wa-unido" data-t="wa.unido"></p>
+      <button class="boton" id="wa-soltar" type="button" data-t="wa.soltar"></button>
+    </div>
+  </section>
+  <section class="tarjeta solo-ia" aria-labelledby="t-ia-uso">
+    <h2 id="t-ia-uso" data-t="ia.uso_titulo"></h2>
+    <ul class="ia-uso" id="ia-uso"></ul>
+    <p class="nota" data-t="ia.uso_nota"></p>
+  </section>
+
   <p class="tiempo solo-nexo" id="tiempo" hidden></p>
+  <section class="tarjeta solo-pc" aria-labelledby="t-pc-cifras">
+    <h2 id="t-pc-cifras" data-t="m.pc_como"></h2>
+    <ul class="pc-cifras" id="pc-cifras"></ul>
+  </section>
+  <section class="tarjeta solo-pc" aria-labelledby="t-pc-hora">
+    <h2 id="t-pc-hora" data-t="m.pc_hora"></h2>
+    <svg class="pc-grafico" id="pc-grafico" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" data-t-aria="m.pc_hora_aria"></svg>
+    <ul class="leyenda"><li><i class="l-temp"></i><span data-t="m.pc_l_temp"></span></li><li><i class="l-ram"></i><span data-t="m.pc_l_ram"></span></li><li><i class="l-cpu"></i><span data-t="m.pc_l_cpu"></span></li></ul>
+  </section>
+  <section class="tarjeta solo-pc" aria-labelledby="t-pc-procesos">
+    <h2 id="t-pc-procesos" data-t="m.pc_procesos"></h2>
+    <ul class="pc-lista" id="pc-procesos"></ul>
+    <h2 data-t="m.pc_servicios"></h2>
+    <ul class="pc-lista" id="pc-servicios"></ul>
+  </section>
+  <div class="mandos solo-pc">
+    <button class="boton" id="pc-revision" type="button" data-t="m.pc_revision"></button>
+    <button class="boton" id="pc-informe" type="button" data-t="m.pc_informe"></button>
+  </div>
+
 
   <div class="tarjeta solo-vscode avisar" id="avisar">
     <p id="avisar-texto" data-t="m.avisos_texto"></p>
     <button class="boton principal" id="b-avisos" type="button" data-t="m.avisos_activar"></button>
   </div>
+
+  <section class="tarjeta solo-vscode en-ia visualizador" id="visualizador" aria-labelledby="t-visor">
+    <div class="visor-cabeza">
+      <h2 id="t-visor" data-t="visor.titulo"></h2>
+      <span class="visor-resumen" id="visor-resumen" data-t="visor.vacio"></span>
+      <button class="visor-plegar" type="button" id="visor-plegar" aria-expanded="false" aria-controls="visor-cuerpo" data-t-aria="visor.plegar">▾</button>
+    </div>
+    <div class="visor-cuerpo" id="visor-cuerpo" hidden>
+      <div class="visor-marco" id="visor-marco"></div>
+      <div class="visor-botones">
+        <a class="boton" id="visor-abrir" target="_blank" rel="noopener" data-t="visor.abrir"></a>
+        <button class="boton principal" type="button" id="visor-wa" data-t="ia.whatsapp"></button>
+        <button class="boton" type="button" id="visor-quitar" data-t="visor.quitar"></button>
+      </div>
+      <ul class="visor-lista" id="visor-lista" data-t-aria="visor.antes"></ul>
+    </div>
+  </section>
 
   <section class="tarjeta solo-vscode" aria-labelledby="t-limites">
     <h2 id="t-limites" data-t="uso.titulo"></h2>
@@ -250,6 +365,7 @@
 
   <section class="tarjeta solo-vscode" aria-labelledby="t-cuenta">
     <h2 id="t-cuenta" data-t="cuenta.titulo"></h2>
+    <div class="cuenta-ficha" id="cuenta-ficha" hidden><span class="cuenta-letra" id="cuenta-letra"></span><span class="cuenta-quien"><b id="cuenta-correo"></b><span id="cuenta-org"></span></span><span class="cuenta-plan" id="cuenta-plan"></span></div>
     <ul class="filas" id="cuenta"></ul>
   </section>
 
@@ -277,6 +393,7 @@
 
   <section class="tarjeta solo-nexo" aria-labelledby="t-analisis">
     <h2 id="t-analisis" data-t="an.titulo"></h2>
+    <figure class="rosca-caja rev-resumen" id="rev-resumen" hidden></figure>
     <ul class="avisos" id="avisos"><li class="aviso" data-nivel="ok" data-t="an.revisando"></li></ul>
   </section>
 
@@ -286,17 +403,25 @@
   </details>
 </main>
 <nav class="muelle" data-t-aria="muelle.aria">
-  <button class="icono" type="button" data-vista="nexo" aria-pressed="true">
+  <button class="icono" type="button" data-vista="vscode" aria-pressed="true">
     <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg></span>
     <span class="nombre">Nexo</span>
   </button>
-  <button class="icono" type="button" data-vista="vscode" aria-pressed="false">
-    <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <span class="nombre">VS Code</span>
+  <button class="icono" type="button" data-vista="ia" aria-pressed="false">
+    <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l3.6 10.4L38 21l-10.4 3.6L24 35l-3.6-10.4L10 21l10.4-3.6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M37 31l1.4 3.6L42 36l-3.6 1.4L37 41l-1.4-3.6L32 36l3.6-1.4z" fill="currentColor"/></svg></span>
+    <span class="nombre" data-t="m.ia"></span>
   </button>
   <button class="icono" type="button" data-vista="pantalla" aria-pressed="false">
     <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="22" rx="2.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 39h12M24 32v7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
     <span class="nombre" data-t="m.pantalla"></span>
+  </button>
+  <button class="icono" type="button" data-vista="ordenadores" aria-pressed="false">
+    <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="24" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="21" y="19" width="22" height="15" rx="2.5" fill="var(--abisal, #061018)" stroke="currentColor" stroke-width="3"/><path d="M27 40h10M17 33h-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+    <span class="nombre" data-t="m.ordenadores"></span>
+  </button>
+  <button class="icono" type="button" data-vista="gastos" aria-pressed="false">
+    <span class="baldosa"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="13" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 13v11c0 2.8 5.8 5 13 5s13-2.2 13-5V13M11 24v11c0 2.8 5.8 5 13 5s13-2.2 13-5V24" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+    <span class="nombre" data-t="m.gastos"></span>
   </button>
 </nav>
 <div class="hoja" id="hoja-equipo" hidden role="dialog" aria-labelledby="t-equipo">
@@ -314,8 +439,9 @@
     </div>
   </div>
 </div>
-<script src="textos.js?v=21"></script>
-<script src="movil.js?v=28"></script>
+<script src="textos.js?v=44"></script>
+<script src="movil.js?v=45"></script>
+<script src="pc.js?v=27"></script>
 <script>window.__onGCastApiAvailable = (ok) => { window.castListo = ok; };</script>
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
 </body>

@@ -217,9 +217,9 @@ program always shows the cost and waits for your yes before spending.</li>
 rules.</li>
 </ul>
 <h2>NexoControl Pro (paid plan)</h2>
-<p>Pro is an optional subscription paid through PayPal: €9 when you subscribe, then €9 a month. It gives your PC a private address on our
+<p>Pro is an optional subscription paid through PayPal: $20 when you subscribe, then $5 a month. It gives your PC a private address on our
 server so you can reach it from your phone anywhere, for up to 3 computers. You can cancel at any time from your PayPal
-account; the €9 sign-up payment is not refunded, Pro keeps working until the end of the month you already paid, and the free version keeps working as before.
+account; the $20 sign-up payment is not refunded, Pro keeps working until the end of the month you already paid, and the free version keeps working as before.
 If something is wrong with a charge, write to <a href="mailto:{CORREO}">{CORREO}</a> and we will sort it out with you.</p>
 <h2>Trademarks</h2>
 <p>NexoControl is an independent project. It is not affiliated with, endorsed by or sponsored by Anthropic or Microsoft.
@@ -247,9 +247,9 @@ nosotros. El programa siempre enseña el coste y espera a tu sí antes de gastar
 <li>Eres responsable de lo que le pides y de usar webs y servicios de otros según sus normas.</li>
 </ul>
 <h2>NexoControl Pro (plan de pago)</h2>
-<p>Pro es una suscripción opcional que se paga con PayPal: 9 € al suscribirte y después 9 € al mes. Le da a tu PC una dirección privada en
+<p>Pro es una suscripción opcional que se paga con PayPal: 20 $ al suscribirte y después 5 $ al mes. Le da a tu PC una dirección privada en
 nuestro servidor para llegar a él desde el móvil estés donde estés, para hasta 3 ordenadores. Puedes cancelarla cuando
-quieras desde tu cuenta de PayPal; los 9 € del alta no se devuelven, Pro sigue funcionando hasta que acaba el mes que ya pagaste, y la versión gratis sigue
+quieras desde tu cuenta de PayPal; los 20 $ del alta no se devuelven, Pro sigue funcionando hasta que acaba el mes que ya pagaste, y la versión gratis sigue
 igual que antes. Si hay algún problema con un cobro, escribe a <a href="mailto:{CORREO}">{CORREO}</a> y lo resolvemos
 contigo.</p>
 <h2>Marcas</h2>
@@ -278,9 +278,9 @@ fornecedores, não por nós. O programa sempre mostra o custo e espera o seu sim
 <li>Você é responsável pelo que pede e por usar sites e serviços de terceiros segundo as regras deles.</li>
 </ul>
 <h2>NexoControl Pro (plano pago)</h2>
-<p>O Pro é uma assinatura opcional paga pelo PayPal: € 9 ao assinar e depois € 9 por mês. Ele dá ao seu PC um endereço privado no nosso
+<p>O Pro é uma assinatura opcional paga pelo PayPal: US$ 20 ao assinar e depois US$ 5 por mês. Ele dá ao seu PC um endereço privado no nosso
 servidor para você acessá-lo pelo celular de qualquer lugar, para até 3 computadores. Você pode cancelar quando quiser
-pela sua conta do PayPal; os € 9 da adesão não são devolvidos, o Pro continua funcionando até o fim do mês já pago, e a versão grátis continua igual. Se
+pela sua conta do PayPal; os US$ 20 da adesão não são devolvidos, o Pro continua funcionando até o fim do mês já pago, e a versão grátis continua igual. Se
 houver algum problema com uma cobrança, escreva para <a href="mailto:{CORREO}">{CORREO}</a> e resolvemos com você.</p>
 <h2>Marcas</h2>
 <p>O NexoControl é um projeto independente. Não tem ligação com a Anthropic nem com a Microsoft, nem é apoiado ou

@@ -40,7 +40,7 @@ PUBLICOS = ("/entrar", "/vincular", "/manifest.webmanifest", "/nexo-192.png", "/
             # la tele por internet: su página no tiene llave; ve la pantalla solo con la clave que da el código del móvil
             "/tv", "/tv/nuevo", "/tv/espera", "/tv/ws")  # el código del aviso no tiene nada privado y el navegador a veces lo pide sin galleta
 SEGUNDOS_CODIGO = 600
-MAX_AUDIOS = 10
+MAX_AUDIOS = 40
 _REPETIR = re.compile(r"^\W*(repite|repitelo|repitemelo|otra vez|que has dicho|que dijiste|no te he oido|"
                       r"no te oi|perdona\W+que)\b")
 
@@ -83,7 +83,8 @@ def cargar_llave(ruta: Path) -> str:
     """Lee la llave del móvil; si no existe, la crea (y no se vuelve a cambiar sola)."""
     ruta = Path(ruta)
     try:
-        for linea in ruta.read_text(encoding="utf-8").splitlines():
+        from . import secreto
+        for linea in secreto.leer_texto(ruta).splitlines():
             if linea.startswith("NEXO_MOVIL_LLAVE="):
                 valor = linea.split("=", 1)[1].strip()
                 if valor:
@@ -91,9 +92,9 @@ def cargar_llave(ruta: Path) -> str:
     except OSError:
         pass
     llave = secrets.token_urlsafe(32)
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text("# Llave del móvil de Nexo. Si la cambias, hay que volver a escanear el código QR.\n"
-                    f"NEXO_MOVIL_LLAVE={llave}\n", encoding="utf-8")
+    from . import secreto
+    secreto.escribir_texto(ruta, "# Llave del móvil de Nexo. Si la cambias, hay que volver a escanear el código QR.\n"
+                                 f"NEXO_MOVIL_LLAVE={llave}\n")
     return llave
 
 
@@ -102,7 +103,8 @@ def _firma(llave: str) -> str:
 
 
 def _ip(request: web.Request) -> str:
-    return (request.headers.get("X-Forwarded-For") or request.remote or "?").split(",")[0].strip()
+    # la última dirección es la que pone Caddy (la real); las de delante las puede escribir cualquiera
+    return (request.headers.get("X-Forwarded-For") or request.remote or "?").split(",")[-1].strip()
 
 
 def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], transcribir: Callable,
@@ -117,7 +119,14 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
                     pantalla=None, viendo_pantalla: Callable[[bool], None] | None = None,
                     tele=None, presente: Callable[[], None] | None = None, directo=None,
                     idioma: str = "es", equipos: Callable[[], list] | None = None,
-                    equipos_ruta: Path | None = None) -> web.Application:
+                    equipos_ruta: Path | None = None, oficina=None, gastos=None,
+                    manos: Callable[[str], Awaitable[str]] | None = None, ia=None, utilidades=None,
+                    visor=None, colocacion: Path | None = None, soporte=None, asistente=None,
+                    copias: Path | None = None, whatsapp=None, whatsapp_nexo=None,
+                    enlace: Callable[[], str | None] | None = None,
+                    licencia: Callable[[], dict] | None = None,
+                    activar_licencia: Callable[[str], dict] | None = None,
+                    actualizador=None) -> web.Application:
     carpeta_web = Path(carpeta_web)
     firma = _firma(llave)
     fallos: dict = {}
@@ -128,22 +137,32 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
     en_curso = {"n": 0}
     trabajos = set()
 
-    async def contestar(oido: str, destino: str = "nexo", peticion: str = "") -> web.Response:
+    async def contestar(oido: str, destino: str = "nexo", peticion: str = "", sobre: str = "") -> web.Response:
+        if soporte:  # para las estadísticas del dueño: solo cuántas veces, nunca qué se dice
+            soporte.contar({"vscode": "vscode", "ia": "ia", "pantalla": "manos"}.get(destino, "movil"))
         """La respuesta va con su audio (voz Elvira). «Repite» devuelve la última sin volver a pensar.
         Con destino «vscode» la orden se escribe en el chat de VS Code (su respuesta llega luego por /avisos).
         El trabajo sigue aunque el móvil salga de la aplicación o recargue: la respuesta se guarda y el móvil la
         recoge al volver (/avisos → «respuestas», con el id de su petición para no repetirla)."""
         async def trabajar() -> dict:
             en_curso["n"] += 1
+            adjuntos: list = []
             try:
                 if es_repetir(oido) and ultima["respuesta"]:
                     respuesta = ultima["respuesta"]
                 elif destino == "vscode":
-                    respuesta = await vscode(oido) if vscode else frases.f(idioma, "vscode_no")
+                    contexto = oficina.prefijo(sobre) if (oficina and sobre) else ""  # desde la ficha de un PC
+                    respuesta = await vscode(contexto + oido) if vscode else frases.f(idioma, "vscode_no")
+                elif destino == "pantalla" and manos:  # micro de la pestaña Pantalla: órdenes e IA gratis, sin Claude
+                    respuesta = await manos(oido)
+                elif destino == "ia" and ia:  # pestaña IA: IA gratis con memoria; imágenes y PDF al recuadro
+                    r = await ia.atender(oido)
+                    respuesta = r["texto"]
+                    adjuntos = [dict(x, url=f"ia/archivo/{x['nombre']}") for x in r.get("adjuntos", [])]
                 else:
                     respuesta = await preguntar(oido)
                     ultima["respuesta"] = respuesta
-                d = {"oido": oido, "respuesta": respuesta, "audio": None}
+                d = {"oido": oido, "respuesta": respuesta, "audio": None, "adjuntos": adjuntos}
                 if sintetizar:
                     mp3 = await sintetizar(respuesta)
                     if mp3:
@@ -181,14 +200,25 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
     @web.middleware
     async def sin_cache(request: web.Request, handler):
         """El móvil siempre carga la última versión de la página (si no, se queda con la vieja)."""
-        r = await handler(request)
-        if isinstance(r, web.StreamResponse) and "Cache-Control" not in r.headers:
-            r.headers["Cache-Control"] = "no-cache"
+        try:
+            r = await handler(request)
+        except web.HTTPException as e:  # también los «prohibido» y «no existe»
+            _seguras(e)
+            raise
+        if isinstance(r, web.StreamResponse):
+            _seguras(r)
+            if "Cache-Control" not in r.headers:
+                r.headers["Cache-Control"] = "no-cache"
         return r
+
+    def _seguras(r) -> None:
+        """Cabeceras de seguridad: sin adivinar tipos, sin meter Nexo en marcos de otras webs y sin mandar la dirección fuera."""
+        for k, v in (("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "SAMEORIGIN"), ("Referrer-Policy", "no-referrer")):
+            r.headers.setdefault(k, v)
 
     @web.middleware
     async def guardian(request: web.Request, handler):
-        if request.path in PUBLICOS or request.path.startswith("/directo/"):  # el directo lleva su clave en la dirección
+        if request.path in PUBLICOS or request.path.startswith(("/directo/", "/visor/ver/")):  # el directo lleva su clave en la dirección
             return await handler(request)
         if not autorizado(request):
             if request.method == "GET" and request.path in ("/", "/escritorio"):
@@ -213,7 +243,7 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
             n, desde = fallos.get(ip, (0, time.monotonic()))
             fallos[ip] = (n + 1, desde)
             raise web.HTTPForbidden(text="Llave equivocada.")
-        raise con_cookie(web.HTTPSeeOther("/"), request)
+        raise con_cookie(web.HTTPSeeOther("/pc" if request.query.get("ir") == "pc" else "/"), request)
 
     async def vincular(request: web.Request) -> web.Response:
         ip = _ip(request)
@@ -243,7 +273,8 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
             t = ""
         if not t:
             return web.json_response({"oido": "", "respuesta": frases.f(idioma, "no_entendido"), "audio": None})
-        return await contestar(t, request.query.get("destino", "nexo"), request.headers.get("X-Peticion", "")[:64])
+        return await contestar(t, request.query.get("destino", "nexo"), request.headers.get("X-Peticion", "")[:64],
+                               request.query.get("sobre", "")[:40])
 
     async def voz(request: web.Request) -> web.Response:
         datos = await request.read()
@@ -263,7 +294,8 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         logging.info("Móvil: audio %s, %d bytes, %.1f s -> «%s»", request.content_type, len(datos), len(pcm) / 16000, t)
         if not es_orden(t) and not es_repetir(t):
             return web.json_response({"oido": t, "respuesta": frases.f(idioma, "no_entendido"), "audio": None})
-        return await contestar(t, request.query.get("destino", "nexo"), request.headers.get("X-Peticion", "")[:64])
+        return await contestar(t, request.query.get("destino", "nexo"), request.headers.get("X-Peticion", "")[:64],
+                               request.query.get("sobre", "")[:40])
 
     async def audio_(request: web.Request) -> web.Response:
         mp3 = audios.get(request.match_info["id"])
@@ -272,6 +304,24 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         from .voz import tipo_audio
         return web.Response(body=mp3, content_type=tipo_audio(mp3), headers={"Cache-Control": "no-store"})
 
+    hechos_vscode: collections.OrderedDict = collections.OrderedDict()  # (momento, texto) → dirección del audio
+
+    async def audio_vscode(x: dict) -> str | None:
+        """Cada mensaje de VS Code con la voz de Elvira, preparado una sola vez aunque el móvil pregunte muchas."""
+        clave = (x["momento"], x["texto"])
+        if clave not in hechos_vscode:
+            mp3 = await sintetizar(x["texto"]) if sintetizar else None
+            if not mp3:
+                return None  # sin internet: el móvil lo dice con su propia voz y se reintenta la próxima vez
+            i = secrets.token_urlsafe(8)
+            audios[i] = mp3
+            while len(audios) > MAX_AUDIOS:
+                audios.popitem(last=False)
+            hechos_vscode[clave] = f"audio/{i}"
+            while len(hechos_vscode) > MAX_AUDIOS:
+                hechos_vscode.popitem(last=False)
+        return hechos_vscode[clave]
+
     async def avisos(request: web.Request) -> web.Response:
         """Alarmas, temporizadores y recordatorios que han sonado (el móvil pregunta cada pocos segundos)."""
         try:
@@ -279,9 +329,73 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         except ValueError:
             desde = 0.0
         lista = [x for x in (sonados() if sonados else []) if x["momento"] > desde]
-        vs = [x for x in (vscode_respuestas() if vscode_respuestas else []) if x["momento"] > desde]
+        vs = [{**x, "audio": await audio_vscode(x)}
+              for x in (vscode_respuestas() if vscode_respuestas else []) if x["momento"] > desde]
         rs = [x for x in respuestas if x["momento"] > desde]
         return web.json_response({"avisos": lista, "vscode": vs, "respuestas": rs, "ahora": time.time()})
+
+    async def vincular_movil(request: web.Request) -> web.Response:
+        """La pantalla del PC enseña el código para enlazar el móvil. Solo en el propio ordenador: lo que llega por el
+        túnel trae X-Forwarded-For (Caddy), y el enlace lleva la llave."""
+        if request.headers.get("X-Forwarded-For"):
+            raise web.HTTPForbidden(text=frases.f(idioma, "sin_permiso"))
+        direccion = enlace() if enlace else None
+        if not direccion:
+            return web.json_response({"sin_config": True})
+        import qrcode
+        import qrcode.image.svg
+        svg = qrcode.make(direccion, image_factory=qrcode.image.svg.SvgPathImage, border=2).to_string()
+        return web.json_response({"svg": svg.decode("utf-8"), "direccion": direccion.split("/entrar")[0],
+                                  "codigo": vinculacion.nuevo_codigo() if vinculacion else ""})
+
+    def solo_este_pc(request: web.Request) -> None:
+        """La licencia solo se ve y se activa en el propio ordenador: ni por el túnel (X-Forwarded-For) ni desde el wifi."""
+        if request.headers.get("X-Forwarded-For") or (request.remote or "") not in ("127.0.0.1", "::1"):
+            raise web.HTTPForbidden(text=frases.f(idioma, "sin_permiso"))
+
+    async def licencia_(request: web.Request) -> web.Response:
+        solo_este_pc(request)
+        if not licencia:
+            raise web.HTTPNotFound()
+        return web.json_response(licencia())
+
+    async def licencia_activar(request: web.Request) -> web.Response:
+        """Pro: la clave de la suscripción de PayPal (I-…). Lo que diga el servidor de NexoControl, tal cual."""
+        solo_este_pc(request)
+        if not activar_licencia:
+            raise web.HTTPNotFound()
+        try:
+            clave = str((await request.json()).get("clave", "")).strip()[:80]
+        except (ValueError, AttributeError):
+            raise web.HTTPBadRequest()
+        if not clave:
+            return web.json_response({"error": "sin_clave"}, status=400)
+        r = await asyncio.get_running_loop().run_in_executor(None, activar_licencia, clave)
+        return web.json_response(r, status=400 if r.get("error") else 200)
+
+    async def actualizacion(request: web.Request) -> web.Response:
+        solo_este_pc(request)
+        if not actualizador:
+            raise web.HTTPNotFound()
+        forzar = request.query.get("mirar") == "1"
+        return web.json_response(await asyncio.get_running_loop().run_in_executor(None, actualizador.comprobar, forzar))
+
+    async def actualizacion_instalar(request: web.Request) -> web.Response:
+        """Instala la versión nueva (firmada) y, si va bien, Nexo se reinicia solo a los pocos segundos."""
+        solo_este_pc(request)
+        if not actualizador:
+            raise web.HTTPNotFound()
+        r = await asyncio.get_running_loop().run_in_executor(None, actualizador.instalar)
+        if r.get("reiniciar"):
+            from . import actualizar
+            actualizar.reiniciar()
+        return web.json_response(r, status=200 if r.get("ok") else 400)
+
+    async def presente_(_):
+        """El móvil avisa cada pocos segundos de que está abierto y a la vista, esté en la pestaña que esté."""
+        if presente:
+            presente()
+        return web.Response(status=204)
 
     async def estado(request: web.Request):
         if presente and request.query.get("visible") == "1":
@@ -321,7 +435,7 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         bucle = asyncio.get_running_loop()
         listo = asyncio.Event()
         listo.set()
-        ajustes = {"ancho": 1280, "calidad": 60, "trackpad": False}
+        ajustes = {"ancho": 1280, "calidad": 60, "trackpad": False, "puntero": False}
         viendo["n"] += 1
         desde_otro_pc = request.query.get("desde") == "escritorio"
         if viendo_pantalla:
@@ -342,7 +456,8 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
                     continue
                 listo.clear()
                 inicio = time.monotonic()
-                jpeg, _, _ = await bucle.run_in_executor(None, pantalla.capturar, ajustes["ancho"], ajustes["calidad"])
+                extra = (True,) if ajustes["puntero"] else ()  # trackpad sobre la imagen: se ve la flecha
+                jpeg, _, _ = await bucle.run_in_executor(None, pantalla.capturar, ajustes["ancho"], ajustes["calidad"], *extra)
                 if ws.closed:
                     break
                 await ws.send_bytes(jpeg)
@@ -388,6 +503,14 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
                     await bucle.run_in_executor(None, pantalla.clic_aqui, boton)
                 elif t == "arrastre":
                     await bucle.run_in_executor(None, pantalla.boton_izquierdo, bool(d.get("apretado")))
+                elif t in ("info", "monitor"):  # cuántas pantallas tiene el ordenador y cuál se ve
+                    if hasattr(pantalla, "monitores"):
+                        if t == "monitor":
+                            await bucle.run_in_executor(None, pantalla.elegir, d.get("n", 1))
+                        n = await bucle.run_in_executor(None, pantalla.monitores)
+                        await ws.send_str(json.dumps({"tipo": "info", "pantallas": n, "actual": pantalla.elegida()}))
+                elif t == "puntero":
+                    ajustes["puntero"] = bool(d.get("si"))
                 elif t == "calidad":
                     ajustes["ancho"] = 1920 if d.get("alta") else 1280
                     ajustes["calidad"] = 70 if d.get("alta") else 60
@@ -610,6 +733,262 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
         return web.json_response({"quitado": equipos_.quitar(id_, equipos_ruta)})
 
     app = web.Application(middlewares=[sin_cache, guardian], client_max_size=MAX_AUDIO)
+    async def oficina_lista(_):
+        return web.json_response(oficina.lista() if oficina else [])
+
+    async def oficina_ficha(request: web.Request):
+        f = oficina.ficha(request.match_info["id"]) if oficina else None
+        if not f:
+            raise web.HTTPNotFound()
+        return web.json_response(f)
+
+    # ----- Visualizador: lo que Claude o Nexo mandan para enseñar (web, proyecto, foto, PDF, vídeo) -----
+    def firma_visor(i: str) -> str:
+        """Lo enseñado va encerrado (sandbox) y sin cookie: su dirección lleva esta firma, que solo vale para eso."""
+        return hmac.new(llave.encode(), f"visor:{i}".encode(), hashlib.sha256).hexdigest()[:32]
+
+    def _visor_publico(x: dict) -> dict:
+        d = {k: x.get(k) for k in ("id", "tipo", "titulo", "momento", "url")}
+        if x.get("tipo") != "web":
+            d["ver"] = f"visor/ver/{x['id']}/{firma_visor(x['id'])}/"
+        return d
+
+    async def visor_lista(_):
+        if not visor:
+            raise web.HTTPNotFound()
+        return web.json_response({"lista": [_visor_publico(x) for x in visor.lista()]})
+
+    async def visor_ver(request: web.Request) -> web.StreamResponse:
+        if not visor:
+            raise web.HTTPNotFound()
+        i = request.match_info["id"]
+        if not hmac.compare_digest(request.match_info["firma"], firma_visor(i)):
+            raise web.HTTPNotFound()
+        f = visor.archivo(i, request.match_info.get("ruta", ""))
+        if not f:
+            raise web.HTTPNotFound()
+        # «sandbox»: lo que se enseña va aparte, sin acceso a la sesión ni a la llave de Nexo
+        return web.FileResponse(f, headers={"Content-Security-Policy": "sandbox allow-scripts allow-forms allow-popups allow-modals",
+                                            "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+
+    async def visor_whatsapp(request: web.Request) -> web.Response:
+        if not visor:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        try:
+            i = str((await request.json()).get("id") or "")
+        except ValueError:
+            raise web.HTTPBadRequest()
+
+        def mandar():
+            from . import whatsapp as del_pc
+            q = visor.para_whatsapp(i)
+            wa = whatsapp or del_pc
+            if q.get("error"):
+                return q
+            return wa.enviar(q["texto"]) if "texto" in q else wa.enviar_archivo(q["ruta"], pie=q.get("pie", ""))
+        r = await asyncio.get_running_loop().run_in_executor(None, mandar)
+        return web.json_response({"ok": not r.get("error"), "error": r.get("error")})
+
+    async def visor_quitar(request: web.Request) -> web.Response:
+        if not visor:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        try:
+            i = str((await request.json()).get("id") or "")
+        except ValueError:
+            raise web.HTTPBadRequest()
+        return web.json_response({"ok": visor.quitar(i)})
+
+    # ----- colocación de la pantalla del PC: también en el ordenador, para no depender del perfil de Chrome -----
+    async def colocacion_ver(_):
+        try:
+            return web.json_response(json.loads(Path(colocacion).read_text(encoding="utf-8")) if colocacion else {})
+        except (OSError, ValueError):
+            return web.json_response({})
+
+    async def colocacion_guardar(request: web.Request) -> web.Response:
+        if not colocacion:
+            raise web.HTTPNotFound()
+        try:
+            d = await request.json()
+        except ValueError:
+            raise web.HTTPBadRequest()
+        claves = d.get("claves") if isinstance(d, dict) else None
+        if (not isinstance(claves, dict) or not isinstance(d.get("momento"), (int, float))
+                or not all(isinstance(k, str) and k.startswith("nexo-pc-") and isinstance(v, str) for k, v in claves.items())
+                or sum(len(k) + len(v) for k, v in claves.items()) > 300_000):
+            raise web.HTTPBadRequest()
+        f = Path(colocacion)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"momento": d["momento"], "claves": claves}, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(f)
+        return web.json_response({"ok": True})
+
+    async def util_datos(_):
+        """Todo lo de la pestaña Utilidades del PC (reloj, tiempo, gráfica, procesos, red, aparatos, agenda…)."""
+        if not utilidades:
+            raise web.HTTPNotFound()
+        return web.json_response(await asyncio.get_running_loop().run_in_executor(None, utilidades.datos))
+
+    async def util_velocidad(_):
+        if not utilidades:
+            raise web.HTTPNotFound()
+        return web.json_response(await asyncio.get_running_loop().run_in_executor(None, utilidades.medir_velocidad))
+
+    async def gastos_(_):
+        return web.json_response(gastos.resumen() if gastos else {"servicios": [], "momento": 0, "fijos": []})
+
+    async def ia_historial(_):
+        if not ia:
+            raise web.HTTPNotFound()
+        h = await asyncio.get_running_loop().run_in_executor(None, ia.historial)
+        for r in h["resultados"]:
+            r["adjuntos"] = [dict(x, url=f"ia/archivo/{x['nombre']}") for x in r.get("adjuntos", [])]
+            r["subidas"] = [dict(x, url=f"ia/archivo/{x['nombre']}") for x in r.get("subidas", [])]
+        h["subidas"] = [dict(x, url=f"ia/archivo/{x['nombre']}") for x in h.get("subidas", [])]
+        return web.json_response(h)
+
+    async def ia_archivo(request: web.Request) -> web.StreamResponse:
+        from .ia import nombre_seguro
+        n = request.match_info["nombre"]
+        if not ia or not nombre_seguro(n) or not (ia.carpeta / n).is_file():
+            raise web.HTTPNotFound()
+        return web.FileResponse(ia.carpeta / n, headers={"Cache-Control": "private, max-age=86400"})
+
+    async def wa_estado(_):
+        if not whatsapp_nexo:
+            return web.json_response({"disponible": False, "unido": False})
+        return web.json_response(await asyncio.get_running_loop().run_in_executor(None, whatsapp_nexo.estado, True))
+
+    async def wa_conectar(request: web.Request) -> web.Response:
+        if not whatsapp_nexo:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        return web.json_response(await asyncio.get_running_loop().run_in_executor(None, whatsapp_nexo.conectar))
+
+    async def wa_soltar(request: web.Request) -> web.Response:
+        if not whatsapp_nexo:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        return web.json_response(await asyncio.get_running_loop().run_in_executor(None, whatsapp_nexo.soltar))
+
+    async def ia_whatsapp(request: web.Request) -> web.Response:
+        if not ia:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        try:
+            nombre = str((await request.json()).get("nombre") or "")
+        except ValueError:
+            raise web.HTTPBadRequest()
+        r = await asyncio.get_running_loop().run_in_executor(None, ia.mandar_whatsapp, nombre)
+        return web.json_response({"ok": not r.get("error"), "error": r.get("error")})
+
+    async def ia_subir(request: web.Request) -> web.Response:
+        if not ia:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        from urllib.parse import unquote
+        datos = await request.read()
+        nombre = unquote(request.headers.get("X-Nombre", ""))[:120]
+        r = await asyncio.get_running_loop().run_in_executor(None, ia.subir, datos, nombre)
+        if r.get("error"):
+            return web.json_response({"ok": False, "error": r["error"]}, status=400)
+        return web.json_response({"ok": True, **r, "url": f"ia/archivo/{r['nombre']}"})
+
+    async def ia_quitar(request: web.Request) -> web.Response:
+        if not ia:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        try:
+            nombre = str((await request.json()).get("nombre") or "")
+        except ValueError:
+            raise web.HTTPBadRequest()
+        return web.json_response({"ok": ia.quitar(nombre)})
+
+    # ---- Servicio técnico: el asistente automático de este PC (la conversación no sale del ordenador) ----
+    async def soporte_estado(_):
+        if not asistente:
+            raise web.HTTPNotFound()
+        return web.json_response({"licencia": soporte.licencia() if soporte else "sin_comprobar"})
+
+    async def soporte_chat(request: web.Request) -> web.Response:
+        if not asistente:
+            raise web.HTTPNotFound()
+        bucle = asyncio.get_running_loop()
+        if request.method == "POST":
+            try:
+                texto = str((await request.json()).get("texto") or "")
+                asistente.escribir(texto)
+            except (ValueError, AttributeError):
+                raise web.HTTPBadRequest()
+            asistente.pensando = True  # contesta en otro hilo; la pantalla enseña «escribiendo…» mientras tanto
+            bucle.run_in_executor(None, asistente.contestar)
+        return web.json_response({"mensajes": asistente.mensajes(), "pensando": asistente.pensando})
+
+    # ---- «Dejarlo como estaba»: la copia de seguridad que hizo el instalador antes de tocar VS Code y el cerebro ----
+    async def restablecer_estado(_):
+        if not copias:
+            raise web.HTTPNotFound()
+        from . import copia_seguridad
+        h = await asyncio.get_running_loop().run_in_executor(None, copia_seguridad.ultima, copias)
+        return web.json_response({"copia": h["momento"] if h else None})
+
+    async def restablecer(request: web.Request) -> web.Response:
+        if not copias:
+            raise web.HTTPNotFound()
+        if not mismo_origen(request):
+            raise web.HTTPForbidden()
+        try:
+            si = (await request.json()).get("confirmar") is True
+        except (ValueError, AttributeError):
+            si = False
+        if not si:
+            raise web.HTTPBadRequest()
+        from . import copia_seguridad
+        bucle = asyncio.get_running_loop()
+        h = await bucle.run_in_executor(None, copia_seguridad.ultima, copias)
+        if not h:
+            raise web.HTTPNotFound()
+        try:
+            r = await bucle.run_in_executor(None, copia_seguridad.restaurar, Path(copias) / h["momento"])
+        except (OSError, ValueError, KeyError) as e:
+            logging.warning("Restablecer: no se pudo (%s)", type(e).__name__)
+            return web.json_response({"error": "no_se_pudo"}, status=500)
+        return web.json_response(r)
+
+    app.router.add_get("/restablecer", restablecer_estado)
+    app.router.add_post("/restablecer", restablecer)
+    app.router.add_get("/soporte", soporte_estado)
+    app.router.add_get("/soporte/chat", soporte_chat)
+    app.router.add_post("/soporte/chat", soporte_chat)
+    app.router.add_post("/ia/subir", ia_subir)
+    app.router.add_post("/ia/quitar", ia_quitar)
+    app.router.add_get("/ia/historial", ia_historial)
+    app.router.add_get("/ia/archivo/{nombre}", ia_archivo)
+    app.router.add_post("/ia/whatsapp", ia_whatsapp)
+    app.router.add_get("/whatsapp/estado", wa_estado)
+    app.router.add_post("/whatsapp/conectar", wa_conectar)
+    app.router.add_post("/whatsapp/soltar", wa_soltar)
+    app.router.add_get("/gastos", gastos_)
+    app.router.add_get("/utilidades/datos", util_datos)
+    app.router.add_get("/pc/colocacion", colocacion_ver)
+    app.router.add_post("/pc/colocacion", colocacion_guardar)
+    app.router.add_get("/visor", visor_lista)
+    app.router.add_get("/visor/ver/{id}/{firma}/{ruta:.*}", visor_ver)
+    app.router.add_post("/visor/whatsapp", visor_whatsapp)
+    app.router.add_post("/visor/quitar", visor_quitar)
+    app.router.add_post("/utilidades/velocidad", util_velocidad)
+    app.router.add_get("/oficina", oficina_lista)
+    app.router.add_get("/oficina/{id}", oficina_ficha)
     app.router.add_post("/equipos/anadir", equipos_anadir)
     app.router.add_post("/equipos/quitar", equipos_quitar)
     app.router.add_get("/equipos", equipos_lista)
@@ -635,9 +1014,16 @@ def crear_app_movil(llave: str, preguntar: Callable[[str], Awaitable[str]], tran
     app.router.add_post("/push/alta", push_alta)
     app.router.add_get("/avisos", avisos)
     app.router.add_get("/estado", estado)
+    app.router.add_get("/presente", presente_)
+    app.router.add_get("/vincular-movil", vincular_movil)
+    app.router.add_get("/licencia", licencia_)
+    app.router.add_post("/licencia/activar", licencia_activar)
+    app.router.add_get("/actualizacion", actualizacion)
+    app.router.add_post("/actualizacion/instalar", actualizacion_instalar)
     app.router.add_get("/entrar", entrar)
     app.router.add_post("/vincular", vincular)
     app.router.add_get("/", pagina)
+    app.router.add_get("/pc", lambda _: web.FileResponse(carpeta_web / "movil.html", headers={"Cache-Control": "no-store"}))
     app.router.add_post("/texto", texto)
     app.router.add_post("/voz", voz)
     app.router.add_get("/audio/{id}", audio_)

@@ -7,23 +7,31 @@ navegador del móvil (en Android, el de Google) hasta la página de Nexo, que lo
 import base64
 import json
 import logging
+import os
 from pathlib import Path
 
 from cryptography.hazmat.primitives import serialization
 from py_vapid import Vapid01
 from pywebpush import WebPushException, webpush
 
-CONTACTO = "mailto:nexo@localhost.invalid"  # obligatorio en VAPID; genérico a propósito
+# Contacto obligatorio en VAPID. Apple rechaza (403 BadJwtToken) los dominios falsos como localhost.invalid, así que
+# va la web del programa; se puede cambiar con la variable de entorno NEXO_CONTACTO_PUSH (https://… o mailto:…).
+CONTACTO_POR_DEFECTO = "https://getnexocontrol.com"
+
+
+def contacto() -> str:
+    return os.environ.get("NEXO_CONTACTO_PUSH", "").strip() or CONTACTO_POR_DEFECTO
 
 
 def _vapid(ruta: Path) -> Vapid01:
+    """La clave privada va cifrada con la cuenta de Windows (las versiones viejas la tenían en claro: se cifra sola)."""
+    from . import secreto
     ruta = Path(ruta)
     if ruta.exists():
-        return Vapid01.from_file(str(ruta))
+        return Vapid01.from_pem(secreto.leer_texto(ruta).encode("ascii"))
     v = Vapid01()
     v.generate_keys()
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    v.save_key(str(ruta))
+    secreto.escribir_texto(ruta, v.private_pem().decode("ascii"))
     return v
 
 
@@ -68,8 +76,8 @@ def avisar(sus: Suscripciones, ruta_clave: Path, titulo: str, texto: str) -> int
     n = 0
     for s in sus.lista():
         try:
-            webpush(subscription_info=s, data=datos, vapid_private_key=str(ruta_clave),
-                    vapid_claims={"sub": CONTACTO}, ttl=3600)
+            webpush(subscription_info=s, data=datos, vapid_private_key=_vapid(ruta_clave),
+                    vapid_claims={"sub": contacto()}, ttl=3600)
             n += 1
         except WebPushException as e:
             codigo = getattr(getattr(e, "response", None), "status_code", None)

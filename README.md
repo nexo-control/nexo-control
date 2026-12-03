@@ -4,11 +4,10 @@
 code live while you're out. Plus a personal AI agent for your errands, and your PC on the TV. Free and open source.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-7FE7F2)](LICENSE) ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-06141B)
-![Languages](https://img.shields.io/badge/voice-EN%20%C2%B7%20ES%20%C2%B7%20PT-7FE7F2) ![Status: beta](https://img.shields.io/badge/status-beta-F2A93B)
+![Languages](https://img.shields.io/badge/voice-EN%20%C2%B7%20ES%20%C2%B7%20PT-7FE7F2) ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-7FE7F2)
 
-> **Beta (v0.9.0).** NexoControl works and we use it every day, but it is still changing: new features are on the way
-> and some things will move. If something breaks, [open an issue](https://github.com/nexo-control/nexo-control/issues)
-> or write to hola@getnexocontrol.com.
+**[Download the installer for Windows](https://getnexocontrol.com/descargar/InstalarNexoControl.exe)** (Windows 10 and 11).
+If something breaks, [open an issue](https://github.com/nexo-control/nexo-control/issues) or write to hola@getnexocontrol.com.
 
 ![NexoControl: your Windows PC, by voice, from anywhere](docs/img/banner.jpg)
 
@@ -31,9 +30,6 @@ NexoControl is a voice assistant for Windows that runs on your own computer and 
 open programs and files, search the web, read your Gmail, set timers, or drive any app with the mouse and keyboard.
 
 ![NexoControl on the PC: the core, live system data and a real conversation](docs/img/hud.png)
-
-> **Status: early preview.** It works every day on the developer's PC and the installer is tested on a clean copy.
-> Expect rough edges.
 
 ## What it does
 
@@ -65,7 +61,12 @@ open programs and files, search the web, read your Gmail, set timers, or drive a
 
 ## Install
 
-Download the code (or `git clone`), then right-click **instalar.ps1** > **Run with PowerShell**. It installs only what is
+**The easy way:** download [InstalarNexoControl.exe](https://getnexocontrol.com/descargar/InstalarNexoControl.exe) and
+open it. It talks you through every step in English, Spanish or Portuguese, checks what your PC already has, installs
+only what is missing and backs up your VS Code first, so you can go back if you change your mind. Windows may say the
+publisher is unknown: click **More info** and then **Run anyway**.
+
+**From the source:** download the code (or `git clone`), then right-click **instalar.ps1** > **Run with PowerShell**. It installs only what is
 missing (Python 3.12, ffmpeg, Claude Code), sets everything up inside the folder, downloads the speech model and adds a
 Start menu shortcut. Full guide, in English and Spanish: [docs/INSTALL.md](docs/INSTALL.md). Uninstall with
 **desinstalar.ps1**.

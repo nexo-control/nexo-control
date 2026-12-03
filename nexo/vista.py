@@ -120,8 +120,24 @@ def mirar(zona: tuple | None = None, carpeta: Path = CARPETA, calidad: int = 70)
     b = io.BytesIO()
     img.save(b, "JPEG", quality=calidad)
     ruta = guardar(b.getvalue(), info, carpeta)
+    from . import visor
+    visor.enviar(ruta, visor.titulo("claude_mira"))  # lo que mira Claude sale en el Visualizador del móvil
     return {"imagen": str(ruta), "ancho": info["ancho"], "alto": info["alto"],
             "nota": "Lee la imagen con Read; los números de clic son puntos de ESTA imagen."}
+
+
+def texto(carpeta: Path = CARPETA, conf: dict | None = None) -> dict:
+    """Como mirar(), pero devuelve el TEXTO de la pantalla con el punto de cada línea (leído en otro ordenador, gasta
+    mucho menos que leer la imagen). Los puntos sirven igual para «pantalla clic X Y». Si no hay lector configurado o
+    no responde, devuelve la imagen como mirar() para que nada deje de funcionar."""
+    from nexo import config, ocr_remoto
+    r = mirar(carpeta=carpeta)
+    leido = ocr_remoto.leer(Path(r["imagen"]).read_bytes(), conf if conf is not None else config.cargar())
+    if not leido:
+        return r
+    return {"texto": leido, "imagen": r["imagen"], "ancho": r["ancho"], "alto": r["alto"],
+            "nota": "Texto de la pantalla y su punto (@x,y en ESTA imagen; valen para «pantalla clic X Y»). "
+                    "Lee la imagen solo si necesitas ver algo sin letras (iconos, colores, fotos)."}
 
 
 def _clic_en(x: int, y: int, boton: str) -> None:
