@@ -94,8 +94,14 @@ def test_si_una_descarga_falla_se_sigue_con_las_demas(tmp_path, paquete):
 
 
 def test_el_paquete_real_no_lleva_nada_personal_ni_de_inversores():
+    import os
     import construir
-    z = construir.zip_cerebro()
+    if os.environ.get("NEXO_CEREBRO_ZIP"):  # GitHub Actions: se revisa el paquete bajado, el que va dentro del .exe
+        z = construir.cerebro_comprobado(Path(os.environ["NEXO_CEREBRO_ZIP"]))
+    elif not construir.SKILLS.is_dir():
+        pytest.skip("sin las habilidades del dueño ni paquete bajado")
+    else:
+        z = construir.zip_cerebro()
     with zipfile.ZipFile(z) as f:
         nombres = f.namelist()
         assert not any(n.startswith("skills/seed-") for n in nombres)

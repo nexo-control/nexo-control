@@ -3,7 +3,14 @@
     instalador\\.venv\\Scripts\\python instalador\\construir.py
 
 Antes graba los audios que falten (voces.py). La ventana no abre consola de Windows (--windowed).
+
+En GitHub Actions (NEXO_CI=1) no se graba nada ni se leen las habilidades del dueño: se usa el cerebro.zip que indique
+NEXO_CEREBRO_ZIP, que tiene que dar la huella guardada en instalador/cerebro.sha256 (si no, se para). Ese zip es el mismo
+que sale aquí al construir (fechas fijas, así la huella solo cambia si cambia el contenido) y se publica en
+https://getnexocontrol.com/descargar/cerebro/<huella>.zip.
 """
+import hashlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -38,6 +45,26 @@ CEREBRO = AQUI / "cerebro"
 SKILLS = Path.home() / ".claude" / "skills"
 TEXTO = (".md", ".json", ".txt", ".py", ".js", ".mjs", ".ts", ".sh", ".ps1", ".yaml", ".yml", ".html", ".css", ".csv", ".toml")
 NUNCA = {"__pycache__", ".git", "node_modules", ".venv"}
+HUELLA = AQUI / "cerebro.sha256"
+FECHA_FIJA = (2026, 1, 1, 0, 0, 0)
+
+
+def poner(z, nombre: str, datos: bytes) -> None:
+    """Mete un fichero en el zip con fecha y permisos fijos, para que el mismo contenido dé siempre el mismo zip."""
+    import zipfile
+    info = zipfile.ZipInfo(nombre, FECHA_FIJA)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = 0o644 << 16
+    z.writestr(info, datos)
+
+
+def cerebro_comprobado(zip_bajado: Path, huella: Path = HUELLA) -> Path:
+    """El cerebro.zip bajado en GitHub Actions, solo si da la huella guardada en el repositorio."""
+    esperada = huella.read_text(encoding="utf-8").split()[0]
+    real = hashlib.sha256(Path(zip_bajado).read_bytes()).hexdigest()
+    if real != esperada:
+        raise SystemExit(f"cerebro.zip no coincide con {huella.name}: {real} en vez de {esperada}")
+    return Path(zip_bajado)
 
 
 def zip_cerebro() -> Path:
@@ -54,9 +81,9 @@ def zip_cerebro() -> Path:
     destino.parent.mkdir(exist_ok=True)
     n = 0
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
-        z.write(CEREBRO / "catalogo.json", "catalogo.json")
+        poner(z, "catalogo.json", (CEREBRO / "catalogo.json").read_bytes())
         for idioma in ("es", "en", "pt"):
-            z.write(CEREBRO / f"normas.{idioma}.md", f"normas.{idioma}.md")
+            poner(z, f"normas.{idioma}.md", (CEREBRO / f"normas.{idioma}.md").read_bytes())
         for h in cat["habilidades"]:
             origen = h["origen"]
             if origen.startswith("descargar:"):
@@ -73,25 +100,28 @@ def zip_cerebro() -> Path:
                     texto = f.read_text(encoding="utf-8", errors="surrogateescape")
                     for r in rutas:
                         texto = texto.replace(r, "%USERPROFILE%")
-                    z.writestr(nombre, texto.encode("utf-8", errors="surrogateescape"))
+                    poner(z, nombre, texto.encode("utf-8", errors="surrogateescape"))
                 else:
-                    z.write(f, nombre)
+                    poner(z, nombre, f.read_bytes())
                 n += 1
             if origen.startswith("licencia:"):
                 lic = origen.split(":", 1)[1]
                 fuente = CEREBRO / lic[1:] if lic.startswith("@") else SKILLS / lic
                 if f"skills/{h['id']}/{Path(lic).name}" not in z.namelist():  # la que ya la trae en su carpeta
-                    z.write(fuente, f"skills/{h['id']}/{Path(lic).name}")
+                    poner(z, f"skills/{h['id']}/{Path(lic).name}", fuente.read_bytes())
+    HUELLA.write_text(hashlib.sha256(destino.read_bytes()).hexdigest() + "\n", encoding="utf-8")
     print(f"cerebro.zip: {len(cat['habilidades'])} habilidades, {n} ficheros, {destino.stat().st_size / 1e6:.1f} MB")
     return destino
 
 
 def main() -> int:
-    r = subprocess.run([sys.executable, str(AQUI / "voces.py")])
-    if r.returncode:
-        return r.returncode
+    en_ci = os.environ.get("NEXO_CI") == "1"
+    if not en_ci:
+        r = subprocess.run([sys.executable, str(AQUI / "voces.py")])
+        if r.returncode:
+            return r.returncode
     programa = zip_programa()
-    cerebro = zip_cerebro()
+    cerebro = cerebro_comprobado(Path(os.environ["NEXO_CEREBRO_ZIP"])) if en_ci else zip_cerebro()
     orden = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed",
              "--name", NOMBRE, "--icon", str(AQUI / "pagina" / "nexo.ico"),
              "--add-data", f"{AQUI / 'pagina'};pagina", "--add-data", f"{programa};.", "--add-data", f"{cerebro};.",
