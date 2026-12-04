@@ -130,3 +130,50 @@ def test_el_plan_lleva_cuota_de_alta_y_cuota_mensual(monkeypatch):
     assert plan["payment_preferences"]["setup_fee"] == {"value": "9", "currency_code": "EUR"}
     assert plan["billing_cycles"][0]["pricing_scheme"]["fixed_price"] == {"value": "9", "currency_code": "EUR"}
     assert plan["billing_cycles"][0]["frequency"]["interval_unit"] == "MONTH"
+
+
+def test_vale_cualquiera_de_los_planes_de_la_lista(monkeypatch):
+    _falso(monkeypatch, {"I-OFERTA1": {"status": "ACTIVE", "plan_id": "P-OFERTA"},
+                         "I-NORMAL1": {"status": "ACTIVE", "plan_id": "P-NORMAL"},
+                         "I-OTRO123": {"status": "ACTIVE", "plan_id": "P-OTRO"}})
+    p = paypal.PayPal("cliente", "secreto", plan="P-OFERTA, P-NORMAL", api="https://api-m.sandbox.paypal.com")
+    assert p.validar("I-OFERTA1", "") == "active"
+    assert p.validar("I-NORMAL1", "") == "active"
+    assert p.validar("I-OTRO123", "") == "expired"
+
+
+def _cancelada(dias, prueba, normales):
+    return {"status": "CANCELLED", "plan_id": "P-PLAN", "billing_info": {
+        "last_payment": {"time": _hace(dias)},
+        "cycle_executions": [{"tenure_type": "TRIAL", "cycles_completed": prueba},
+                             {"tenure_type": "REGULAR", "cycles_completed": normales}]}}
+
+
+def test_cancelada_en_la_oferta_conserva_los_tres_meses_pagados(monkeypatch):
+    _falso(monkeypatch, {"I-OFE0060": _cancelada(60, 1, 0), "I-OFE0100": _cancelada(100, 1, 0),
+                         "I-NOR0040": _cancelada(40, 1, 2)})
+    p = _pp()
+    assert p.validar("I-OFE0060", "") == "active"     # pagó 3 meses hace 60 días
+    assert p.validar("I-OFE0100", "") == "expired"    # ya pasaron los 3 meses
+    assert p.validar("I-NOR0040", "") == "expired"    # el último pago fue un mes normal
+
+
+def test_crear_plan_de_oferta(monkeypatch):
+    enviados = []
+
+    def abrir(req, timeout=None):
+        if req.full_url.endswith("/v1/oauth2/token"):
+            return Resp(json.dumps({"access_token": "t", "expires_in": 3600}).encode())
+        enviados.append(json.loads(req.data))
+        return Resp(json.dumps({"id": "P-NUEVO"}).encode())
+
+    monkeypatch.setattr(paypal.urllib.request, "urlopen", abrir)
+    assert _pp().crear_plan_oferta("PROD-1") == "P-NUEVO"
+    plan = enviados[0]
+    assert plan["product_id"] == "PROD-1" and "setup_fee" not in plan["payment_preferences"]
+    prueba, normal = plan["billing_cycles"]
+    assert prueba["tenure_type"] == "TRIAL" and prueba["total_cycles"] == 1
+    assert prueba["frequency"] == {"interval_unit": "MONTH", "interval_count": 3}
+    assert prueba["pricing_scheme"]["fixed_price"] == {"value": "20", "currency_code": "USD"}
+    assert normal["tenure_type"] == "REGULAR" and normal["total_cycles"] == 0 and normal["sequence"] == 2
+    assert normal["pricing_scheme"]["fixed_price"] == {"value": "5", "currency_code": "USD"}

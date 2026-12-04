@@ -46,7 +46,7 @@ def test_los_medios_que_usa_existen():
 def test_descarga_del_instalador_y_avisos_de_ia():
     for idioma in ("en", "es", "pt"):
         p = web_portada.pagina(idioma)
-        assert "https://getnexocontrol.com/descargar/InstalarNexoControl.exe" in p
+        assert "InstalarNexoControl.exe" not in p, idioma   # el instalador solo se da tras pagar (página Pro)
         assert p.count('class="nota-ia') >= 4, idioma   # el anuncio y los tres bloques de escenas hechas con IA
         assert "kie.ai" in p   # el avatar dice con qué servicio se hace y quién lo paga
 
@@ -63,7 +63,7 @@ def test_comprar_lleva_al_pago_y_nada_de_github_para_instalar():
         assert 'href="#install"' not in p.split('id="install"')[0].split("<main")[1].split('class="acciones"')[1][:300]
         assert "git clone" not in p and "instalar.ps1" not in p, idioma
         instalar = p.split('id="install"')[1].split("</section>")[0]
-        assert web_portada.EXE in instalar and "pro.html#pago" in instalar, idioma
+        assert "pro.html#pago" in instalar, idioma
 
 
 def test_claude_solo_en_requisitos_y_logos():
@@ -96,4 +96,53 @@ def test_pro_da_el_instalador_al_pagar():
         hecho = c.split('id="hecho"')[1].split("</div></div>")[0]
         assert "InstalarNexoControl.exe" in hecho, idioma
         assert "paso 3" not in c and "step 3" not in c and "passo 3" not in c
-        assert any("InstalarNexoControl.exe" in x for x in pagina_pro.TEXTO[idioma]["pasos"]), idioma
+        assert c.count("InstalarNexoControl.exe") == 1, idioma   # solo en lo que sale tras pagar
+
+
+def test_logos_de_ias_en_color_y_sellos_en_el_pie():
+    for f in ("claude", "gemini", "deepseek", "nvidia", "huggingface", "cloudflare"):
+        assert "#" in (RAIZ / "docs" / "img" / "ias" / f"{f}.svg").read_text(encoding="utf-8"), f   # con sus colores
+    for idioma in ("en", "es", "pt"):
+        pie = web_portada.pagina(idioma).split("<footer>")[1]
+        assert pie.count('class="sello"') == 4, idioma
+        for logo in ("paypal", "letsencrypt", "github"):
+            assert f"img/sellos/{logo}.svg" in pie, (idioma, logo)
+
+
+def test_pago_con_logos_originales_y_sellos():
+    import pagina_pro
+    for idioma, raiz in (("en", ""), ("es", "../"), ("pt", "../")):
+        c = pagina_pro.cuerpo(idioma, "cliente", "plan")
+        for logo in ("visa", "mastercard", "paypal"):
+            assert f'src="{raiz}img/pago/{logo}.svg"' in c, (idioma, logo)
+        assert c.count('class="sello"') == 4, idioma
+        assert "gratis" not in pagina_pro.TEXTO[idioma]["entrada"].lower() and "free" not in pagina_pro.TEXTO[idioma]["entrada"].lower()
+    for f in ("visa", "mastercard", "paypal"):
+        t = (RAIZ / "docs" / "img" / "pago" / f"{f}.svg").read_text(encoding="utf-8")
+        assert "<script" not in t and "#" in t, f
+
+
+OFERTA = {"en": "$20 for the first 3 months", "es": "20 $ los 3 primeros meses", "pt": "US$ 20 nos 3 primeiros meses"}
+VIEJO = {"en": ("$20 when you subscribe", "$20 to start", "$20 sign-up"), "es": ("20 $ al suscribirte", "20 $ al empezar", "20 $ del alta"),
+         "pt": ("US$ 20 ao assinar", "US$ 20 para começar", "US$ 20 da adesão")}
+
+
+def test_oferta_junto_a_cada_boton_de_comprar():
+    for idioma in ("en", "es", "pt"):
+        p = web_portada.pagina(idioma)
+        assert p.count('class="oferta"') >= 4, idioma
+        assert p.count("btn lleno destacado") >= 4, idioma
+        assert OFERTA[idioma] in p, idioma
+
+
+def test_el_precio_viejo_no_queda_en_ningun_sitio():
+    import pagina_faq, pagina_pro, paginas_legales
+    textos = [(RAIZ / "web" / "configurar.html").read_text(encoding="utf-8"),
+              (RAIZ / "herramientas" / "pagina_guia.py").read_text(encoding="utf-8"),
+              (RAIZ / "herramientas" / "paginas_legales.py").read_text(encoding="utf-8"),
+              (RAIZ / "herramientas" / "pagina_faq.py").read_text(encoding="utf-8")]
+    for idioma in ("en", "es", "pt"):
+        textos += [web_portada.pagina(idioma), pagina_pro.cuerpo(idioma, "c", "p")]
+        for viejo in VIEJO[idioma]:
+            assert not any(viejo in t for t in textos), (idioma, viejo)
+        assert OFERTA[idioma] in pagina_pro.cuerpo(idioma, "c", "p"), idioma

@@ -30,7 +30,8 @@ T = {
         "cta": "Buy now", "cta2": "Watch the video", "star": "Star it on GitHub",
         "h1": "Control VS Code from your phone, from anywhere.",
         "lead": "Give VS Code on your Windows PC a task by voice or text, then watch it code live from your phone while you're out. NexoControl also brings a personal AI agent for everything else, runs on your own computer and is open source.",
-        "proof": "Free to use at home. Pro, to reach it from anywhere: $20 to start, then $5 a month. Windows 10 and 11.",
+        "proof": "Cancel any time. Windows 10 and 11.",
+        "oferta_eti": "Offer", "oferta_txt": "$20 for the first 3 months, then $5 a month",
         "nota": ["Task sent from your phone", "VS Code is coding at home", "Done: dark mode added"],
         "nota_t": "Add dark mode to the website",
         "escenas_h": "What it does",
@@ -80,7 +81,8 @@ T = {
         "cta": "Comprar", "cta2": "Ver el vídeo", "star": "Dale una estrella en GitHub",
         "h1": "Controla VS Code desde el móvil, estés donde estés.",
         "lead": "Dale una tarea al VS Code de tu PC con la voz o escribiendo, y míralo programar en directo desde el móvil mientras estás fuera. NexoControl trae además un agente de IA para todo lo demás, funciona en tu propio ordenador y es de código abierto.",
-        "proof": "Gratis para usarlo en casa. Pro, para llegar desde cualquier sitio: 20 $ al empezar y 5 $ al mes. Windows 10 y 11.",
+        "proof": "Cancela cuando quieras. Windows 10 y 11.",
+        "oferta_eti": "Oferta", "oferta_txt": "20 $ los 3 primeros meses, después 5 $ al mes",
         "nota": ["Tarea enviada desde el móvil", "VS Code programa en casa", "Hecho: modo oscuro añadido"],
         "nota_t": "Añade el modo oscuro a la web",
         "escenas_h": "Qué hace",
@@ -130,7 +132,8 @@ T = {
         "cta": "Comprar", "cta2": "Ver o vídeo", "star": "Dê uma estrela no GitHub",
         "h1": "Controle o VS Code pelo celular, de qualquer lugar.",
         "lead": "Dê uma tarefa ao VS Code do seu PC pela voz ou digitando, e veja ele programar ao vivo pelo celular enquanto você está fora. O NexoControl ainda traz um agente de IA para todo o resto, funciona no seu próprio computador e é de código aberto.",
-        "proof": "Grátis para usar em casa. Pro, para acessar de qualquer lugar: US$ 20 para começar e US$ 5 por mês. Windows 10 e 11.",
+        "proof": "Cancele quando quiser. Windows 10 e 11.",
+        "oferta_eti": "Oferta", "oferta_txt": "US$ 20 nos 3 primeiros meses, depois US$ 5 por mês",
         "nota": ["Tarefa enviada do celular", "O VS Code programa em casa", "Pronto: modo escuro adicionado"],
         "nota_t": "Adicione o modo escuro ao site",
         "escenas_h": "O que faz",
@@ -243,11 +246,13 @@ NUEVO = {
         "ias_h": "It works with the AIs you already know.",
         "ias_p": "Nexo uses the best AI for each job: Claude to think and code, Gemini to read photos and screens, Groq to understand your voice instantly, and ChatGPT, Grok or DeepSeek when you want a second opinion. Many have a free plan, and the program helps you connect them.",
         "ias_nota": "The brands and logos belong to their owners. NexoControl is not affiliated with any of these companies.",
-        "inst_pasos": ["<b>Buy Pro</b> with PayPal or a card, or start with the free version.",
-                       "<b>Download the installer</b>, a single file for Windows.",
+        "inst_pasos": ["<b>Buy Pro</b> with PayPal or a Visa or Mastercard card: $20 for the first 3 months, then $5 a month.",
+                       "<b>Download the installer</b> right after paying: the button appears on the same page.",
                        "<b>Open it</b> and follow the steps. It installs whatever is missing, and the first time it asks for your language, name and city."],
         "inst_comprar": "Buy Pro", "inst_gratis": "Download the installer",
         "inst_codigo": "Are you a developer? The source code is on GitHub.",
+        "sellos": [("Payment protected", "by PayPal"), ("Encrypted website", "HTTPS · Let's Encrypt"),
+                   ("Open source", "MIT license on GitHub"), ("Cancel any time", "No lock-in, from PayPal")],
         "contacto_h": "Got a project?", "contacto_p": "Tell us about it. We'll get back to you soon.", "contacto_btn": "Write to us at",
     },
     "es": {
@@ -309,11 +314,13 @@ NUEVO = {
         "ias_h": "Se conecta con las IAs que ya conoces.",
         "ias_p": "Nexo usa para cada trabajo la IA que mejor lo hace: Claude para pensar y programar, Gemini para leer fotos y pantallas, Groq para entender tu voz al momento, y ChatGPT, Grok o DeepSeek cuando quieres otra opinión. Muchas tienen plan gratis, y el programa te ayuda a conectarlas.",
         "ias_nota": "Las marcas y los logos son de sus dueños. NexoControl no está afiliado a ninguna de estas empresas.",
-        "inst_pasos": ["<b>Compra Pro</b> con PayPal o con tarjeta, o empieza con la versión gratis.",
-                       "<b>Descarga el instalador</b>, un único archivo para Windows.",
+        "inst_pasos": ["<b>Compra Pro</b> con PayPal o con tarjeta Visa o Mastercard: 20 $ los 3 primeros meses y después 5 $ al mes.",
+                       "<b>Descarga el instalador</b> nada más pagar: el botón sale en la misma página.",
                        "<b>Ábrelo</b> y sigue los pasos. Instala lo que falte y, la primera vez, te pide el idioma, tu nombre y tu ciudad."],
         "inst_comprar": "Comprar Pro", "inst_gratis": "Descargar el instalador",
         "inst_codigo": "¿Eres programador? El código está en GitHub.",
+        "sellos": [("Pago protegido", "por PayPal"), ("Web cifrada", "HTTPS · Let's Encrypt"),
+                   ("Código abierto", "Licencia MIT en GitHub"), ("Cancela cuando quieras", "Sin permanencia, desde PayPal")],
         "contacto_h": "¿Tienes un proyecto?", "contacto_p": "Cuéntanoslo. Te respondemos pronto.", "contacto_btn": "Escríbenos a",
     },
     "pt": {
@@ -375,11 +382,13 @@ NUEVO = {
         "ias_h": "Conecta com as IAs que você já conhece.",
         "ias_p": "O Nexo usa para cada trabalho a IA que faz melhor: Claude para pensar e programar, Gemini para ler fotos e telas, Groq para entender a sua voz na hora, e ChatGPT, Grok ou DeepSeek quando você quer outra opinião. Muitas têm plano grátis, e o programa ajuda você a conectar.",
         "ias_nota": "As marcas e os logos pertencem aos seus donos. O NexoControl não é afiliado a nenhuma dessas empresas.",
-        "inst_pasos": ["<b>Compre o Pro</b> com PayPal ou cartão, ou comece com a versão grátis.",
-                       "<b>Baixe o instalador</b>, um único arquivo para Windows.",
+        "inst_pasos": ["<b>Compre o Pro</b> com PayPal ou cartão Visa ou Mastercard: US$ 20 nos 3 primeiros meses e depois US$ 5 por mês.",
+                       "<b>Baixe o instalador</b> logo depois de pagar: o botão aparece na mesma página.",
                        "<b>Abra</b> e siga os passos. Ele instala o que faltar e, na primeira vez, pede o idioma, seu nome e sua cidade."],
         "inst_comprar": "Comprar o Pro", "inst_gratis": "Baixar o instalador",
         "inst_codigo": "Você é programador? O código está no GitHub.",
+        "sellos": [("Pagamento protegido", "pelo PayPal"), ("Site criptografado", "HTTPS · Let's Encrypt"),
+                   ("Código aberto", "Licença MIT no GitHub"), ("Cancele quando quiser", "Sem fidelidade, pelo PayPal")],
         "contacto_h": "Tem um projeto?", "contacto_p": "Conte para a gente. Respondemos logo.", "contacto_btn": "Escreva para",
     },
 }
@@ -597,6 +606,13 @@ h3.sub { font-size: clamp(26px, 2.6vw, 36px); margin: 0 0 28px; }
 #seguridad .foto { justify-self: center; width: min(100%, 380px); }
 #seguridad .foto img { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85); }
 #contacto { min-height: auto; padding-bottom: 40px; }
+.oferta { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 5px 14px 5px 5px; border-radius: 999px;
+  background: rgba(245, 180, 74, .1); border: 1px solid rgba(245, 180, 74, .45); color: #fff; font-size: 15px; line-height: 1.3; }
+.oferta span { flex: none; background: var(--ambar); color: var(--abisal); font-weight: 700; border-radius: 999px; padding: 3px 11px;
+  font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+.btn.destacado { min-height: 54px; padding: 14px 30px; font-size: 17px;
+  box-shadow: 0 0 0 4px rgba(127, 231, 242, .14), 0 18px 40px -16px rgba(127, 231, 242, .85); }
+.btn.destacado:hover { box-shadow: 0 0 0 5px rgba(127, 231, 242, .2), 0 22px 46px -16px rgba(127, 231, 242, .95); }
 ul.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 ul.logos li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 128px; padding: 20px 10px;
   border: 1px solid var(--borde); border-radius: 18px; background: rgba(15, 42, 54, .45); color: var(--niebla); font-size: 15px; text-align: center;
@@ -699,6 +715,28 @@ def svg_logo(ruta: Path) -> str:
     return t.replace("<svg", '<svg aria-hidden="true" focusable="false"', 1).strip()
 
 
+CHECK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E6B76"/>'
+         '<path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+CSS_SELLOS = """
+.sellos { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0 0 28px; list-style: none; }
+.sello { display: flex; align-items: center; gap: 12px; background: #F4FAFB; color: #0D2530; border-radius: 14px; padding: 10px 16px 10px 14px;
+  min-height: 58px; box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .8); line-height: 1.25; }
+.sello img, .sello svg { height: 28px; width: auto; flex: none; display: block; }
+.sello b { display: block; font-size: 14px; color: #06141B; font-weight: 600; }
+.sello small { display: block; font-size: 12.5px; color: #3B5A66; }
+"""
+
+
+def sellos(idioma: str, raiz: str) -> str:
+    """Los sellos del pie: solo cosas ciertas (cobra PayPal, la web va por HTTPS de Let's Encrypt, el código es MIT)."""
+    t = T[idioma]
+    logos = [f'<img src="{raiz}img/sellos/paypal.svg" alt="PayPal" width="74" height="20" style="height:20px">',
+             f'<img src="{raiz}img/sellos/letsencrypt.svg" alt="Let\'s Encrypt" width="28" height="28">',
+             f'<img src="{raiz}img/sellos/github.svg" alt="GitHub" width="28" height="28">', CHECK]
+    return '<ul class="sellos">' + "".join(f'<li class="sello">{l}<span><b>{e(a)}</b><small>{e(b)}</small></span></li>'
+                                           for l, (a, b) in zip(logos, t["sellos"])) + "</ul>"
+
+
 def _clips(nombres: list, m: str) -> str:
     return "".join(f'<div class="clip"><video data-bucle muted loop playsinline preload="none" poster="{m}{n}-480.webp" aria-hidden="true">'
                    f'<source src="{m}{n}.webm" type="video/webm"><source src="{m}{n}.mp4" type="video/mp4"></video></div>' for n in nombres)
@@ -714,6 +752,7 @@ def _foto(n: str, m: str, alt: str, tam: str) -> str:
 def secciones_nuevas(idioma: str, raiz: str) -> dict:
     """Las secciones añadidas en dic-2026, ya en HTML, para intercalarlas entre las de siempre."""
     t, m = T[idioma], f"{raiz}media/"
+    oferta = f'<p class="oferta"><span>{e(t["oferta_eti"])}</span>{e(t["oferta_txt"])}</p>'
     x = {}
     for clave, h, clips in (("remoto", "h-re", CLIPS_REMOTO), ("crea", "h-cr", CLIPS_CREA), ("perdido", "h-pe", CLIPS_PERDIDO)):
         x[clave] = f"""  <section class="bloque" id="{clave}" aria-labelledby="{h}">
@@ -777,7 +816,7 @@ def secciones_nuevas(idioma: str, raiz: str) -> dict:
       <div>
         <h2 id="h-em">{e(t["empezar_h"])}</h2>
         <p class="intro">{e(t["empezar_p"])}</p>
-        <div class="acciones"><a class="btn lleno" href="{EXE}">{e(t["descargar"])}</a><a class="btn" href="pro.html">{e(t["ver_pro"])}</a></div>
+        {oferta}<div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="pro.html">{e(t["ver_pro"])}</a></div>
         <p class="prueba">{e(t["empezar_req"])}</p>
         <p class="prueba">{e(t["empezar_aviso"])}</p>
       </div>
@@ -846,6 +885,7 @@ def pagina(idioma: str) -> str:
     legal = "".join(f'<a href="{a}">{e(b)}</a>' for a, b in t["legal"])
     anuncio = VIDEO_ANUNCIO[idioma]
     x = secciones_nuevas(idioma, raiz)
+    oferta = f'<p class="oferta"><span>{e(t["oferta_eti"])}</span>{e(t["oferta_txt"])}</p>'
     return f"""<!doctype html>
 <html lang="{LANG[idioma]}" data-type="software">
 <head>
@@ -865,7 +905,7 @@ def pagina(idioma: str) -> str:
 <link rel="preload" href="{raiz}fuentes/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{raiz}fuentes/geist.css">
 <link rel="stylesheet" href="{raiz}fuentes/fuentes.css">
-<style>{CSS}</style>
+<style>{CSS}{CSS_SELLOS}</style>
 </head>
 <body>
 <a class="salto" href="#contenido">{e(t["skip"])}</a>
@@ -886,7 +926,7 @@ def pagina(idioma: str) -> str:
       <div data-entra>
         <h1 id="h1">{e(t["h1"])}</h1>
         <p class="lead">{e(t["lead"])}</p>
-        <div class="acciones"><a class="btn lleno" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
+        {oferta}<div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
         <p class="prueba">{e(t["proof"])}</p>
       </div>
       <div class="arte" role="img" aria-label="{e(t["vs_alt"])}">
@@ -957,7 +997,7 @@ def pagina(idioma: str) -> str:
       <div>
         <p>{e(t["inst_p"])}</p>
         <ol class="pasos">{"".join(f"<li>{x}</li>" for x in t["inst_pasos"])}</ol>
-        <div class="acciones"><a class="btn lleno" href="pro.html#pago">{e(t["inst_comprar"])}</a><a class="btn" href="{EXE}">{e(t["inst_gratis"])}</a></div>
+        {oferta}<div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["inst_comprar"])}</a><a class="btn" href="pro.html">{e(t["ver_pro"])}</a></div>
         <p class="prueba">{e(t["empezar_aviso"])}</p>
         <p class="prueba"><a href="{REPO}" rel="noopener">{e(t["inst_codigo"])}</a></p>
     </div>
@@ -975,7 +1015,7 @@ def pagina(idioma: str) -> str:
     <div class="wrap">
       <h2 id="h-ci">{e(t["close_h"])}</h2>
       <p>{e(t["close_p"])}</p>
-      <div class="acciones"><a class="btn lleno" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="{EXE}">{e(t["inst_gratis"])}</a></div>
+      {oferta}<div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
     </div>
   </section>
 </main>
@@ -992,6 +1032,7 @@ def pagina(idioma: str) -> str:
       <a class="contacto" href="mailto:{CORREO}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{CORREO}</span></a>
     </div>
   </div>
+  <div class="wrap">{sellos(idioma, raiz)}</div>
   <div class="wrap pie-abajo">
     <span>{e(t["pie"])}</span>
     <nav aria-label="Legal">{legal}</nav>

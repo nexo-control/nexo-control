@@ -4,7 +4,7 @@ La clave de licencia es el número de la suscripción de PayPal (empieza por «I
 sale en su recibo. El servidor pregunta a PayPal si sigue activa. Si el cliente la cancela, conserva el servicio hasta
 que acaba el mes que ya pagó.
 
-Variables: PAYPAL_CLIENT_ID, PAYPAL_SECRET (la app de developer.paypal.com), PAYPAL_PLAN (P-…, el plan de 20 $ de alta y 5 $/mes)
+Variables: PAYPAL_CLIENT_ID, PAYPAL_SECRET (la app de developer.paypal.com), PAYPAL_PLAN (P-…; varios separados por comas: la oferta de 20 $ los 3 primeros meses y el de 20 $ de alta y 5 $/mes)
 y PAYPAL_API (https://api-m.sandbox.paypal.com para pruebas; por defecto la real).
 
     python -m pro.paypal crear-plan      (una vez: crea el producto y el plan mensual y dice su número)
@@ -24,6 +24,7 @@ from .licencias import ClaveNoValida
 API = "https://api-m.paypal.com"
 SUSCRIPCION = re.compile(r"^I-[A-Z0-9]{6,20}$")
 DIAS_PAGADOS = 31  # tras cancelar, el mes que ya pagó
+DIAS_OFERTA = 93   # tras cancelar en la oferta (3 meses pagados de una vez)
 
 
 class PayPal:
@@ -32,6 +33,8 @@ class PayPal:
         self.cliente = cliente if cliente is not None else os.environ.get("PAYPAL_CLIENT_ID", "")
         self.secreto = secreto if secreto is not None else os.environ.get("PAYPAL_SECRET", "")
         self.plan = plan if plan is not None else os.environ.get("PAYPAL_PLAN", "")
+        # PAYPAL_PLAN puede llevar varios planes separados por comas (p. ej. la oferta y el normal): valen todos
+        self.planes = {p.strip() for p in self.plan.split(",") if p.strip()}
         if not (self.cliente and self.secreto):
             raise RuntimeError("Faltan PAYPAL_CLIENT_ID y PAYPAL_SECRET")
         self.api = (api or os.environ.get("PAYPAL_API") or API).rstrip("/")
@@ -73,7 +76,7 @@ class PayPal:
             raise OSError(f"PayPal no contesta ({e.code})") from None
 
     def _estado(self, s: dict | None) -> str:
-        if not s or (self.plan and s.get("plan_id") != self.plan):
+        if not s or (self.planes and s.get("plan_id") not in self.planes):
             return "expired"
         if s.get("status") == "ACTIVE":
             return "active"
@@ -83,7 +86,10 @@ class PayPal:
                 cuando = datetime.fromisoformat(pago.replace("Z", "+00:00"))
             except ValueError:
                 return "expired"
-            if datetime.now(timezone.utc) - cuando < timedelta(days=DIAS_PAGADOS):
+            ciclos = (s.get("billing_info") or {}).get("cycle_executions") or []
+            hechos = {c.get("tenure_type"): c.get("cycles_completed", 0) for c in ciclos}
+            dias = DIAS_OFERTA if hechos.get("TRIAL") and not hechos.get("REGULAR") else DIAS_PAGADOS
+            if datetime.now(timezone.utc) - cuando < timedelta(days=dias):
                 return "active"
         return "expired"
 
@@ -111,8 +117,23 @@ class PayPal:
                                         "setup_fee_failure_action": "CANCEL"} if alta else {})}})
         return plan["id"]
 
+    def crear_plan_oferta(self, producto: str, oferta: str = "20", meses: int = 3, precio: str = "5",
+                          moneda: str = "USD") -> str:
+        """Plan con oferta de entrada: «oferta» por los primeros «meses» (un solo cobro) y después «precio» al mes."""
+        plan = self._pedir("POST", "/v1/billing/plans", {
+            "product_id": producto, "name": f"NexoControl Pro ({oferta} {moneda} first {meses} months)", "status": "ACTIVE",
+            "billing_cycles": [
+                {"frequency": {"interval_unit": "MONTH", "interval_count": meses}, "tenure_type": "TRIAL", "sequence": 1,
+                 "total_cycles": 1, "pricing_scheme": {"fixed_price": {"value": oferta, "currency_code": moneda}}},
+                {"frequency": {"interval_unit": "MONTH", "interval_count": 1}, "tenure_type": "REGULAR", "sequence": 2,
+                 "total_cycles": 0, "pricing_scheme": {"fixed_price": {"value": precio, "currency_code": moneda}}}],
+            "payment_preferences": {"auto_bill_outstanding": True, "payment_failure_threshold": 1}})
+        return plan["id"]
+
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["crear-oferta"]:  # crear-oferta PROD-… → plan de 20 $ los 3 primeros meses y 5 $/mes
+        print(PayPal().crear_plan_oferta(sys.argv[2]))
     if sys.argv[1:2] == ["crear-plan"]:  # crear-plan [cuota de alta]
         print(PayPal().crear_plan(alta=sys.argv[2] if len(sys.argv) > 2 else None))
     else:

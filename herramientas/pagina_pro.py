@@ -15,26 +15,27 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paginas_legales as pl  # noqa: E402
 
-PRECIO = {"en": "$20 to start, then $5 a month", "es": "20 $ al empezar y 5 $ al mes", "pt": "US$ 20 para começar e US$ 5 por mês"}
-DETALLE = {"en": "One payment of $20 when you subscribe, then $5 every month. Cancel any time.",
-           "es": "Un pago de 20 $ al suscribirte y después 5 $ cada mes. Cancela cuando quieras.",
-           "pt": "Um pagamento de US$ 20 ao assinar e depois US$ 5 por mês. Cancele quando quiser."}
+OFERTA = {"en": "Offer", "es": "Oferta", "pt": "Oferta"}
+PRECIO = {"en": "$20 for the first 3 months", "es": "20 $ los 3 primeros meses", "pt": "US$ 20 nos 3 primeiros meses"}
+DETALLE = {"en": "One payment of $20 covers your first 3 months. After that, $5 a month. Cancel any time.",
+           "es": "Un solo pago de 20 $ cubre tus 3 primeros meses. Después, 5 $ al mes. Cancela cuando quieras.",
+           "pt": "Um único pagamento de US$ 20 cobre os seus 3 primeiros meses. Depois, US$ 5 por mês. Cancele quando quiser."}
 
 TEXTO = {
     "en": {
         "titulo": "NexoControl Pro", "desc": "Use NexoControl from your phone, anywhere, with no server to set up.",
-        "entrada": "NexoControl is free and stays free. Pro adds one thing that is hard to do yourself: reaching your PC "
-                   "from your phone when you are away from home, through our server, with nothing to set up.",
+        "entrada": "With NexoControl Pro you get the program and you reach your PC from your phone when you are away "
+                   "from home, through our server, with nothing to set up.",
         "incluye": "What you get",
         "lista": ["Your own private address to open your PC from your phone, from anywhere, with HTTPS.",
                   "No router, ports or server to configure: paste your key and you are done.",
                   "Up to 3 computers per subscription.",
                   "Email help at hola@getnexocontrol.com."],
         "como": "How it works",
-        "pasos": ["Subscribe with PayPal below: $20 now, then $5 a month.",
+        "pasos": ["Subscribe with PayPal below: $20 now for the first 3 months, then $5 a month.",
                   "PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also "
                   "appears in your PayPal receipt.",
-                  "<a href=\"https://getnexocontrol.com/descargar/InstalarNexoControl.exe\">Download the installer</a>, open it and follow the steps.",
+                  "Download the installer with the button that appears once you have paid, open it and follow the steps.",
                   "On your PC, open NexoControl, go to the Services tab and paste the key in the License box. "
                   "Press Activate, then close NexoControl and open it again."],
         "boton": "Subscribe", "pronto": "Subscriptions open very soon. Write to hola@getnexocontrol.com and we will "
@@ -49,18 +50,18 @@ TEXTO = {
     },
     "es": {
         "titulo": "NexoControl Pro", "desc": "Usa NexoControl desde el móvil, estés donde estés, sin montar ningún servidor.",
-        "entrada": "NexoControl es gratis y lo seguirá siendo. Pro añade una cosa que cuesta hacer por tu cuenta: llegar a "
-                   "tu PC desde el móvil cuando estás fuera de casa, a través de nuestro servidor y sin configurar nada.",
+        "entrada": "Con NexoControl Pro te llevas el programa y llegas a tu PC desde el móvil cuando estás fuera de casa, "
+                   "a través de nuestro servidor y sin configurar nada.",
         "incluye": "Qué incluye",
         "lista": ["Tu propia dirección privada para abrir tu PC desde el móvil, desde cualquier sitio, con HTTPS.",
                   "Sin tocar el router, los puertos ni ningún servidor: pegas tu clave y listo.",
                   "Hasta 3 ordenadores por suscripción.",
                   "Ayuda por correo en hola@getnexocontrol.com."],
         "como": "Cómo funciona",
-        "pasos": ["Suscríbete con PayPal aquí abajo: 20 $ ahora y después 5 $ al mes.",
+        "pasos": ["Suscríbete con PayPal aquí abajo: 20 $ ahora por los 3 primeros meses y después 5 $ al mes.",
                   "PayPal te da un número de suscripción que empieza por <code>I-</code>. Esa es tu clave. También sale "
                   "en el recibo de PayPal.",
-                  "<a href=\"https://getnexocontrol.com/descargar/InstalarNexoControl.exe\">Descarga el instalador</a>, ábrelo y sigue los pasos.",
+                  "Descarga el instalador con el botón que sale nada más pagar, ábrelo y sigue los pasos.",
                   "En tu PC, abre NexoControl, ve a la pestaña Servicios y pega la clave en el recuadro Licencia. "
                   "Pulsa Activar y después cierra NexoControl y vuelve a abrirlo."],
         "boton": "Suscribirme", "pronto": "Las suscripciones se abren muy pronto. Escríbenos a hola@getnexocontrol.com y "
@@ -75,18 +76,18 @@ TEXTO = {
     },
     "pt": {
         "titulo": "NexoControl Pro", "desc": "Use o NexoControl pelo celular, de qualquer lugar, sem montar servidor.",
-        "entrada": "O NexoControl é grátis e vai continuar grátis. O Pro acrescenta uma coisa difícil de fazer sozinho: "
-                   "acessar o seu PC pelo celular quando você está fora de casa, pelo nosso servidor, sem configurar nada.",
+        "entrada": "Com o NexoControl Pro você leva o programa e acessa o seu PC pelo celular quando está fora de casa, "
+                   "pelo nosso servidor, sem configurar nada.",
         "incluye": "O que inclui",
         "lista": ["O seu próprio endereço privado para abrir o PC pelo celular, de qualquer lugar, com HTTPS.",
                   "Sem mexer no roteador, nas portas nem em servidor: cole a sua chave e pronto.",
                   "Até 3 computadores por assinatura.",
                   "Ajuda por e-mail em hola@getnexocontrol.com."],
         "como": "Como funciona",
-        "pasos": ["Assine com o PayPal aqui embaixo: US$ 20 agora e depois US$ 5 por mês.",
+        "pasos": ["Assine com o PayPal aqui embaixo: US$ 20 agora pelos 3 primeiros meses e depois US$ 5 por mês.",
                   "O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele "
                   "também aparece no recibo do PayPal.",
-                  "<a href=\"https://getnexocontrol.com/descargar/InstalarNexoControl.exe\">Baixe o instalador</a>, abra e siga os passos.",
+                  "Baixe o instalador pelo botão que aparece assim que você paga, abra e siga os passos.",
                   "No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. "
                   "Toque em Ativar e depois feche o NexoControl e abra de novo."],
         "boton": "Assinar", "pronto": "As assinaturas abrem muito em breve. Escreva para hola@getnexocontrol.com e "
@@ -102,16 +103,23 @@ TEXTO = {
 }
 
 CSS_EXTRA = """
-  .precio { font-family: "Montserrat", sans-serif; font-size: 34px; color: var(--hielo); margin: 6px 0 22px; }
+  .oferta-pro { margin: 26px 0 0; }
+  .oferta-pro span { display: inline-block; background: var(--ambar); color: var(--abisal); font-weight: 700; border-radius: 999px;
+    padding: 4px 12px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .precio { font-family: "Montserrat", sans-serif; font-size: clamp(30px, 4vw, 42px); color: var(--hielo); margin: 8px 0 10px; }
   ol { padding-left: 22px; } ol li { margin-bottom: 12px; }
-  .pago { background: var(--hondo); border: 1px solid var(--borde); border-radius: 14px; padding: 22px; margin: 34px 0; max-width: 420px; }
+  .pago { background: var(--hondo); border: 1px solid rgba(127, 231, 242, .45); border-radius: 16px; padding: 24px; margin: 34px 0; max-width: 440px;
+    box-shadow: 0 0 0 4px rgba(127, 231, 242, .08), 0 24px 50px -24px rgba(127, 231, 242, .5); }
   .pago p.aviso { margin: 0; color: var(--niebla); }
   .clave { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
   .clave code { font-size: 20px; padding: 6px 10px; color: #fff; }
   .clave button { font: inherit; font-size: 15px; background: var(--hielo); color: var(--abisal); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   .clave button:active { transform: scale(.97); }
-  .tarjetas { display: flex; gap: 18px; align-items: center; margin: 0 0 8px; color: #fff; }
-  .tarjetas svg { width: 42px; height: 42px; fill: currentColor; display: block; }
+  .tarjetas { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
+  .tarjetas span { display: flex; align-items: center; justify-content: center; height: 46px; min-width: 76px; padding: 0 14px;
+    background: #fff; border-radius: 10px; box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .9); }
+  .tarjetas img { display: block; width: auto; }
+  .sellos { margin-top: 40px; }
   .paga-con { margin: 0 0 18px; color: var(--niebla); font-size: 15px; }
   a.bajar { display: inline-block; margin-top: 6px; padding: 10px 20px; border-radius: 999px; background: var(--hielo); color: var(--abisal); font-weight: 600; text-decoration: none; }
   .clave button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
@@ -127,21 +135,21 @@ def ajustes() -> tuple[str, str]:
             os.environ.get("PAYPAL_PLAN") or cfg.get("paypal_plan", ""))
 
 
-def tarjetas(t: dict) -> str:
-    """Logos de cómo se puede pagar (lo que acepta el botón de PayPal), en línea para que tomen el color del texto."""
-    import web_portada
-    carpeta = pl.DOCS / "img" / "pago"
-    logos = "".join(f'<span title="{n}">{web_portada.svg_logo(carpeta / (f + ".svg"))}</span>'
-                    for f, n in (("visa", "Visa"), ("mastercard", "Mastercard"), ("paypal", "PayPal")))
-    return f'<p class="tarjetas" aria-label="{escape(t["paga_con"])}">{logos}</p><p class="paga-con">{t["paga_con"]}</p>'
+def tarjetas(t: dict, raiz: str) -> str:
+    """Logos originales (en color) de cómo se puede pagar: lo que acepta el botón de PayPal."""
+    logos = "".join(f'<span><img src="{raiz}img/pago/{f}.svg" alt="{n}" height="{h}" style="height:{h}px"></span>'
+                    for f, n, h in (("visa", "Visa", 20), ("mastercard", "Mastercard", 30), ("paypal", "PayPal", 22)))
+    return f'<p class="tarjetas">{logos}</p><p class="paga-con">{t["paga_con"]}</p>'
 
 
 def cuerpo(idioma: str, cliente: str, plan: str) -> str:
+    import web_portada
     t = TEXTO[idioma]
+    raiz = "" if idioma == "en" else "../"
     lista = "".join(f"<li>{x}</li>" for x in t["lista"])
     pasos = "".join(f"<li>{x}</li>" for x in t["pasos"])
     if cliente and plan:
-        pago = f"""<div class="pago" id="pago">{tarjetas(t)}<div id="boton-paypal"></div>
+        pago = f"""<div class="pago" id="pago">{tarjetas(t, raiz)}<div id="boton-paypal"></div>
 <div id="hecho" hidden><p>{t["gracias"]}</p><div class="clave"><code id="clave"></code>
 <button type="button" id="copiar">{t["copiar"]}</button></div><p>{t["tras"]}</p>
 <p><a class="bajar" href="https://getnexocontrol.com/descargar/InstalarNexoControl.exe">{t["bajar"]}</a></p></div></div>
@@ -164,6 +172,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {{
         pago = f'<div class="pago" id="pago"><p class="aviso">{t["pronto"]}</p></div>'
     return f"""
 <p class="entrada">{t["entrada"]}</p>
+<p class="oferta-pro"><span>{OFERTA[idioma]}</span></p>
 <p class="precio">{PRECIO[idioma]}</p>
 <p>{DETALLE[idioma]}</p>
 <h2>{t["incluye"]}</h2>
@@ -173,12 +182,15 @@ document.getElementById("copiar").addEventListener("click", (e) => {{
 <ol>{pasos}</ol>
 <h2>{t["cancelar"]}</h2>
 <p>{t["cancelar_txt"]}</p>
+{web_portada.sellos(idioma, raiz)}
 """
 
 
 def main() -> None:
     cliente, plan = ajustes()
-    pl.CSS = pl.CSS + CSS_EXTRA if CSS_EXTRA not in pl.CSS else pl.CSS
+    import web_portada
+    extra = CSS_EXTRA + web_portada.CSS_SELLOS
+    pl.CSS = pl.CSS + extra if extra not in pl.CSS else pl.CSS
     for idioma in ("en", "es", "pt"):
         t = TEXTO[idioma]
         pl.PAGINAS["pro"] = {idioma: (t["titulo"], t["desc"], cuerpo(idioma, cliente, plan))}

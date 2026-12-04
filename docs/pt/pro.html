@@ -67,19 +67,33 @@
   footer nav a { color: var(--niebla); }
   footer nav a[aria-current] { color: #fff; text-decoration: none; }
 
-  .precio { font-family: "Montserrat", sans-serif; font-size: 34px; color: var(--hielo); margin: 6px 0 22px; }
+  .oferta-pro { margin: 26px 0 0; }
+  .oferta-pro span { display: inline-block; background: var(--ambar); color: var(--abisal); font-weight: 700; border-radius: 999px;
+    padding: 4px 12px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .precio { font-family: "Montserrat", sans-serif; font-size: clamp(30px, 4vw, 42px); color: var(--hielo); margin: 8px 0 10px; }
   ol { padding-left: 22px; } ol li { margin-bottom: 12px; }
-  .pago { background: var(--hondo); border: 1px solid var(--borde); border-radius: 14px; padding: 22px; margin: 34px 0; max-width: 420px; }
+  .pago { background: var(--hondo); border: 1px solid rgba(127, 231, 242, .45); border-radius: 16px; padding: 24px; margin: 34px 0; max-width: 440px;
+    box-shadow: 0 0 0 4px rgba(127, 231, 242, .08), 0 24px 50px -24px rgba(127, 231, 242, .5); }
   .pago p.aviso { margin: 0; color: var(--niebla); }
   .clave { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
   .clave code { font-size: 20px; padding: 6px 10px; color: #fff; }
   .clave button { font: inherit; font-size: 15px; background: var(--hielo); color: var(--abisal); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   .clave button:active { transform: scale(.97); }
-  .tarjetas { display: flex; gap: 18px; align-items: center; margin: 0 0 8px; color: #fff; }
-  .tarjetas svg { width: 42px; height: 42px; fill: currentColor; display: block; }
+  .tarjetas { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
+  .tarjetas span { display: flex; align-items: center; justify-content: center; height: 46px; min-width: 76px; padding: 0 14px;
+    background: #fff; border-radius: 10px; box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .9); }
+  .tarjetas img { display: block; width: auto; }
+  .sellos { margin-top: 40px; }
   .paga-con { margin: 0 0 18px; color: var(--niebla); font-size: 15px; }
   a.bajar { display: inline-block; margin-top: 6px; padding: 10px 20px; border-radius: 999px; background: var(--hielo); color: var(--abisal); font-weight: 600; text-decoration: none; }
   .clave button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+
+.sellos { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0 0 28px; list-style: none; }
+.sello { display: flex; align-items: center; gap: 12px; background: #F4FAFB; color: #0D2530; border-radius: 14px; padding: 10px 16px 10px 14px;
+  min-height: 58px; box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .8); line-height: 1.25; }
+.sello img, .sello svg { height: 28px; width: auto; flex: none; display: block; }
+.sello b { display: block; font-size: 14px; color: #06141B; font-weight: 600; }
+.sello small { display: block; font-size: 12.5px; color: #3B5A66; }
 </style>
 </head>
 <body>
@@ -91,12 +105,13 @@
   <main>
     <article>
       <h1>NexoControl Pro</h1>
-<p class="entrada">O NexoControl é grátis e vai continuar grátis. O Pro acrescenta uma coisa difícil de fazer sozinho: acessar o seu PC pelo celular quando você está fora de casa, pelo nosso servidor, sem configurar nada.</p>
-<p class="precio">US$ 20 para começar e US$ 5 por mês</p>
-<p>Um pagamento de US$ 20 ao assinar e depois US$ 5 por mês. Cancele quando quiser.</p>
+<p class="entrada">Com o NexoControl Pro você leva o programa e acessa o seu PC pelo celular quando está fora de casa, pelo nosso servidor, sem configurar nada.</p>
+<p class="oferta-pro"><span>Oferta</span></p>
+<p class="precio">US$ 20 nos 3 primeiros meses</p>
+<p>Um único pagamento de US$ 20 cobre os seus 3 primeiros meses. Depois, US$ 5 por mês. Cancele quando quiser.</p>
 <h2>O que inclui</h2>
 <ul><li>O seu próprio endereço privado para abrir o PC pelo celular, de qualquer lugar, com HTTPS.</li><li>Sem mexer no roteador, nas portas nem em servidor: cole a sua chave e pronto.</li><li>Até 3 computadores por assinatura.</li><li>Ajuda por e-mail em hola@getnexocontrol.com.</li></ul>
-<div class="pago" id="pago"><p class="tarjetas" aria-label="Pague com cartão Visa ou Mastercard, ou com a sua conta PayPal."><span title="Visa"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></span><span title="Mastercard"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.343 18.031c.058.049.12.098.181.146-1.177.783-2.59 1.238-4.107 1.238C3.32 19.416 0 16.096 0 12c0-4.095 3.32-7.416 7.416-7.416 1.518 0 2.931.456 4.105 1.238-.06.051-.12.098-.165.15C9.6 7.489 8.595 9.688 8.595 12c0 2.311 1.001 4.51 2.748 6.031zm5.241-13.447c-1.52 0-2.931.456-4.105 1.238.06.051.12.098.165.15C14.4 7.489 15.405 9.688 15.405 12c0 2.31-1.001 4.507-2.748 6.031-.058.049-.12.098-.181.146 1.177.783 2.588 1.238 4.107 1.238C20.68 19.416 24 16.096 24 12c0-4.094-3.32-7.416-7.416-7.416zM12 6.174c-.096.075-.189.15-.28.231C10.156 7.764 9.169 9.765 9.169 12c0 2.236.987 4.236 2.551 5.595.09.08.185.158.28.232.096-.074.189-.152.28-.232 1.563-1.359 2.551-3.359 2.551-5.595 0-2.235-.987-4.236-2.551-5.595-.09-.08-.184-.156-.28-.231z"/></svg></span><span title="PayPal"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg></span></p><p class="paga-con">Pague com cartão Visa ou Mastercard, ou com a sua conta PayPal.</p><div id="boton-paypal"></div>
+<div class="pago" id="pago"><p class="tarjetas"><span><img src="../img/pago/visa.svg" alt="Visa" height="20" style="height:20px"></span><span><img src="../img/pago/mastercard.svg" alt="Mastercard" height="30" style="height:30px"></span><span><img src="../img/pago/paypal.svg" alt="PayPal" height="22" style="height:22px"></span></p><p class="paga-con">Pague com cartão Visa ou Mastercard, ou com a sua conta PayPal.</p><div id="boton-paypal"></div>
 <div id="hecho" hidden><p>Obrigado! A sua chave é:</p><div class="clave"><code id="clave"></code>
 <button type="button" id="copiar">Copiar</button></div><p>Guarde-a. Agora baixe o instalador e, quando o NexoControl estiver aberto, cole a chave na aba Serviços.</p>
 <p><a class="bajar" href="https://getnexocontrol.com/descargar/InstalarNexoControl.exe">Baixar o instalador</a></p></div></div>
@@ -104,7 +119,7 @@
 <script>
 paypal.Buttons({
   style: { shape: "pill", color: "blue", label: "subscribe" },
-  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-7XG08819PW7131335NMGQX3A" }),
+  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-9JF72297HL882923XNMJADPY" }),
   onApprove: (datos) => {
     document.getElementById("boton-paypal").hidden = true;
     document.getElementById("clave").textContent = datos.subscriptionID;
@@ -116,9 +131,10 @@ document.getElementById("copiar").addEventListener("click", (e) => {
 });
 </script>
 <h2>Como funciona</h2>
-<ol><li>Assine com o PayPal aqui embaixo: US$ 20 agora e depois US$ 5 por mês.</li><li>O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele também aparece no recibo do PayPal.</li><li><a href="https://getnexocontrol.com/descargar/InstalarNexoControl.exe">Baixe o instalador</a>, abra e siga os passos.</li><li>No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. Toque em Ativar e depois feche o NexoControl e abra de novo.</li></ol>
+<ol><li>Assine com o PayPal aqui embaixo: US$ 20 agora pelos 3 primeiros meses e depois US$ 5 por mês.</li><li>O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele também aparece no recibo do PayPal.</li><li>Baixe o instalador pelo botão que aparece assim que você paga, abra e siga os passos.</li><li>No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. Toque em Ativar e depois feche o NexoControl e abra de novo.</li></ol>
 <h2>Cancele quando quiser</h2>
 <p>Cancele pela sua conta do PayPal (Configurações → Pagamentos → Pagamentos automáticos). Você continua com o Pro até o fim do mês já pago. O resto não muda: a versão grátis continua funcionando na sua rede de casa.</p>
+<ul class="sellos"><li class="sello"><img src="../img/sellos/paypal.svg" alt="PayPal" width="74" height="20" style="height:20px"><span><b>Pagamento protegido</b><small>pelo PayPal</small></span></li><li class="sello"><img src="../img/sellos/letsencrypt.svg" alt="Let's Encrypt" width="28" height="28"><span><b>Site criptografado</b><small>HTTPS · Let&#x27;s Encrypt</small></span></li><li class="sello"><img src="../img/sellos/github.svg" alt="GitHub" width="28" height="28"><span><b>Código aberto</b><small>Licença MIT no GitHub</small></span></li><li class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E6B76"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Cancele quando quiser</b><small>Sem fidelidade, pelo PayPal</small></span></li></ul>
       <p class="fecha">Última atualização: 3 de dezembro de 2026</p>
       <a class="volver" href="./">Voltar à página inicial</a>
     </article>
