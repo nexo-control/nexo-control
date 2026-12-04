@@ -915,7 +915,6 @@ def pagina(idioma: str) -> str:
     <nav class="enlaces" aria-label="{e(t["menu"])}">{nav}</nav>
     <div class="derecha">
       <span class="idiomas">{selector}</span>
-      <a class="btn lleno chico" href="pro.html#pago">{e(t["cta"])}</a>
     </div>
   </div>
 </header>
@@ -926,8 +925,7 @@ def pagina(idioma: str) -> str:
       <div data-entra>
         <h1 id="h1">{e(t["h1"])}</h1>
         <p class="lead">{e(t["lead"])}</p>
-        <div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
-        <p class="prueba">{e(t["proof"])}</p>
+        <div class="acciones"><a class="btn lleno" href="#video">{e(t["cta2"])}</a></div>
       </div>
       <div class="arte" role="img" aria-label="{e(t["vs_alt"])}">
         <div class="movil"><video data-bucle muted loop playsinline autoplay preload="metadata" src="{v}movil_vscode_{'en' if idioma == 'en' else 'es'}.mp4" aria-hidden="true"></video></div>

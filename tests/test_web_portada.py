@@ -132,10 +132,11 @@ def test_oferta_junto_a_cada_boton_de_comprar():
     for idioma in ("en", "es", "pt"):
         p = web_portada.pagina(idioma)
         assert p.count('class="oferta"') >= 3, idioma
-        # el dueño (03-dic): en el cabezal sale «Comprar» pero no el precio
-        portada = p[p.find('class="portada"'):p.find("</section>", p.find('class="portada"'))]
-        assert 'class="oferta"' not in portada and "btn lleno destacado" in portada, idioma
-        assert p.count("btn lleno destacado") >= 4, idioma
+        # el dueño (03-dic): arriba nada de comprar ni precio; primero que vean todo
+        cabezal = p[:p.find("</section>", p.find('class="portada"'))]
+        assert 'class="oferta"' not in cabezal and "pro.html#pago" not in cabezal, idioma
+        assert 'href="#video"' in cabezal, idioma
+        assert p.count("btn lleno destacado") >= 3, idioma
         assert OFERTA[idioma] in p, idioma
 
 
