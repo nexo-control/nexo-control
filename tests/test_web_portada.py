@@ -131,7 +131,10 @@ VIEJO = {"en": ("first 3 months",), "es": ("3 primeros meses",), "pt": ("3 prime
 def test_oferta_junto_a_cada_boton_de_comprar():
     for idioma in ("en", "es", "pt"):
         p = web_portada.pagina(idioma)
-        assert p.count('class="oferta"') >= 4, idioma
+        assert p.count('class="oferta"') >= 3, idioma
+        # el dueño (03-dic): en el cabezal sale «Comprar» pero no el precio
+        portada = p[p.find('class="portada"'):p.find("</section>", p.find('class="portada"'))]
+        assert 'class="oferta"' not in portada and "btn lleno destacado" in portada, idioma
         assert p.count("btn lleno destacado") >= 4, idioma
         assert OFERTA[idioma] in p, idioma
 

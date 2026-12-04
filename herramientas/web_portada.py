@@ -926,7 +926,7 @@ def pagina(idioma: str) -> str:
       <div data-entra>
         <h1 id="h1">{e(t["h1"])}</h1>
         <p class="lead">{e(t["lead"])}</p>
-        {oferta}<div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
+        <div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
         <p class="prueba">{e(t["proof"])}</p>
       </div>
       <div class="arte" role="img" aria-label="{e(t["vs_alt"])}">
