@@ -24,10 +24,12 @@ def test_secciones_nuevas_entre_las_de_siempre_y_en_orden():
         p = web_portada.pagina(idioma)
         pos = {s: p.find(f'id="{s}"') for s in NUEVAS + VIEJAS}
         assert all(v > 0 for v in pos.values()), (idioma, [s for s, v in pos.items() if v < 0])
-        orden = ["escenas", "vscode", "nexo", "remoto", "crea", "avatar", "perdido", "funciones", "ahorro", "ias", "video", "empezar",
+        orden = ["escenas", "vscode", "nexo", "remoto", "crea", "avatar", "perdido", "ias", "video", "empezar",
                  "install", "privacidad", "seguridad", "empresa", "contacto"]
         assert [pos[s] for s in orden] == sorted(pos[s] for s in orden), idioma
         assert p.find('id="contacto"') < p.find('class="cierre"')
+        # el dueño (03-dic): «Todo en uno» y «Lo que te ahorras» van lo último de todo, tras el cierre
+        assert p.find('class="cierre"') < p.find('id="funciones"') < p.find('id="ahorro"') < p.find('</main>')
 
 
 def test_los_medios_que_usa_existen():

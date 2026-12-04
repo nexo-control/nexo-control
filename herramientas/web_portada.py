@@ -973,7 +973,7 @@ def pagina(idioma: str) -> str:
     </div>
   </section>
 
-{x["remoto"]}{x["crea"]}{x["avatar"]}{x["perdido"]}{x["funciones"]}{x["ahorro"]}{x["ias"]}  <section class="bloque" id="video" aria-labelledby="h-vid">
+{x["remoto"]}{x["crea"]}{x["avatar"]}{x["perdido"]}{x["ias"]}  <section class="bloque" id="video" aria-labelledby="h-vid">
     <div class="wrap dos">
       <div>
         <h2 id="h-vid">{e(t["vid_h"])}</h2>
@@ -1018,7 +1018,7 @@ def pagina(idioma: str) -> str:
       {oferta}<div class="acciones"><a class="btn lleno destacado" href="pro.html#pago">{e(t["cta"])}</a><a class="btn" href="#video">{e(t["cta2"])}</a></div>
     </div>
   </section>
-</main>
+{x["funciones"]}{x["ahorro"]}</main>
 
 <footer>
   <div class="wrap pie-arriba">
