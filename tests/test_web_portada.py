@@ -122,9 +122,8 @@ def test_pago_con_logos_originales_y_sellos():
         assert "<script" not in t and "#" in t, f
 
 
-OFERTA = {"en": "$20 for the first 3 months", "es": "20 $ los 3 primeros meses", "pt": "US$ 20 nos 3 primeiros meses"}
-VIEJO = {"en": ("$20 when you subscribe", "$20 to start", "$20 sign-up"), "es": ("20 $ al suscribirte", "20 $ al empezar", "20 $ del alta"),
-         "pt": ("US$ 20 ao assinar", "US$ 20 para começar", "US$ 20 da adesão")}
+OFERTA = {"en": "March 3", "es": "3 de marzo", "pt": "3 de março"}   # precio de lanzamiento del programa hasta esa fecha
+VIEJO = {"en": ("first 3 months",), "es": ("3 primeros meses",), "pt": ("3 primeiros meses",)}
 
 
 def test_oferta_junto_a_cada_boton_de_comprar():

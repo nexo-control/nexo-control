@@ -106,9 +106,9 @@
     <article>
       <h1>NexoControl Pro</h1>
 <p class="entrada">Com o NexoControl Pro você leva o programa e acessa o seu PC pelo celular quando está fora de casa, pelo nosso servidor, sem configurar nada.</p>
-<p class="oferta-pro"><span>Oferta</span></p>
-<p class="precio">US$ 20 nos 3 primeiros meses</p>
-<p>Um único pagamento de US$ 20 cobre os seus 3 primeiros meses. Depois, US$ 5 por mês. Cancele quando quiser.</p>
+<p class="oferta-pro"><span>Oferta de lançamento · até 3 de março de 2027</span></p>
+<p class="precio">O programa por US$ 20</p>
+<p>Preço de lançamento durante estes três meses; depois pode subir. A mensalidade é sempre US$ 5. Cancele quando quiser.</p>
 <h2>O que inclui</h2>
 <ul><li>O seu próprio endereço privado para abrir o PC pelo celular, de qualquer lugar, com HTTPS.</li><li>Sem mexer no roteador, nas portas nem em servidor: cole a sua chave e pronto.</li><li>Até 3 computadores por assinatura.</li><li>Ajuda por e-mail em hola@getnexocontrol.com.</li></ul>
 <div class="pago" id="pago"><p class="tarjetas"><span><img src="../img/pago/visa.svg" alt="Visa" height="20" style="height:20px"></span><span><img src="../img/pago/mastercard.svg" alt="Mastercard" height="30" style="height:30px"></span><span><img src="../img/pago/paypal.svg" alt="PayPal" height="22" style="height:22px"></span></p><p class="paga-con">Pague com cartão Visa ou Mastercard, ou com a sua conta PayPal.</p><div id="boton-paypal"></div>
@@ -119,7 +119,7 @@
 <script>
 paypal.Buttons({
   style: { shape: "pill", color: "blue", label: "subscribe" },
-  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-9JF72297HL882923XNMJADPY" }),
+  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-4F60144604773592DNMI4H7Q" }),
   onApprove: (datos) => {
     document.getElementById("boton-paypal").hidden = true;
     document.getElementById("clave").textContent = datos.subscriptionID;
@@ -131,7 +131,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {
 });
 </script>
 <h2>Como funciona</h2>
-<ol><li>Assine com o PayPal aqui embaixo: US$ 20 agora pelos 3 primeiros meses e depois US$ 5 por mês.</li><li>O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele também aparece no recibo do PayPal.</li><li>Baixe o instalador pelo botão que aparece assim que você paga, abra e siga os passos.</li><li>No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. Toque em Ativar e depois feche o NexoControl e abra de novo.</li></ol>
+<ol><li>Assine com o PayPal aqui embaixo: US$ 20 agora pelo programa e depois a mensalidade de US$ 5.</li><li>O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele também aparece no recibo do PayPal.</li><li>Baixe o instalador pelo botão que aparece assim que você paga, abra e siga os passos.</li><li>No seu PC, abra o NexoControl, vá até a aba Serviços e cole a chave no quadro Licença. Toque em Ativar e depois feche o NexoControl e abra de novo.</li></ol>
 <h2>Cancele quando quiser</h2>
 <p>Cancele pela sua conta do PayPal (Configurações → Pagamentos → Pagamentos automáticos). Você continua com o Pro até o fim do mês já pago. O resto não muda: a versão grátis continua funcionando na sua rede de casa.</p>
 <ul class="sellos"><li class="sello"><img src="../img/sellos/paypal.svg" alt="PayPal" width="74" height="20" style="height:20px"><span><b>Pagamento protegido</b><small>pelo PayPal</small></span></li><li class="sello"><img src="../img/sellos/letsencrypt.svg" alt="Let's Encrypt" width="28" height="28"><span><b>Site criptografado</b><small>HTTPS · Let&#x27;s Encrypt</small></span></li><li class="sello"><img src="../img/sellos/github.svg" alt="GitHub" width="28" height="28"><span><b>Código aberto</b><small>Licença MIT no GitHub</small></span></li><li class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E6B76"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Cancele quando quiser</b><small>Sem fidelidade, pelo PayPal</small></span></li></ul>

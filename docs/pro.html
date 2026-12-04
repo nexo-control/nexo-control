@@ -106,9 +106,9 @@
     <article>
       <h1>NexoControl Pro</h1>
 <p class="entrada">With NexoControl Pro you get the program and you reach your PC from your phone when you are away from home, through our server, with nothing to set up.</p>
-<p class="oferta-pro"><span>Offer</span></p>
-<p class="precio">$20 for the first 3 months</p>
-<p>One payment of $20 covers your first 3 months. After that, $5 a month. Cancel any time.</p>
+<p class="oferta-pro"><span>Launch offer · until March 3, 2027</span></p>
+<p class="precio">The program for $20</p>
+<p>Launch price for these three months; it may go up afterwards. The fee is always $5 a month. Cancel any time.</p>
 <h2>What you get</h2>
 <ul><li>Your own private address to open your PC from your phone, from anywhere, with HTTPS.</li><li>No router, ports or server to configure: paste your key and you are done.</li><li>Up to 3 computers per subscription.</li><li>Email help at hola@getnexocontrol.com.</li></ul>
 <div class="pago" id="pago"><p class="tarjetas"><span><img src="img/pago/visa.svg" alt="Visa" height="20" style="height:20px"></span><span><img src="img/pago/mastercard.svg" alt="Mastercard" height="30" style="height:30px"></span><span><img src="img/pago/paypal.svg" alt="PayPal" height="22" style="height:22px"></span></p><p class="paga-con">Pay with a Visa or Mastercard card, or with your PayPal account.</p><div id="boton-paypal"></div>
@@ -119,7 +119,7 @@
 <script>
 paypal.Buttons({
   style: { shape: "pill", color: "blue", label: "subscribe" },
-  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-9JF72297HL882923XNMJADPY" }),
+  createSubscription: (datos, acciones) => acciones.subscription.create({ plan_id: "P-4F60144604773592DNMI4H7Q" }),
   onApprove: (datos) => {
     document.getElementById("boton-paypal").hidden = true;
     document.getElementById("clave").textContent = datos.subscriptionID;
@@ -131,7 +131,7 @@ document.getElementById("copiar").addEventListener("click", (e) => {
 });
 </script>
 <h2>How it works</h2>
-<ol><li>Subscribe with PayPal below: $20 now for the first 3 months, then $5 a month.</li><li>PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also appears in your PayPal receipt.</li><li>Download the installer with the button that appears once you have paid, open it and follow the steps.</li><li>On your PC, open NexoControl, go to the Services tab and paste the key in the License box. Press Activate, then close NexoControl and open it again.</li></ol>
+<ol><li>Subscribe with PayPal below: $20 for the program now, then the $5 monthly fee.</li><li>PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also appears in your PayPal receipt.</li><li>Download the installer with the button that appears once you have paid, open it and follow the steps.</li><li>On your PC, open NexoControl, go to the Services tab and paste the key in the License box. Press Activate, then close NexoControl and open it again.</li></ol>
 <h2>Cancel any time</h2>
 <p>Cancel from your PayPal account (Settings → Payments → Automatic payments). You keep Pro until the end of the month you already paid. Nothing else changes: the free version keeps working on your own network.</p>
 <ul class="sellos"><li class="sello"><img src="img/sellos/paypal.svg" alt="PayPal" width="74" height="20" style="height:20px"><span><b>Payment protected</b><small>by PayPal</small></span></li><li class="sello"><img src="img/sellos/letsencrypt.svg" alt="Let's Encrypt" width="28" height="28"><span><b>Encrypted website</b><small>HTTPS · Let&#x27;s Encrypt</small></span></li><li class="sello"><img src="img/sellos/github.svg" alt="GitHub" width="28" height="28"><span><b>Open source</b><small>MIT license on GitHub</small></span></li><li class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E6B76"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Cancel any time</b><small>No lock-in, from PayPal</small></span></li></ul>

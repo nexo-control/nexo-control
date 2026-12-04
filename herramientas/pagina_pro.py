@@ -15,11 +15,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paginas_legales as pl  # noqa: E402
 
-OFERTA = {"en": "Offer", "es": "Oferta", "pt": "Oferta"}
-PRECIO = {"en": "$20 for the first 3 months", "es": "20 $ los 3 primeros meses", "pt": "US$ 20 nos 3 primeiros meses"}
-DETALLE = {"en": "One payment of $20 covers your first 3 months. After that, $5 a month. Cancel any time.",
-           "es": "Un solo pago de 20 $ cubre tus 3 primeros meses. Después, 5 $ al mes. Cancela cuando quieras.",
-           "pt": "Um único pagamento de US$ 20 cobre os seus 3 primeiros meses. Depois, US$ 5 por mês. Cancele quando quiser."}
+OFERTA = {"en": "Launch offer · until March 3, 2027", "es": "Oferta de lanzamiento · hasta el 3 de marzo de 2027",
+          "pt": "Oferta de lançamento · até 3 de março de 2027"}
+PRECIO = {"en": "The program for $20", "es": "El programa por 20 $", "pt": "O programa por US$ 20"}
+DETALLE = {"en": "Launch price for these three months; it may go up afterwards. The fee is always $5 a month. Cancel any time.",
+           "es": "Precio de lanzamiento durante estos tres meses; después podrá subir. La cuota es siempre de 5 $ al mes. Cancela cuando quieras.",
+           "pt": "Preço de lançamento durante estes três meses; depois pode subir. A mensalidade é sempre US$ 5. Cancele quando quiser."}
 
 TEXTO = {
     "en": {
@@ -32,7 +33,7 @@ TEXTO = {
                   "Up to 3 computers per subscription.",
                   "Email help at hola@getnexocontrol.com."],
         "como": "How it works",
-        "pasos": ["Subscribe with PayPal below: $20 now for the first 3 months, then $5 a month.",
+        "pasos": ["Subscribe with PayPal below: $20 for the program now, then the $5 monthly fee.",
                   "PayPal gives you a subscription number that starts with <code>I-</code>. That is your key. It also "
                   "appears in your PayPal receipt.",
                   "Download the installer with the button that appears once you have paid, open it and follow the steps.",
@@ -58,7 +59,7 @@ TEXTO = {
                   "Hasta 3 ordenadores por suscripción.",
                   "Ayuda por correo en hola@getnexocontrol.com."],
         "como": "Cómo funciona",
-        "pasos": ["Suscríbete con PayPal aquí abajo: 20 $ ahora por los 3 primeros meses y después 5 $ al mes.",
+        "pasos": ["Suscríbete con PayPal aquí abajo: 20 $ ahora por el programa y después la cuota de 5 $ al mes.",
                   "PayPal te da un número de suscripción que empieza por <code>I-</code>. Esa es tu clave. También sale "
                   "en el recibo de PayPal.",
                   "Descarga el instalador con el botón que sale nada más pagar, ábrelo y sigue los pasos.",
@@ -84,7 +85,7 @@ TEXTO = {
                   "Até 3 computadores por assinatura.",
                   "Ajuda por e-mail em hola@getnexocontrol.com."],
         "como": "Como funciona",
-        "pasos": ["Assine com o PayPal aqui embaixo: US$ 20 agora pelos 3 primeiros meses e depois US$ 5 por mês.",
+        "pasos": ["Assine com o PayPal aqui embaixo: US$ 20 agora pelo programa e depois a mensalidade de US$ 5.",
                   "O PayPal te dá um número de assinatura que começa com <code>I-</code>. Essa é a sua chave. Ele "
                   "também aparece no recibo do PayPal.",
                   "Baixe o instalador pelo botão que aparece assim que você paga, abra e siga os passos.",

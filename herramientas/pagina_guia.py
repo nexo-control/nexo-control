@@ -23,7 +23,7 @@ GUIA = {
             ("Pair your phone", "On the PC, click «Link phone»: it shows a 6-digit code. Open the address on your phone and type the code. The phone stays paired, so you only do this once."),
             ("Open the VS Code tab", "On your phone, tap the VS Code tab. Type or say what you want VS Code to do, for example «add a dark mode to the website», and send it."),
             ("Watch it work", "The tab shows what VS Code is doing right now, the file it is working on and how much of your Claude plan is left. You can change the model and how hard it thinks."),
-            ("Use it away from home", "At home it works on your Wi-Fi for free. To reach your PC from anywhere you need a small server in between: your own (the free script herramientas/preparar_vps.py sets it up) or NexoControl Pro, which gives your PC a private address with nothing to set up ($20 for the first 3 months, then $5 a month).")],
+            ("Use it away from home", "At home it works on your Wi-Fi for free. To reach your PC from anywhere you need a small server in between: your own (the free script herramientas/preparar_vps.py sets it up) or NexoControl Pro, which gives your PC a private address with nothing to set up ($20 for the program at launch price, then $5 a month).")],
            "Tip: put your PC on the TV and use the phone as trackpad and keyboard to review the code on a big screen."),
     "es": ("Cómo controlar VS Code desde el móvil", "Guía paso a paso para darle tareas al VS Code de tu PC con Windows desde el móvil y verlo programar en directo, en casa o fuera.",
            "Puedes dejar VS Code trabajando en tu PC con Windows y vigilarlo desde el móvil: le das una tarea con la voz o escribiendo, ves lo que está haciendo y le mandas el siguiente paso. Esta guía explica cómo prepararlo con NexoControl, que es gratis y de código abierto.",
@@ -32,7 +32,7 @@ GUIA = {
             ("Vincula el móvil", "En el PC, abre «Vincular móvil»: sale un código de 6 cifras. Abre la dirección en el móvil y escribe el código. El móvil se queda vinculado, así que solo se hace una vez."),
             ("Abre la pestaña VS Code", "En el móvil, toca la pestaña VS Code. Escribe o di lo que quieres que haga VS Code, por ejemplo «añade un modo oscuro a la web», y envíalo."),
             ("Míralo trabajar", "La pestaña enseña lo que está haciendo VS Code en ese momento, el archivo que toca y cuánto te queda de tu plan de Claude. Puedes cambiar el modelo y cuánto piensa."),
-            ("Úsalo fuera de casa", "En casa funciona gratis con tu wifi. Para llegar a tu PC desde cualquier sitio hace falta un pequeño servidor en medio: el tuyo (lo prepara gratis el guion herramientas/preparar_vps.py) o NexoControl Pro, que le da a tu PC una dirección privada sin configurar nada (20 $ los 3 primeros meses y después 5 $ al mes).")],
+            ("Úsalo fuera de casa", "En casa funciona gratis con tu wifi. Para llegar a tu PC desde cualquier sitio hace falta un pequeño servidor en medio: el tuyo (lo prepara gratis el guion herramientas/preparar_vps.py) o NexoControl Pro, que le da a tu PC una dirección privada sin configurar nada (20 $ por el programa a precio de lanzamiento y 5 $ al mes).")],
            "Consejo: pon tu PC en la tele y usa el móvil de trackpad y teclado para revisar el código en grande."),
     "pt": ("Como controlar o VS Code pelo celular", "Guia passo a passo para dar tarefas ao VS Code do seu PC com Windows pelo celular e vê-lo programar ao vivo, em casa ou fora.",
            "Você pode deixar o VS Code trabalhando no seu PC com Windows e acompanhar pelo celular: dá uma tarefa por voz ou digitando, vê o que ele está fazendo e manda o próximo passo. Este guia mostra como preparar isso com o NexoControl, que é grátis e de código aberto.",
@@ -41,7 +41,7 @@ GUIA = {
             ("Vincule o celular", "No PC, clique em «Conectar celular»: aparece um código de 6 dígitos. Abra o endereço no celular e digite o código. O celular fica vinculado, então é só uma vez."),
             ("Abra a aba VS Code", "No celular, toque na aba VS Code. Digite ou fale o que quer que o VS Code faça, por exemplo «adicione um modo escuro ao site», e envie."),
             ("Veja ele trabalhar", "A aba mostra o que o VS Code está fazendo agora, o arquivo em que está mexendo e quanto resta do seu plano do Claude. Você pode mudar o modelo e quanto ele pensa."),
-            ("Use fora de casa", "Em casa funciona de graça no seu Wi-Fi. Para acessar o PC de qualquer lugar é preciso um pequeno servidor no meio: o seu (o script grátis herramientas/preparar_vps.py prepara) ou o NexoControl Pro, que dá ao seu PC um endereço privado sem configurar nada (US$ 20 nos 3 primeiros meses e depois US$ 5 por mês).")],
+            ("Use fora de casa", "Em casa funciona de graça no seu Wi-Fi. Para acessar o PC de qualquer lugar é preciso um pequeno servidor no meio: o seu (o script grátis herramientas/preparar_vps.py prepara) ou o NexoControl Pro, que dá ao seu PC um endereço privado sem configurar nada (US$ 20 pelo programa a preço de lançamento e US$ 5 por mês).")],
            "Dica: coloque o PC na TV e use o celular de trackpad e teclado para revisar o código na tela grande."),
 }
 
