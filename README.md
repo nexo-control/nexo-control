@@ -42,9 +42,11 @@ open programs and files, search the web, read your Gmail, set timers, or drive a
 - **Moves fast in any program**: a quick screen view (about half a second), one-step actions, and waits that watch the
   screen instead of fixed delays. WhatsApp Desktop messages go out in a couple of seconds.
 - **Phone app** (optional): talk to it from your phone, see the screen and use the phone as a trackpad, get a
-  notification when a long task is done. From outside your home it needs a small server: your own (free
-  setup script included) or [NexoControl Pro](https://getnexocontrol.com/pro.html), with nothing to set up.
-- **Remote desktop from any browser** and **screen sharing to an Android TV** (optional).
+  notification when a long task is done. The phone always connects through a small server, even on your home
+  Wi-Fi: your own Debian or Ubuntu VPS (free [setup script](herramientas/preparar_vps.py) in this repository)
+  or [NexoControl Pro](https://getnexocontrol.com/pro.html), with nothing to set up.
+- **Remote desktop from any browser** (through the same server as the phone app) and **screen sharing to an
+  Android TV** (optional).
 - **Gmail, timers, alarms, reminders and lists.**
 - **AI images and videos** with the cheapest good model first, switching to the next service by itself when one runs
   out of credits. It always tells you the cost and waits for your yes before spending.
